@@ -106,7 +106,7 @@ ul{padding-left:20px;margin:8px 0}
   </div>
   <nav>
     <a href="#height">Levitation height</a><a href="#what">What it is</a><a href="#loop">How it works</a><a href="#fees">Fees</a><a href="#rewards">Rewards</a>
-    <a href="#supply">Supply</a><a href="#locked">What's locked</a><a href="#fund">Add to the pool</a><a href="#live">Live</a><a href="#dex">DexScreener fund</a><a href="#claim">Payouts</a>
+    <a href="#supply">Supply</a><a href="#locked">What's locked</a><a href="#treasury">Treasury</a><a href="#fund">Add to the pool</a><a href="#live">Live</a><a href="#dex">DexScreener fund</a><a href="#claim">Payouts</a>
   </nav>
 </header>
 
@@ -141,7 +141,7 @@ ul{padding-left:20px;margin:8px 0}
 
 <section id="loop">
   <h2>How it works</h2>
-  <p>Every day, Levitation collects its trading fees, sets holder rewards aside in LEV (nothing is ever sold for them), and puts its treasury earnings back into LEV: part is added to the LEV/SOL pool, part buys LEV back. Buybacks also happen right after sales. The owner's tokens are never sold into the pool.</p>
+  <p>Every day, Levitation collects its trading fees, sets holder rewards aside in LEV (nothing is ever sold for them), and grows its treasury: 90% of the treasury's earnings stay in and compound, and 10% goes back into LEV (added to the LEV/SOL pool, or buying LEV back). Buybacks also happen right after sales. The owner's tokens are never sold into the pool.</p>
 </section>
 
 <section id="fees">
@@ -183,7 +183,7 @@ ul{padding-left:20px;margin:8px 0}
     <div class="stat"><small>Starting pool (LEV/SOL)</small><b>7.5%</b><small>75,000,000 LEV</small></div>
     <div class="stat"><small>Owner / project wallet</small><b>~92.5%</b><small>Never sold · used to build the pool</small></div>
   </div>
-  <p><b>Why the wallet holds so much:</b> the owner's LEV is the pool's fuel. Every bit of SOL that comes in (treasury earnings and contributions) is paired with the owner's LEV and added to the LEV/SOL pool, so the liquidity grows twice as fast as the SOL alone would make it. The same LEV pays the thank-you bonus to everyone who adds to the pool. Holding a large share is what lets the project build the pool up as fast as possible.</p>
+  <p><b>Why the wallet holds so much:</b> the owner's LEV is the pool's fuel. SOL that goes to the LEV pool (contributions, project deposits and the treasury's 10%) is paired with the owner's LEV and added to the LEV/SOL pool, so the liquidity grows twice as fast as the SOL alone would make it. The same LEV pays the thank-you bonus to everyone who adds to the pool. Holding a large share is what lets the project build the pool up as fast as possible.</p>
   <h3>What happens to the owner's tokens over time</h3>
   <ul>
     <li>They are <b>never sold</b>. There are no sales from the owner on the chart.</li>
@@ -207,17 +207,29 @@ ul{padding-left:20px;margin:8px 0}
   <p class="m">The bot is software run by the owner. It runs as long as the owner keeps it running. Everything it does is a normal on-chain transaction anyone can check.</p>
 </section>
 
+<section id="treasury">
+  <h2>The treasury: the engine that never stops</h2>
+  <p>The treasury sits in <b>Raydium's main SOL/USDC pool</b>, one of the busiest on Solana. It earns a share of that pool's trading fees around the clock, whether anyone is trading LEV or not.</p>
+  <ul>
+    <li><b>90% of its earnings stay in</b> and compound, so the treasury grows on its own every day.</li>
+    <li><b>10% goes to LEV</b>: added to the LEV/SOL pool or buying LEV on the chart. Small at first, bigger every day as the treasury grows.</li>
+    <li>Once the LEV pool is at its 15% target, <b>90% of new SOL</b> (project deposits and contributions) <b>goes into the treasury</b>, 10% to the LEV pool.</li>
+  </ul>
+  <p><b>Why:</b> trading fees only come when people trade. The treasury earns even on quiet days, so there is always something pushing LEV up, a little at a time, forever. The bigger it gets, the bigger that push.</p>
+</section>
+
 <section id="fund">
   <h2>Add to the pool</h2>
   <p><b>Feeding the LP raises the Levitation.</b></p>
   <p><b>The pool target: 75–100 million LEV (15–20% of market cap).</b> Buys take LEV out of the pool; every bit of SOL that comes in, from contributions and the project, puts it back. The bot keeps refilling toward the target, so the deeper the pool, the more solid the floor under the price.</p>
+  <p class="m">Order of priority for new SOL: first the LEV pool, up to 15% of market cap (so a $50 buy at a $5,000 market cap costs about $58, close to fair). After that, 90% goes to the treasury and 10% keeps deepening the LEV pool.</p>
   <p class="m"><b>This is the project wallet, not the token contract.</b> Send SOL here to add to the pool. To buy on the chart instead, use the token contract at the top of the page. Never send SOL to the token contract: it isn't a wallet, and anything sent to it is lost.</p>
   <p>Anyone can help Levitation build faster by sending <b>SOL</b> to the project wallet, and you get LEV back for it, a little now and more over time:</p>
   <div class="ca"><span id="opsText">AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU</span><button class="sec" id="copyOps" type="button">Copy</button></div>
   <h3>What happens to your SOL (example: $50)</h3>
   <ul>
     <li><b>2.9% ($1.45) is a small pool fee</b> that stays in the pool. The rest ($48.55) is split:</li>
-    <li><b>75% ($36.41) goes into the LEV/SOL pool right away</b>, paired with the same value of the project's LEV, so together with the fee the pool grows by about <b>$76</b>. Nothing is bought or sold, so the price doesn't move. (Once the pool reaches 20% of market cap, this part goes to the treasury, which earns fees that flow back into LEV.)</li>
+    <li><b>75% ($36.41) builds the project</b>: while the LEV pool is under 15% of market cap it goes into the LEV/SOL pool right away, paired with the same value of the project's LEV, so together with the fee the pool grows by about <b>$76</b>. Nothing is bought or sold, so the price doesn't move. (Once the LEV pool reaches its 15% target, 90% of this part goes to the <a href="#treasury">treasury</a> instead and 10% still deepens the LEV pool.)</li>
     <li><b>25% ($12.14) buys LEV for you</b>, in 24 small buys: the first one within about 2 minutes of your SOL landing, so you get LEV right away, then one every hour from that moment. Steady buys on the chart, and the LEV is sent to your wallet as it's bought.</li>
   </ul>
   <h3>What you get</h3>
@@ -242,7 +254,7 @@ ul{padding-left:20px;margin:8px 0}
     <div class="stat"><small>LEV price</small><b id="lvPrice">…</b><small id="lvMcap">Market cap …</small></div>
     <div class="stat"><small>LEV/SOL pool</small><b id="lvPool">…</b><small id="lvPoolAmt">…</small></div>
     <div class="stat"><small>Pool vs. market cap</small><b id="lvRatio">…</b><small>Target 15–20%</small></div>
-    <div class="stat"><small>Treasury (SOL/USDC, earning fees)</small><b id="lvTreas">…</b><small>Its earnings go back into LEV</small></div>
+    <div class="stat"><small>Treasury (in Raydium's main SOL/USDC pool)</small><b id="lvTreas">…</b><small>90% of earnings compound, 10% go to LEV</small></div>
   </div>
   <div class="grid">
     <div class="stat"><small>Bought back so far</small><b id="lvBuy">$0</b><small id="lvBbPct">Updated by the bot</small></div>
@@ -299,7 +311,7 @@ fetch("status.json?" + Date.now()).then(r => r.ok ? r.json() : null).then(j => {
   $("dsNote").textContent = j.dexscreenerPaid ? "DexScreener info is paid for" : v >= t ? "Fully saved: ready to order" : "Updated " + new Date(j.updated).toLocaleDateString();
 }).catch(() => {});
 // ----- live chain data -----
-const LIVE = { POOL: "62haaiNVMHzz39UL1sRKhrNTBFJfL9tenRvMTX55uLqV", TREASURY: "47hq28mcL7q5GhBg7epyGF2dnuJd4MKFt8QhT7CzYUp4", OPS: "AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU", TREASURY_LP: "7vNc7G8feSBej9mTPdkavSLdaFu5rdKkh3Qkoj9J62db", RPC: "https://solana-rpc.publicnode.com" };
+const LIVE = { POOL: "62haaiNVMHzz39UL1sRKhrNTBFJfL9tenRvMTX55uLqV", TREASURY: "58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2", OPS: "AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU", TREASURY_LP: "GVwuUEMAh6BqjcqLtTLqWTQaa6HyKF71MHCop9QXsHqp", RPC: "https://solana-rpc.publicnode.com" };
 const rpc = (method, params) => fetch(LIVE.RPC, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }).then(r => r.json()).then(j => j.result);
 const fmt = (n, d = 2) => n.toLocaleString(undefined, { maximumFractionDigits: d });
 async function live() {
