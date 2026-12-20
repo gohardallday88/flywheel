@@ -141,7 +141,7 @@ ul{padding-left:20px;margin:8px 0}
 
 <section id="loop">
   <h2>How it works</h2>
-  <p>Every day, Levitation collects its trading fees, sets holder rewards aside in LEV (nothing is ever sold for them), and grows its treasury: 90% of the treasury's earnings stay in and compound, and 10% goes back into LEV (added to the LEV/SOL pool, or buying LEV back). Buybacks also happen right after sales. The owner's tokens are never sold into the pool.</p>
+  <p>Every day, Levitation collects its trading fees, sets holder rewards aside in LEV (nothing is ever sold for them), and grows its treasury: 85% of the treasury's earnings stay in and compound, 10% goes back into LEV, and 5% is the owner's cut in USDC (added to the LEV/SOL pool, or buying LEV back). Buybacks also happen right after sales. The owner's tokens are never sold into the pool.</p>
 </section>
 
 <section id="fees">
@@ -159,7 +159,7 @@ ul{padding-left:20px;margin:8px 0}
   <ul>
     <li><b>Holder rewards share</b>: kept as LEV (never sold) and split among eligible holders, together with LEV bought with SOL from the pool's own trading fees. Rewards are saved up and paid out once 24-hour volume reaches $5,000 (or 2% of market cap, whichever is higher). The share depends on 24-hour trading volume (below).</li>
     <li><b>Pool trading fees (0.25% of every trade)</b>: 95% stay inside the LEV/SOL pool and keep deepening it; 5% buy LEV for holder rewards. Once 24-hour volume reaches $50,000, the rewards part goes up to 10% (90% stays in the pool).<br>Why this split: the pool is the floor under the price, so almost all of the fees stay there to build it as fast as possible. The rewards part looks small at first because volume is small, but it grows with every trade: the more LEV trades, the more holders get.</li>
-    <li><b>The rest is the owner's fee share.</b> A slice grows the treasury; the rest is kept as LEV and never sold. It is not paid out to the owner.</li>
+    <li><b>The rest is the owner's fee share.</b> A slice grows the treasury; the rest is kept as LEV and never sold. It is not paid out to the owner: the owner never receives LEV from the bot (no rewards, no bonus) and never sells.</li>
   </ul>
   <div class="note">Plainly: while volume is low, most of the tax builds the pool and treasury, not holder rewards. The holder share grows as trading volume grows.</div>
 </section>
@@ -221,7 +221,8 @@ ul{padding-left:20px;margin:8px 0}
   <h2>The treasury: the engine that never stops</h2>
   <p>The treasury sits in <b>Raydium's main SOL/USDC pool</b>, one of the busiest on Solana. It earns a share of that pool's trading fees around the clock, whether anyone is trading LEV or not.</p>
   <ul>
-    <li><b>90% of its earnings stay in</b> and compound, so the treasury grows on its own every day.</li>
+    <li><b>85% of its earnings stay in</b> and compound, so the treasury grows on its own every day.</li>
+    <li><b>Owner's cut: 5%</b> of the treasury's earnings, paid to the owner in USDC. This is the owner's only income from the project, disclosed here openly. Nothing is sold on the chart to pay it.</li>
     <li><b>10% goes to LEV</b>: added to the LEV/SOL pool or buying LEV on the chart. Small at first, bigger every day as the treasury grows.</li>
     <li>Once the LEV pool is at its 15% target, <b>90% of new SOL</b> (project deposits and contributions) <b>goes into the treasury</b>, 10% to the LEV pool.</li>
   </ul>
@@ -264,7 +265,7 @@ ul{padding-left:20px;margin:8px 0}
     <div class="stat"><small>LEV price</small><b id="lvPrice">…</b><small id="lvMcap">Market cap …</small></div>
     <div class="stat"><small>LEV/SOL pool</small><b id="lvPool">…</b><small id="lvPoolAmt">…</small></div>
     <div class="stat"><small>Pool vs. market cap</small><b id="lvRatio">…</b><small>Target 15–20%</small></div>
-    <div class="stat"><small>Treasury (in Raydium's main SOL/USDC pool)</small><b id="lvTreas">…</b><small>90% of earnings compound, 10% go to LEV</small></div>
+    <div class="stat"><small>Treasury (in Raydium's main SOL/USDC pool)</small><b id="lvTreas">…</b><small>85% compound · 10% to LEV · 5% owner (USDC)</small></div>
   </div>
   <div class="grid">
     <div class="stat"><small>Bought back so far</small><b id="lvBuy">$0</b><small id="lvBbPct">Updated by the bot</small></div>
