@@ -213,7 +213,7 @@ const fmt = (n, d = 2) => n.toLocaleString(undefined, { maximumFractionDigits: d
 async function live() {
   try {
     const r = await fetch(`https://api-v3.raydium.io/pools/info/ids?ids=${LIVE.POOL},${LIVE.TREASURY}`).then(r => r.json());
-    const [p, t] = r.data;
+    const p = r.data.find(x => x && x.id === LIVE.POOL), t = r.data.find(x => x && x.id === LIVE.TREASURY);
     const flyA = p.mintA.address === CONFIG.MINT;
     const fly = flyA ? p.mintAmountA : p.mintAmountB, sol = flyA ? p.mintAmountB : p.mintAmountA;
     const solUsd = t.mintA.symbol.includes("SOL") ? t.price : 1 / t.price;
