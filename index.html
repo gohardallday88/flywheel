@@ -66,25 +66,25 @@ ul{padding-left:20px;margin:8px 0}
 
 <section id="what">
   <h2>What Levitation is</h2>
-  <p>Levitation is a Solana token built around one idea: every day, value is put back into the token's own liquidity, and a share of trading fees goes to holders in USDC. It starts small on purpose and keeps going.</p>
+  <p>Levitation is a Solana token built around one idea: every day, value is put back into the token's own liquidity, and a share of trading fees goes to holders in LEVI. It starts small on purpose and keeps going.</p>
   <div class="grid">
     <div class="stat"><small>Total supply</small><b>1,000,000,000</b><small>No new tokens can ever be made</small></div>
-    <div class="stat"><small>Trade fee</small><b>2.8%</b><small>On every transfer, built into the token</small></div>
-    <div class="stat"><small>Rewards paid in</small><b>USDC</b><small>Sent to your wallet automatically</small></div>
+    <div class="stat"><small>Trade fee</small><b>2.9%</b><small>On every transfer, built into the token</small></div>
+    <div class="stat"><small>Rewards paid in</small><b>LEVI</b><small>Sent to your wallet automatically</small></div>
     <div class="stat"><small>Main pool</small><b>Raydium</b><small>LEVI / SOL</small></div>
   </div>
 </section>
 
 <section id="loop">
   <h2>How it works</h2>
-  <p>Every day, Levitation collects its trading fees, pays holder rewards in USDC, and puts its treasury earnings back into LEVI: part is added to the LEVI/SOL pool, part buys LEVI back. Buybacks also happen right after sales. The owner's tokens are never sold into the pool.</p>
+  <p>Every day, Levitation collects its trading fees, sets holder rewards aside in LEVI (nothing is ever sold for them), and puts its treasury earnings back into LEVI: part is added to the LEVI/SOL pool, part buys LEVI back. Buybacks also happen right after sales. The owner's tokens are never sold into the pool.</p>
 </section>
 
 <section id="fees">
-  <h2>Where the 2.8% fee goes</h2>
-  <p>Every LEVI transfer, including buys and sells, sends 2.8% to the token's fee collector. Each day the fees are split:</p>
+  <h2>Where the 2.9% fee goes</h2>
+  <p>Every LEVI transfer, including buys and sells, sends 2.9% to the token's fee collector. Each day the fees are split:</p>
   <ul>
-    <li><b>Holder rewards share</b>: converted to USDC and split among eligible holders. The share depends on the market-cap stage (below).</li>
+    <li><b>Holder rewards share</b>: kept as LEVI (never sold) and split among eligible holders, together with LEVI bought with SOL from the pool's own trading fees. Rewards are saved up and paid out once 24-hour volume reaches $5,000 (or 2% of market cap, whichever is higher). The share depends on the market-cap stage (below).</li>
     <li><b>The rest is the owner's fee share.</b> A slice grows the treasury; the rest is kept as LEVI and never sold. It is not paid out to the owner.</li>
   </ul>
   <div class="note">Plainly: in the early stages, most of the fee goes to the owner side, not to holders. The holder share grows as the market cap grows.</div>
@@ -112,9 +112,9 @@ ul{padding-left:20px;margin:8px 0}
   </div>
   <h3>What happens to the owner's tokens over time</h3>
   <ul>
-    <li>They are <b>not locked</b>. They sit in the owner's ops wallet, and the bot follows a fixed schedule.</li>
-    <li>Once the owner holds 80% of supply, the bot releases <b>4% of supply every 2 months</b> into the LEVI pool, a little each day (half is sold for SOL and paired with the other half as liquidity).</li>
-    <li>Releases stop when the owner is down to 48%. Then the bot collects again from fees and buybacks until 80%, and the cycle repeats.</li>
+    <li>They are <b>never sold</b>. There are no sales from the owner on the chart.</li>
+    <li>They go into the LEVI pool only <b>paired with SOL</b> from the treasury's earnings, which deepens the pool without moving the price.</li>
+    <li>Buybacks and steady small buys only ever buy LEVI.</li>
   </ul>
 </section>
 
@@ -128,7 +128,7 @@ ul{padding-left:20px;margin:8px 0}
     <tr><td>The vesting schedule on Streamflow (once created)</td><td>Holder snapshots and automatic reward payouts</td></tr>
     <tr><td></td><td>Buybacks after sales and daily buybacks from treasury earnings</td></tr>
   </table>
-  <p class="m" id="feeAuthNote">The 2.8% fee setting: the owner keeps the ability to change the fee rate. Any change is visible on-chain and only takes effect after a delay.</p>
+  <p class="m" id="feeAuthNote">The 2.9% fee setting: the owner keeps the ability to change the fee rate. Any change is visible on-chain and only takes effect after a delay.</p>
   <p class="m">The bot is software run by the owner. It runs as long as the owner keeps it running. Everything it does is a normal on-chain transaction anyone can check.</p>
 </section>
 
@@ -144,7 +144,7 @@ ul{padding-left:20px;margin:8px 0}
   <div class="grid">
     <div class="stat"><small>Bought back so far</small><b id="lvBuy">$0</b><small id="lvBbPct">Updated by the bot</small></div>
     <div class="stat"><small>Added to the LEVI pool</small><b id="lvAdd">$0</b><small>From treasury earnings</small></div>
-    <div class="stat"><small>Paid to holders (USDC)</small><b id="lvPaid">$0</b><small>Sent automatically</small></div>
+    <div class="stat"><small>Paid to holders</small><b id="lvPaid">$0</b><small>Sent automatically</small></div>
   </div>
   <h3>Latest bot transactions</h3>
   <ul id="lvTx"><li>Loading…</li></ul>
@@ -160,11 +160,11 @@ ul{padding-left:20px;margin:8px 0}
 
 <section id="claim">
   <h2>Rewards go straight to your wallet</h2>
-  <p>There's nothing to claim and no button to press. Once a day, the bot sends USDC rewards straight to every qualifying wallet.</p>
+  <p>There's nothing to claim and no button to press. Once a day, the bot sends LEVI rewards straight to every qualifying wallet, whenever 24-hour volume is at $5,000 (or 2% of market cap) or more.</p>
   <div class="grid">
-    <div class="stat"><small>Paid in</small><b>USDC</b><small>Shows up in your wallet</small></div>
+    <div class="stat"><small>Paid in</small><b>LEVI</b><small>Shows up in your wallet</small></div>
     <div class="stat"><small>Sent when you reach</small><b>$0.50</b><small>Smaller amounts carry over to the next day</small></div>
-    <div class="stat"><small>Network fees</small><b>Paid for you</b><small>Including opening your USDC account</small></div>
+    <div class="stat"><small>Network fees</small><b>Paid for you</b><small>Including opening your LEVI account</small></div>
   </div>
   <p class="m">You never need to connect your wallet or sign anything to get rewards. Anyone asking you to "claim" Levitation rewards on another site is a scam.</p>
 </section>
