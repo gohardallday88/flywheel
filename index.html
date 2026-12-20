@@ -157,22 +157,32 @@ ul{padding-left:20px;margin:8px 0}
   <h2>Where the fee goes</h2>
   <p>Every LEV transfer, including buys and sells, sends the current tax (see the ladder above) to the token's fee collector. Each day the fees are split:</p>
   <ul>
-    <li><b>Holder rewards share</b>: kept as LEV (never sold) and split among eligible holders, together with LEV bought with SOL from the pool's own trading fees. Rewards are saved up and paid out once 24-hour volume reaches $5,000 (or 2% of market cap, whichever is higher). The share depends on the market-cap stage (below).</li>
+    <li><b>Holder rewards share</b>: kept as LEV (never sold) and split among eligible holders, together with LEV bought with SOL from the pool's own trading fees. Rewards are saved up and paid out once 24-hour volume reaches $5,000 (or 2% of market cap, whichever is higher). The share depends on 24-hour trading volume (below).</li>
     <li><b>Pool trading fees (0.25% of every trade)</b>: 95% stay inside the LEV/SOL pool and keep deepening it; 5% buy LEV for holder rewards. Once 24-hour volume reaches $50,000, the rewards part goes up to 10% (90% stays in the pool).<br>Why this split: the pool is the floor under the price, so almost all of the fees stay there to build it as fast as possible. The rewards part looks small at first because volume is small, but it grows with every trade: the more LEV trades, the more holders get.</li>
     <li><b>The rest is the owner's fee share.</b> A slice grows the treasury; the rest is kept as LEV and never sold. It is not paid out to the owner.</li>
   </ul>
-  <div class="note">Plainly: in the early stages, most of the fee goes to the owner side, not to holders. The holder share grows as the market cap grows.</div>
+  <div class="note">Plainly: while volume is low, most of the tax builds the pool and treasury, not holder rewards. The holder share grows as trading volume grows.</div>
 </section>
 
 <section id="rewards">
-  <h2>Holder rewards by market cap</h2>
-  <p>The rewards share and the minimum holding step up as Levitation grows. A stage only steps up while the pool is healthy. <b>Once a stage is reached, it never steps back down.</b></p>
+  <h2>Holder rewards: they grow with volume</h2>
+  <p>Every day the bot looks at the last 24 hours of trading and sets the holders' share of the tax. Quiet days build the pool; busy days pay holders more. This adjusts automatically, forever.</p>
+  <table>
+    <tr><th>24-hour volume</th><th>Share of the tax to holders</th><th>Kept to build the pool and treasury</th></tr>
+    <tr><td>Under $5,000</td><td>5%</td><td>95%</td></tr>
+    <tr><td>$5,000 – $25,000</td><td>10%</td><td>90%</td></tr>
+    <tr><td>$25,000 – $100,000</td><td>15%</td><td>85%</td></tr>
+    <tr><td>$100,000 – $500,000</td><td>20%</td><td>80%</td></tr>
+    <tr><td>Over $500,000</td><td>25%</td><td>75%</td></tr>
+  </table>
+  <p class="m">Safety rule: while the LEV pool is under 15% of market cap, the holders' share is capped at 10%, so rewards never drain a thin pool.</p>
+  <h3>Minimum holding to qualify (by market cap)</h3>
   <table id="tierTable">
-    <tr><th>Stage</th><th>Market cap</th><th>Minimum you must hold</th><th>Share of fees to holders</th></tr>
-    <tr data-t="0"><td>1</td><td>Under $100K</td><td>$10 of LEV</td><td>10%</td></tr>
-    <tr data-t="1"><td>2</td><td>$100K – $1M</td><td>$25 of LEV</td><td>15%</td></tr>
-    <tr data-t="2"><td>3</td><td>$1M – $10M</td><td>$50 of LEV</td><td>25%</td></tr>
-    <tr data-t="3"><td>4</td><td>$10M+</td><td>$100 of LEV (locked)</td><td>40% (locked)</td></tr>
+    <tr><th>Stage</th><th>Market cap</th><th>Minimum you must hold</th></tr>
+    <tr data-t="0"><td>1</td><td>Under $100K</td><td>$10 of LEV</td></tr>
+    <tr data-t="1"><td>2</td><td>$100K – $1M</td><td>$25 of LEV</td></tr>
+    <tr data-t="2"><td>3</td><td>$1M – $10M</td><td>$50 of LEV</td></tr>
+    <tr data-t="3"><td>4</td><td>$10M+</td><td>$100 of LEV</td></tr>
   </table>
   </section>
 
