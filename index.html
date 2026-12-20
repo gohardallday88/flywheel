@@ -70,7 +70,7 @@ ul{padding-left:20px;margin:8px 0}
   <p>Levitation is a Solana token built around one idea: every day, value is put back into the token's own liquidity, and a share of trading fees goes to holders in LEVI. It starts small on purpose and keeps going.</p>
   <div class="grid">
     <div class="stat"><small>Total supply</small><b>1,000,000,000</b><small>No new tokens can ever be made</small></div>
-    <div class="stat"><small>Trade fee</small><b>2.9%</b><small>On every transfer, built into the token</small></div>
+    <div class="stat"><small>Trade fee</small><b>2.9%–9.9%</b><small>On every transfer; higher while the pool is shallow</small></div>
     <div class="stat"><small>Rewards paid in</small><b>LEVI</b><small>Sent to your wallet automatically</small></div>
     <div class="stat"><small>Main pool</small><b>Raydium</b><small>LEVI / SOL</small></div>
   </div>
@@ -82,8 +82,17 @@ ul{padding-left:20px;margin:8px 0}
 </section>
 
 <section id="fees">
-  <h2>Where the 2.9% fee goes</h2>
-  <p>Every LEVI transfer, including buys and sells, sends 2.9% to the token's fee collector. Each day the fees are split:</p>
+  <h2>The tax ladder</h2>
+  <p>While the LEVI pool is under 20% of the market cap, the tax on buys, sells and transfers is higher, and it steps down as LEVI grows:</p>
+  <ul>
+    <li><b>Market cap under $10,000:</b> 9.9%</li>
+    <li><b>$10,000 to $100,000:</b> 5.9%</li>
+    <li><b>Over $100,000, or whenever the pool is at 20% of market cap:</b> 2.9%</li>
+  </ul>
+  <p><b>Why:</b> at a tiny market cap, one big buy-and-dump can wreck the chart for everyone. The higher tax makes that unprofitable and builds the pool faster, so the floor under the price gets strong before the tax comes down. The bot checks every hour; each change takes about 4 days to take effect on Solana.</p>
+  <p><b>Two ways in:</b> if you want all your LEVI up front, buy it on the chart and pay the current tax. Or <a href="#fund">add to the pool</a>: you only ever pay the base 2.9% (the bot covers the difference), your SOL deepens the pool, and you get LEVI right away plus more over 24 hours and a 60-day bonus.</p>
+  <h2>Where the fee goes</h2>
+  <p>Every LEVI transfer, including buys and sells, sends the current tax (see the ladder above) to the token's fee collector. Each day the fees are split:</p>
   <ul>
     <li><b>Holder rewards share</b>: kept as LEVI (never sold) and split among eligible holders, together with LEVI bought with SOL from the pool's own trading fees. Rewards are saved up and paid out once 24-hour volume reaches $5,000 (or 2% of market cap, whichever is higher). The share depends on the market-cap stage (below).</li>
     <li><b>Pool trading fees (0.25% of every trade)</b>: 95% stay inside the LEVI/SOL pool and keep deepening it; 5% buy LEVI for holder rewards. Once 24-hour volume reaches $50,000, the rewards part goes up to 10% (90% stays in the pool).<br>Why this split: the pool is the floor under the price, so almost all of the fees stay there to build it as fast as possible. The rewards part looks small at first because volume is small, but it grows with every trade: the more LEVI trades, the more holders get.</li>
@@ -131,7 +140,7 @@ ul{padding-left:20px;margin:8px 0}
     <tr><td></td><td>Buybacks after sales and daily buybacks from treasury earnings</td></tr>
     <tr><td></td><td>Contributor buys and bonus payouts</td></tr>
   </table>
-  <p class="m" id="feeAuthNote">The 2.9% fee setting: the owner keeps the ability to change the fee rate. Any change is visible on-chain and only takes effect after a delay.</p>
+  <p class="m" id="feeAuthNote">The fee setting: the owner keeps the ability to change the fee rate. Any change is visible on-chain and only takes effect after a delay.</p>
   <p class="m">The bot is software run by the owner. It runs as long as the owner keeps it running. Everything it does is a normal on-chain transaction anyone can check.</p>
 </section>
 
@@ -151,7 +160,7 @@ ul{padding-left:20px;margin:8px 0}
   <ul>
     <li><b>Over the first day:</b> LEVI within about 2 minutes, then more every hour for 24 hours.</li>
     <li><b>Over the next 60 days:</b> a thank-you bonus from the project wallet worth <b>95% of what you sent after the pool fee</b> (the 75% that went into the pool plus 20% extra, about $46), counted in LEVI at that day's price and sent to you a little every day.</li>
-    <li>In total, about <b>$58 worth of LEVI for every $50</b> at the day's price, most of it over time. (Like every LEVI transfer, the LEVI you receive carries the 2.9% token tax.) If LEVI's price rises while it's paid out, what you receive is worth more.</li>
+    <li>In total, about <b>$58 worth of LEVI for every $50</b> at the day's price, most of it over time. (Contributors only ever pay the base 2.9% token tax on the LEVI they receive, even while the ladder is higher: the bot adds the difference.) If LEVI's price rises while it's paid out, what you receive is worth more.</li>
   </ul>
   <h3>Why it helps</h3>
   <ul>
