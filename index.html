@@ -31,6 +31,24 @@ h1{background:linear-gradient(180deg,#b8f5c0,#4CC25A);-webkit-background-clip:te
 .lev .read{position:absolute;right:14px;top:12px;text-align:right;font-size:14px}
 .lev .read b{display:block;font-size:22px;color:var(--g)}
 .lev .coin{position:absolute;bottom:46px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#b8f5c0,#4CC25A 60%,#1d6a2a);color:#0A0E0B;font-size:10px;line-height:14px;text-align:center;font-weight:900;animation:rise linear infinite;opacity:0}
+/* ===== LEVITATION STAGES: the bot changes as market cap and the pool grow ===== */
+.stagebar{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.stagebar span{flex:1 1 110px;text-align:center;font-size:12px;padding:7px 4px;border:1px solid var(--line);border-radius:8px;color:var(--m);background:rgba(0,0,0,.25)}
+.stagebar span.on{color:#0A0E0B;background:var(--g);border-color:var(--g);font-weight:800;box-shadow:0 0 18px rgba(76,194,90,.6)}
+.stagebar span.done{color:var(--g);border-color:rgba(76,194,90,.5)}
+.halo{position:absolute;left:50%;width:150px;height:150px;margin-left:-75px;border-radius:50%;pointer-events:none;transition:bottom 2.5s cubic-bezier(.2,.8,.2,1);opacity:0}
+.orbit{position:absolute;inset:0;animation:spin 6s linear infinite}
+.orbit i{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d9ffe0,#4CC25A 60%,#1d6a2a);box-shadow:0 0 10px #4CC25A}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 30px 6px rgba(76,194,90,.35)}50%{box-shadow:0 0 60px 18px rgba(76,194,90,.6)}}
+body[data-stage="1"] .halo{opacity:1}
+body[data-stage="2"] .halo{opacity:1;animation:pulse 3s ease-in-out infinite}
+body[data-stage="3"] .halo,body[data-stage="4"] .halo{opacity:1;animation:pulse 2s ease-in-out infinite;border:2px solid rgba(184,245,192,.6)}
+body[data-stage="4"] .halo{border-color:#eaffd0;box-shadow:0 0 80px 30px rgba(200,255,140,.5)}
+body[data-stage="2"] header img{animation-duration:3.5s;filter:drop-shadow(0 24px 34px rgba(76,194,90,.6))}
+body[data-stage="3"] header img,body[data-stage="4"] header img{animation-duration:3s;filter:drop-shadow(0 30px 44px rgba(120,230,120,.75)) brightness(1.1)}
+body[data-charged="1"] .lev .beam{background:linear-gradient(0deg,rgba(150,255,150,.6),transparent)}
+body[data-charged="1"] header img{outline:3px solid rgba(76,194,90,.5);outline-offset:6px}
 @keyframes rise{0%{transform:translateY(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-280px);opacity:0}}
 h1{font-size:44px;letter-spacing:4px;margin:14px 0 0}
 .tag{color:var(--g);font-size:20px;margin:4px 0 20px}
@@ -97,10 +115,15 @@ ul{padding-left:20px;margin:8px 0}
   <div class="lev" id="lev">
     <div class="marks" id="levMarks"></div>
     <div class="beam" id="levBeam" style="height:0"></div>
+    <div class="halo" id="levHalo" style="bottom:20px"><div class="orbit" id="levOrbit"></div></div>
     <img class="bot" id="levBot" src="logo.png" alt="" style="bottom:60px">
     <div class="read"><small class="m">Market cap</small><b id="levCap">…</b><small class="m">Pool</small><b id="levPool">…</b></div>
     <div class="ground"></div>
   </div>
+  <div class="stagebar" id="stageBar">
+    <span>Grounded<br>under $10K</span><span>Lift-off<br>$10K+</span><span>Levitating<br>$100K+</span><span>Soaring<br>$1M+</span><span>Orbit<br>$10M+</span>
+  </div>
+  <p class="m" style="font-size:14px">Each stage changes the bot: lift-off brings a coin orbit, levitating adds a pulsing aura, soaring and orbit grow it brighter, and the whole page reacts. When the pool reaches the 20% target, the bot is <b>fully charged</b> and its glow turns bright.</p>
   <p class="m" style="font-size:14px">Height: market cap from $100 to $10M (each line is 10×). Glow: the pool's share of market cap, full at the 20% target. <b>Feeding the LP raises the Levitation.</b></p>
 </section>
 
@@ -312,19 +335,29 @@ function levSet(mcap, ratio) {
   $("levBot").style.bottom = (46 + t * h) + "px";
   const g = Math.max(0.08, Math.min(1, ratio / 0.2));
   $("levBeam").style.height = (t * h + 30) + "px"; $("levBeam").style.opacity = g;
-  $("levCap").textContent = "$" + fmt(mcap, 0); $("levPool").textContent = (ratio * 100).toFixed(1) + "% of cap";
+  $("levCap").textContent = "$" + fmt(mcap, 0); $("levPool").textContent = (ratio * 100).toFixed(1) + "% of cap" + (ratio >= 0.2 ? " · fully charged" : "");
+  const stage = mcap >= 1e7 ? 4 : mcap >= 1e6 ? 3 : mcap >= 1e5 ? 2 : mcap >= 1e4 ? 1 : 0;
+  document.body.dataset.stage = stage; document.body.dataset.charged = ratio >= 0.2 ? 1 : 0;
+  [...$("stageBar").children].forEach((el, i) => el.className = i === stage ? "on" : i < stage ? "done" : "");
+  $("levHalo").style.bottom = (46 + t * h - 27) + "px";
+  const o = $("levOrbit"), n = [0, 4, 6, 8, 12][stage];
+  if (o.childElementCount !== n) { o.innerHTML = ""; for (let i = 0; i < n; i++) { const c = document.createElement("i"); const a = i / n * 6.283; c.style.left = (69 + 70 * Math.cos(a)) + "px"; c.style.top = (69 + 70 * Math.sin(a)) + "px"; o.appendChild(c); } }
+  BG.speed = 1 + stage * 0.8; BG.count = 38 + stage * 18;
 }
 // ----- background: infinity coins drifting upward, slowly -----
+const BG = { speed: 1, count: 38 };
 (function () {
   const cv = $("bgfx"), x = cv.getContext("2d"); let W, H, P = [];
   const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
   size(); addEventListener("resize", size);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  for (let i = 0; i < 38; i++) P.push({ x: Math.random(), y: Math.random(), r: 3 + Math.random() * 7, v: 0.00012 + Math.random() * 0.00035, a: 0.08 + Math.random() * 0.22, w: Math.random() * 6.28 });
+  const add = () => P.push({ x: Math.random(), y: 1.05, r: 3 + Math.random() * 7, v: 0.00012 + Math.random() * 0.00035, a: 0.08 + Math.random() * 0.22, w: Math.random() * 6.28 });
+  for (let i = 0; i < 38; i++) { add(); P[i].y = Math.random(); }
   function draw(t) {
+    while (P.length < BG.count) add();
     x.clearRect(0, 0, W, H);
     for (const p of P) {
-      if (!reduce) { p.y -= p.v * 16; p.w += 0.01; if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); } }
+      if (!reduce) { p.y -= p.v * 16 * BG.speed; p.w += 0.01; if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); } }
       const px = (p.x + Math.sin(p.w) * 0.01) * W, py = p.y * H;
       x.globalAlpha = p.a; x.fillStyle = "#4CC25A"; x.beginPath(); x.arc(px, py, p.r, 0, 6.283); x.fill();
       x.globalAlpha = p.a * 1.6; x.fillStyle = "#0A0E0B"; x.font = `bold ${p.r * 1.3}px system-ui`; x.textAlign = "center"; x.textBaseline = "middle";
