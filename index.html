@@ -58,7 +58,13 @@ ul{padding-left:20px;margin:8px 0}
   <div class="tag">$LEVI · The flow is below us.</div>
   <div class="tag"><b>Feeding the LP raises the Levitation.</b></div>
   <div class="m" style="font-size:18px;margin:-12px 0 20px">No buys? No worries. Slow and steady wins the race. 🐢</div>
-  <div class="ca"><span id="caText">Contract: (set after launch)</span><button class="sec" id="copyCa" type="button">Copy</button></div>
+  <div style="text-align:left;max-width:640px;margin:0 auto 18px">
+    <p style="margin:6px 0"><b>1. To BUY LEVI on the chart</b>: paste this token contract into your wallet or exchange and press Buy. Never send SOL to it.</p>
+    <div class="ca"><span id="caText">Contract: (set after launch)</span><button class="sec" id="copyCa" type="button">Copy</button></div>
+    <p style="margin:14px 0 6px"><b>2. To ADD TO THE POOL</b>: send SOL ($5 or more, from your own wallet) to this project wallet. That counts as a contribution automatically.</p>
+    <div class="ca"><span>AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU</span><button class="sec" id="copyOpsTop" type="button">Copy</button></div>
+    <p class="m" style="margin:8px 0 0">Two different addresses, two different routes in. Buying on the chart: all your LEVI right away, at the current tax. Adding to the pool: LEVI within about 2 minutes, more every hour for 24 hours, a 60-day bonus, and only the base 2.9% tax.</p>
+  </div>
   <nav>
     <a href="#what">What it is</a><a href="#loop">How it works</a><a href="#fees">Fees</a><a href="#rewards">Rewards</a>
     <a href="#supply">Supply</a><a href="#locked">What's locked</a><a href="#fund">Add to the pool</a><a href="#live">Live</a><a href="#dex">DexScreener fund</a><a href="#claim">Payouts</a>
@@ -148,6 +154,7 @@ ul{padding-left:20px;margin:8px 0}
   <h2>Add to the pool</h2>
   <p><b>Feeding the LP raises the Levitation.</b></p>
   <p><b>The pool target: 75–100 million LEVI (15–20% of market cap).</b> Buys take LEVI out of the pool; every bit of SOL that comes in, from contributions and the project, puts it back. The bot keeps refilling toward the target, so the deeper the pool, the more solid the floor under the price.</p>
+  <p class="m"><b>This is the project wallet, not the token contract.</b> Send SOL here to add to the pool. To buy on the chart instead, use the token contract at the top of the page. Never send SOL to the token contract: it isn't a wallet, and anything sent to it is lost.</p>
   <p>Anyone can help Levitation build faster by sending <b>SOL</b> to the project wallet, and you get LEVI back for it, a little now and more over time:</p>
   <div class="ca"><span id="opsText">AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU</span><button class="sec" id="copyOps" type="button">Copy</button></div>
   <h3>What happens to your SOL (example: $50)</h3>
@@ -260,6 +267,7 @@ async function live() {
 }
 live(); setInterval(live, 30000);
 $("copyOps").onclick = () => navigator.clipboard.writeText($("opsText").textContent).then(() => $("copyOps").textContent = "Copied").catch(() => {});
+$("copyOpsTop").onclick = () => navigator.clipboard.writeText("AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU").then(() => $("copyOpsTop").textContent = "Copied").catch(() => {});
 $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CONFIG.MINT).then(() => $("copyCa").textContent = "Copied").catch(() => {}); };
 [["poolLink","POOL_URL"],["lockLink","LOCK_URL"],["xLink","X_URL"]].forEach(([id,k]) => { if (CONFIG[k]) $(id).href = CONFIG[k]; else $(id).style.display = "none"; });
 }
