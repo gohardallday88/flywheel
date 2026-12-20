@@ -60,7 +60,7 @@ ul{padding-left:20px;margin:8px 0}
   <div class="ca"><span id="caText">Contract: (set after launch)</span><button class="sec" id="copyCa" type="button">Copy</button></div>
   <nav>
     <a href="#what">What it is</a><a href="#loop">How it works</a><a href="#fees">Fees</a><a href="#rewards">Rewards</a>
-    <a href="#supply">Supply &amp; the 80%</a><a href="#locked">What's locked</a><a href="#live">Live</a><a href="#dex">DexScreener fund</a><a href="#claim">Payouts</a>
+    <a href="#supply">Supply &amp; the 80%</a><a href="#locked">What's locked</a><a href="#fund">Add to the treasury</a><a href="#live">Live</a><a href="#dex">DexScreener fund</a><a href="#claim">Payouts</a>
   </nav>
 </header>
 
@@ -130,6 +130,19 @@ ul{padding-left:20px;margin:8px 0}
   </table>
   <p class="m" id="feeAuthNote">The 2.9% fee setting: the owner keeps the ability to change the fee rate. Any change is visible on-chain and only takes effect after a delay.</p>
   <p class="m">The bot is software run by the owner. It runs as long as the owner keeps it running. Everything it does is a normal on-chain transaction anyone can check.</p>
+</section>
+
+<section id="fund">
+  <h2>Add to the treasury</h2>
+  <p>Anyone can help Levitation build faster by sending <b>SOL</b> to the project's ops wallet:</p>
+  <div class="ca"><span id="opsText">AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU</span><button class="sec" id="copyOps" type="button">Copy</button></div>
+  <ul>
+    <li>The bot puts it to work automatically. First it deepens the <b>LEVI/SOL pool</b> (up to 20% of market cap), then the rest goes into the <b>treasury</b>, where it earns fees every day.</li>
+    <li>A deeper pool means steadier trading: each buy and sell moves the price less, so the market cap can grow on solid ground.</li>
+    <li>A bigger treasury earns more each day, and those earnings go back into LEVI: more liquidity, more buybacks and more holder rewards.</li>
+    <li>The faster the liquidity and the treasury build, the faster the whole project builds.</li>
+  </ul>
+  <p class="m">Send SOL on the Solana network only. Double-check the address before you send. It's a contribution to the project: nothing is sent back for it.</p>
 </section>
 
 <section id="live">
@@ -219,6 +232,7 @@ async function live() {
   } catch (e) { console.log("live data error", e); }
 }
 live(); setInterval(live, 30000);
+$("copyOps").onclick = () => navigator.clipboard.writeText($("opsText").textContent).then(() => $("copyOps").textContent = "Copied").catch(() => {});
 $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CONFIG.MINT).then(() => $("copyCa").textContent = "Copied").catch(() => {}); };
 [["poolLink","POOL_URL"],["lockLink","LOCK_URL"],["xLink","X_URL"]].forEach(([id,k]) => { if (CONFIG[k]) $(id).href = CONFIG[k]; else $(id).style.display = "none"; });
 }
