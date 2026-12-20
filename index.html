@@ -60,7 +60,7 @@ ul{padding-left:20px;margin:8px 0}
   <div class="ca"><span id="caText">Contract: (set after launch)</span><button class="sec" id="copyCa" type="button">Copy</button></div>
   <nav>
     <a href="#what">What it is</a><a href="#loop">How it works</a><a href="#fees">Fees</a><a href="#rewards">Rewards</a>
-    <a href="#supply">Supply &amp; the 80%</a><a href="#locked">What's locked</a><a href="#dex">DexScreener fund</a><a href="#claim">Payouts</a><a href="#risk">Risks</a>
+    <a href="#supply">Supply &amp; the 80%</a><a href="#locked">What's locked</a><a href="#live">Live</a><a href="#dex">DexScreener fund</a><a href="#claim">Payouts</a><a href="#risk">Risks</a>
   </nav>
 </header>
 
@@ -132,6 +132,24 @@ ul{padding-left:20px;margin:8px 0}
   <p class="m">The bot is software run by the owner. It runs as long as the owner keeps it running. Everything it does is a normal on-chain transaction anyone can check.</p>
 </section>
 
+<section id="live">
+  <h2>Live: the flywheel at work</h2>
+  <p>Read straight from the Solana blockchain every 30 seconds. Nothing here is typed in by hand.</p>
+  <div class="grid">
+    <div class="stat"><small>FLY price</small><b id="lvPrice">…</b><small id="lvMcap">Market cap …</small></div>
+    <div class="stat"><small>FLY/SOL pool</small><b id="lvPool">…</b><small id="lvPoolAmt">…</small></div>
+    <div class="stat"><small>Pool vs. market cap</small><b id="lvRatio">…</b><small>Target 15–20%</small></div>
+    <div class="stat"><small>Treasury (SOL/USDC, earning fees)</small><b id="lvTreas">…</b><small>Its earnings go back into FLY</small></div>
+  </div>
+  <div class="grid">
+    <div class="stat"><small>Bought back so far</small><b id="lvBuy">$0</b><small id="lvBbPct">Updated by the bot</small></div>
+    <div class="stat"><small>Added to the FLY pool</small><b id="lvAdd">$0</b><small>From treasury earnings</small></div>
+    <div class="stat"><small>Paid to holders (USDC)</small><b id="lvPaid">$0</b><small>Sent automatically</small></div>
+  </div>
+  <h3>Latest bot transactions</h3>
+  <ul id="lvTx"><li>Loading…</li></ul>
+</section>
+
 <section id="dex">
   <h2>DexScreener listing fund</h2>
   <p>Once buybacks cover all of a day's sales, extra money is saved to pay for FLYWHEEL's DexScreener Enhanced Token Info.</p>
@@ -180,11 +198,39 @@ const $ = id => document.getElementById(id);
 if (CONFIG.MINT) $("caText").textContent = CONFIG.MINT;
 fetch("status.json?" + Date.now()).then(r => r.ok ? r.json() : null).then(j => {
   if (!j) return;
+  const u = n => "$" + (n || 0).toLocaleString(undefined, { maximumFractionDigits: 2 });
+  $("lvBuy").textContent = u(j.boughtBackUsd); $("lvAdd").textContent = u(j.addedToPoolUsd); $("lvPaid").textContent = u(j.paidToHoldersUsd);
+  if (j.buybackPct != null) $("lvBbPct").textContent = `Today: ${j.buybackPct}% of each sale bought back`;
   const t = j.dexscreenerTarget || 299, v = Math.min(j.dexscreenerSaved || 0, t);
   $("dsAmt").textContent = j.dexscreenerPaid ? "Paid ✓" : `$${v.toFixed(0)} of $${t}`;
   $("dsBar").style.width = (j.dexscreenerPaid ? 100 : 100 * v / t) + "%";
   $("dsNote").textContent = j.dexscreenerPaid ? "DexScreener info is paid for" : v >= t ? "Fully saved: ready to order" : "Updated " + new Date(j.updated).toLocaleDateString();
 }).catch(() => {});
+// ----- live chain data -----
+const LIVE = { POOL: "62haaiNVMHzz39UL1sRKhrNTBFJfL9tenRvMTX55uLqV", TREASURY: "47hq28mcL7q5GhBg7epyGF2dnuJd4MKFt8QhT7CzYUp4", OPS: "AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU", RPC: "https://solana-rpc.publicnode.com" };
+const rpc = (method, params) => fetch(LIVE.RPC, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }).then(r => r.json()).then(j => j.result);
+const fmt = (n, d = 2) => n.toLocaleString(undefined, { maximumFractionDigits: d });
+async function live() {
+  try {
+    const r = await fetch(`https://api-v3.raydium.io/pools/info/ids?ids=${LIVE.POOL},${LIVE.TREASURY}`).then(r => r.json());
+    const [p, t] = r.data;
+    const flyA = p.mintA.address === CONFIG.MINT;
+    const fly = flyA ? p.mintAmountA : p.mintAmountB, sol = flyA ? p.mintAmountB : p.mintAmountA;
+    const solUsd = t.mintA.symbol.includes("SOL") ? t.price : 1 / t.price;
+    const price = sol / fly * solUsd, mcap = price * 1e9, liq = sol * solUsd * 2;
+    $("lvPrice").textContent = "$" + price.toPrecision(3);
+    $("lvMcap").textContent = "Market cap $" + fmt(mcap, 0);
+    $("lvPool").textContent = "$" + fmt(liq, 0);
+    $("lvPoolAmt").textContent = `${fmt(sol, 3)} SOL + ${fmt(fly, 0)} FLY`;
+    $("lvRatio").textContent = (100 * liq / mcap).toFixed(1) + "%";
+    const acc = await rpc("getTokenAccountsByOwner", [LIVE.OPS, { mint: t.lpMint.address }, { encoding: "jsonParsed" }]);
+    const lp = (acc?.value || []).reduce((a, x) => a + (x.account.data.parsed.info.tokenAmount.uiAmount || 0), 0);
+    $("lvTreas").textContent = "$" + fmt(t.tvl * lp / t.lpAmount, 2);
+    const sigs = await rpc("getSignaturesForAddress", [LIVE.OPS, { limit: 8 }]);
+    $("lvTx").innerHTML = (sigs || []).map(s => `<li>${s.blockTime ? new Date(s.blockTime * 1000).toLocaleString() : ""} · <a href="https://solscan.io/tx/${s.signature}" target="_blank" rel="noopener">${s.signature.slice(0, 8)}…</a>${s.err ? " (failed)" : ""}</li>`).join("") || "<li>No transactions yet</li>";
+  } catch (e) { console.log("live data error", e); }
+}
+live(); setInterval(live, 30000);
 $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CONFIG.MINT).then(() => $("copyCa").textContent = "Copied").catch(() => {}); };
 [["poolLink","POOL_URL"],["lockLink","LOCK_URL"],["xLink","X_URL"]].forEach(([id,k]) => { if (CONFIG[k]) $(id).href = CONFIG[k]; else $(id).style.display = "none"; });
 }
