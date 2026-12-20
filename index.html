@@ -260,20 +260,13 @@ ul{padding-left:20px;margin:8px 0}
 
 <section id="live">
   <h2>Live: the flywheel at work</h2>
-  <p>Read straight from the Solana blockchain every 30 seconds. Nothing here is typed in by hand.</p>
+  <p>Liquidity, pool share and market cap, read straight from the blockchain and refreshed every 30 seconds. Nothing here is typed in by hand.</p>
   <div class="grid">
     <div class="stat"><small>LEV price</small><b id="lvPrice">…</b><small id="lvMcap">Market cap …</small></div>
     <div class="stat"><small>LEV/SOL pool</small><b id="lvPool">…</b><small id="lvPoolAmt">…</small></div>
     <div class="stat"><small>Pool vs. market cap</small><b id="lvRatio">…</b><small>Target 15–20%</small></div>
     <div class="stat"><small>Treasury (in Raydium's main SOL/USDC pool)</small><b id="lvTreas">…</b><small>85% compound · 10% to LEV · 5% owner (USDC)</small></div>
   </div>
-  <div class="grid">
-    <div class="stat"><small>Bought back so far</small><b id="lvBuy">$0</b><small id="lvBbPct">Updated by the bot</small></div>
-    <div class="stat"><small>Added to the LEV pool</small><b id="lvAdd">$0</b><small>From treasury earnings</small></div>
-    <div class="stat"><small>Paid to holders</small><b id="lvPaid">$0</b><small>Sent automatically</small></div>
-  </div>
-  <h3>Latest bot transactions</h3>
-  <ul id="lvTx"><li>Loading…</li></ul>
 </section>
 
 <section id="dex">
@@ -314,8 +307,8 @@ if (CONFIG.MINT) $("caText").textContent = CONFIG.MINT;
 fetch("status.json?" + Date.now()).then(r => r.ok ? r.json() : null).then(j => {
   if (!j) return;
   const u = n => "$" + (n || 0).toLocaleString(undefined, { maximumFractionDigits: 2 });
-  $("lvBuy").textContent = u(j.boughtBackUsd); $("lvAdd").textContent = u(j.addedToPoolUsd); $("lvPaid").textContent = u(j.paidToHoldersUsd);
-  if (j.buybackPct != null) $("lvBbPct").textContent = `Today: ${j.buybackPct}% of each sale bought back`;
+  // (bot totals boxes removed from the Live section)
+  // (bot totals boxes removed from the Live section)
   const t = j.dexscreenerTarget || 299, v = Math.min(j.dexscreenerSaved || 0, t);
   $("dsAmt").textContent = j.dexscreenerPaid ? "Paid ✓" : `$${v.toFixed(0)} of $${t}`;
   $("dsBar").style.width = (j.dexscreenerPaid ? 100 : 100 * v / t) + "%";
@@ -342,8 +335,6 @@ async function live() {
     const acc = await rpc("getAccountInfo", [LIVE.TREASURY_LP, { encoding: "jsonParsed" }]);
     const lp = acc?.value?.data?.parsed?.info?.tokenAmount?.uiAmount || 0;
     $("lvTreas").textContent = "$" + fmt(t.tvl * lp / t.lpAmount, 2);
-    const sigs = await rpc("getSignaturesForAddress", [LIVE.OPS, { limit: 8 }]);
-    $("lvTx").innerHTML = (sigs || []).map(s => `<li>${s.blockTime ? new Date(s.blockTime * 1000).toLocaleString() : ""} · <a href="https://solscan.io/tx/${s.signature}" target="_blank" rel="noopener">${s.signature.slice(0, 8)}…</a>${s.err ? " (failed)" : ""}</li>`).join("") || "<li>No transactions yet</li>";
   } catch (e) { console.log("live data error", e); }
 }
 // ----- levitation height: the bot rises with market cap (log scale $100 -> $10M), the glow grows with the pool ratio -----
