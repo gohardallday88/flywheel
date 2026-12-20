@@ -207,7 +207,7 @@ fetch("status.json?" + Date.now()).then(r => r.ok ? r.json() : null).then(j => {
   $("dsNote").textContent = j.dexscreenerPaid ? "DexScreener info is paid for" : v >= t ? "Fully saved: ready to order" : "Updated " + new Date(j.updated).toLocaleDateString();
 }).catch(() => {});
 // ----- live chain data -----
-const LIVE = { POOL: "62haaiNVMHzz39UL1sRKhrNTBFJfL9tenRvMTX55uLqV", TREASURY: "47hq28mcL7q5GhBg7epyGF2dnuJd4MKFt8QhT7CzYUp4", OPS: "AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU", RPC: "https://solana-rpc.publicnode.com" };
+const LIVE = { POOL: "62haaiNVMHzz39UL1sRKhrNTBFJfL9tenRvMTX55uLqV", TREASURY: "47hq28mcL7q5GhBg7epyGF2dnuJd4MKFt8QhT7CzYUp4", OPS: "AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU", TREASURY_LP: "7vNc7G8feSBej9mTPdkavSLdaFu5rdKkh3Qkoj9J62db", RPC: "https://solana-rpc.publicnode.com" };
 const rpc = (method, params) => fetch(LIVE.RPC, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }).then(r => r.json()).then(j => j.result);
 const fmt = (n, d = 2) => n.toLocaleString(undefined, { maximumFractionDigits: d });
 async function live() {
@@ -223,8 +223,8 @@ async function live() {
     $("lvPool").textContent = "$" + fmt(liq, 0);
     $("lvPoolAmt").textContent = `${fmt(sol, 3)} SOL + ${fmt(fly, 0)} FLY`;
     $("lvRatio").textContent = (100 * liq / mcap).toFixed(1) + "%";
-    const acc = await rpc("getTokenAccountsByOwner", [LIVE.OPS, { mint: t.lpMint.address }, { encoding: "jsonParsed" }]);
-    const lp = (acc?.value || []).reduce((a, x) => a + (x.account.data.parsed.info.tokenAmount.uiAmount || 0), 0);
+    const acc = await rpc("getAccountInfo", [LIVE.TREASURY_LP, { encoding: "jsonParsed" }]);
+    const lp = acc?.value?.data?.parsed?.info?.tokenAmount?.uiAmount || 0;
     $("lvTreas").textContent = "$" + fmt(t.tvl * lp / t.lpAmount, 2);
     const sigs = await rpc("getSignaturesForAddress", [LIVE.OPS, { limit: 8 }]);
     $("lvTx").innerHTML = (sigs || []).map(s => `<li>${s.blockTime ? new Date(s.blockTime * 1000).toLocaleString() : ""} · <a href="https://solscan.io/tx/${s.signature}" target="_blank" rel="noopener">${s.signature.slice(0, 8)}…</a>${s.err ? " (failed)" : ""}</li>`).join("") || "<li>No transactions yet</li>";
