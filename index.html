@@ -83,6 +83,11 @@ input{background:var(--bg);color:var(--t);border:1px solid var(--line);border-ra
 #msg{min-height:22px;font-size:15px}
 footer{color:var(--m);font-size:13px;text-align:center;padding:30px 0 50px}
 ul{padding-left:20px;margin:8px 0}
+nav a.on{background:var(--g);color:#06231b;border-color:var(--g);font-weight:700}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 6px}
+.pager .pg{color:var(--m);font-size:14px}
+section.pg-hide{display:none}
+
 .ph{border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:12px;transition:border-color .6s,box-shadow .6s;background:rgba(127,127,127,.06)}
 .ph.ok{border-color:var(--g);box-shadow:0 0 24px rgba(76,194,90,.35)}
 .ph .big{font-size:34px;font-weight:800;color:#8a8f8b}.ph.ok .big{color:var(--g)}
@@ -113,7 +118,7 @@ ul{padding-left:20px;margin:8px 0}
     <p class="m" style="margin:8px 0 0">Two different addresses, two different routes in. Buying on the chart: all your LEV right away, at the current tax. Adding to the pool: LEV within about 2 minutes, more every hour for 24 hours, a 60-day bonus, and only the base 2.9% tax.</p>
   </div>
   <nav>
-    <a href="#height">Levitation height</a><a href="#poolhealth">Pool health</a><a href="#what">What it is</a><a href="#loop">How it works</a><a href="#fees">Fees</a><a href="#rewards">Rewards</a>
+    <a href="#height">Levitation height</a><a href="#poolhealth">Pool health</a><a href="#whymoves">Why the price swings</a><a href="#what">What it is</a><a href="#loop">How it works</a><a href="#fees">Fees</a><a href="#rewards">Rewards</a>
     <a href="#supply">Supply</a><a href="#locked">What's locked</a><a href="#pool4">Why a 4% pool</a><a href="#treasury">Treasury</a><a href="#fund">Add to the pool</a><a href="#live">Live</a><a href="#dex">DexScreener fund</a><a href="#claim">Payouts</a>
   </nav>
 </header>
@@ -151,6 +156,25 @@ ul{padding-left:20px;margin:8px 0}
     </div>
     <p class="m" id="phEta" style="margin-top:10px">…</p>
   </div>
+</section>
+
+<section id="whymoves">
+  <h2>Why buys and sells move the price so much right now</h2>
+  <p>LEV's price comes from the LEV/SOL pool: the ratio of SOL to LEV inside it. Every buy puts SOL in and takes LEV out; every sell does the opposite. <b>How far one trade moves the price depends on how big the trade is compared to the pool.</b></p>
+  <p>Right now the pool is still small next to the market cap (see the Pool health page). So a $50 trade is a big piece of the pool, and the price jumps up or drops down a lot. That's why the chart swings hard on fairly small buys and sells.</p>
+  <h3>What a trade does today vs. when the pool is built</h3>
+  <table id="wmTable">
+    <tr><th>Trade</th><th>Pool today</th><th>Pool at 15% target</th><th>Pool at 20% target</th></tr>
+    <tr><td colspan="4" class="m">loading live numbers…</td></tr>
+  </table>
+  <p class="m" style="font-size:14px">Live from the pool, rough estimates (before fees and tax), at today's market cap. Buys push the price up, sells push it down.</p>
+  <h3>The pool builds itself</h3>
+  <ul>
+    <li><b>Every trade feeds it:</b> 4% of every buy and sell is a pool fee, and almost all of it stays in the pool.</li>
+    <li><b>The bot adds to it:</b> SOL from contributions, the project's deposits and the treasury's earnings goes into the pool first (paired with LEV), until the pool reaches 15% of the market cap.</li>
+    <li><b>So over time, each trade moves the price less.</b> Big sells stop crashing the chart, and the floor under the price gets stronger.</li>
+  </ul>
+  <div class="note">On its own the pool fills slowly, from trading fees. <b>Every contribution speeds it up</b>: about three-quarters of what you add goes straight into the pool with matching LEV, so $50 added makes the pool about $73 deeper, and you get LEV back plus the 60-day bonus. More people adding to the pool means a steadier chart for everyone, sooner.</div>
 </section>
 
 <section id="what">
@@ -369,6 +393,16 @@ async function live() {
     $("lvPoolAmt").textContent = `${fmt(sol, 3)} SOL + ${fmt(fly, 0)} LEV`;
     $("lvRatio").textContent = (100 * liq / mcap).toFixed(1) + "%";
     levSet(mcap, liq / mcap);
+    // ----- why trades move the price (owner Dec 21, 8:08 AM): live examples, today vs at the 15% / 20% pool targets -----
+    try {
+      const pctMove = (S, usd, buy) => { const b = usd / solUsd; if (!buy && b >= S) return -99; const m = buy ? ((S + b) / S) ** 2 : ((S - b) / S) ** 2; return (m - 1) * 100; };
+      const S0 = sol, S15 = 0.15 * mcap / 2 / solUsd, S20 = 0.20 * mcap / 2 / solUsd;
+      const cell = (S, usd, buy) => { const v = pctMove(S, usd, buy); return (v >= 0 ? '+' : '') + v.toFixed(Math.abs(v) < 10 ? 1 : 0) + '%'; };
+      let rows = '<tr><th>Trade</th><th>Pool today</th><th>Pool at 15% target</th><th>Pool at 20% target</th></tr>';
+      for (const [usd, buy] of [[10, 1], [50, 1], [100, 1], [10, 0], [50, 0], [100, 0]])
+        rows += `<tr><td>${buy ? 'Buy' : 'Sell'} $${usd}</td><td><b>${cell(S0, usd, buy)}</b></td><td>${S15 > S0 ? cell(S15, usd, buy) : 'reached'}</td><td>${S20 > S0 ? cell(S20, usd, buy) : 'reached'}</td></tr>`;
+      $("wmTable").innerHTML = rows;
+    } catch (e) {}
     // ----- pool health (owner Dec 21, 7:56 AM): green at 15%+, gray below; what it takes to get there -----
     try {
       const pct = 100 * liq / mcap, ok = pct >= 15;
@@ -442,6 +476,56 @@ $("copyOpsTop").onclick = () => navigator.clipboard.writeText("AmhZt88zwhMvruYdS
 $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CONFIG.MINT).then(() => $("copyCa").textContent = "Copied").catch(() => {}); };
 [["poolLink","POOL_URL"],["lockLink","LOCK_URL"],["xLink","X_URL"]].forEach(([id,k]) => { if (CONFIG[k]) $(id).href = CONFIG[k]; else $(id).style.display = "none"; });
 }
+</script>
+<script>
+// PAGES (owner Dec 21, 8:09 AM): the site reads as pages (tabs at the top + Back / Next) instead of one long scroll
+(function () {
+  const PAGES = [
+    ['Home', ['height', 'poolhealth']],
+    ['Why the price swings', ['whymoves']],
+    ['How it works', ['what', 'loop']],
+    ['Fees & tax', ['fees', 'pool4']],
+    ['Rewards', ['rewards', 'claim']],
+    ['Add to the pool', ['fund']],
+    ['Treasury', ['treasury', 'dex']],
+    ['Supply & safety', ['supply', 'locked']],
+    ['Live', ['live']],
+  ];
+  const nav = document.querySelector('header nav');
+  const all = PAGES.flatMap(p => p[1]);
+  nav.innerHTML = PAGES.map((p, i) => `<a href="#page-${i + 1}" data-i="${i}">${i + 1}. ${p[0]}</a>`).join('');
+  const lastSec = document.getElementById(all[all.length - 1]);
+  const pager = document.createElement('div'); pager.className = 'pager';
+  pager.innerHTML = '<button class="sec" id="pgBack" type="button">← Back</button><span class="pg" id="pgInfo"></span><button id="pgNext" type="button">Next →</button>';
+  let cur = 0;
+  function show(i, scrollTo, still) {
+    cur = Math.max(0, Math.min(PAGES.length - 1, i));
+    for (const id of all) { const el = document.getElementById(id); if (el) el.classList.toggle('pg-hide', !PAGES[cur][1].includes(id)); }
+    const lastOfPage = document.getElementById(PAGES[cur][1][PAGES[cur][1].length - 1]);
+    lastOfPage.after(pager);
+    [...nav.children].forEach((a, k) => a.classList.toggle('on', k === cur));
+    document.getElementById('pgInfo').textContent = `Page ${cur + 1} of ${PAGES.length}: ${PAGES[cur][0]}`;
+    document.getElementById('pgBack').disabled = cur === 0;
+    const nx = document.getElementById('pgNext'); nx.disabled = cur === PAGES.length - 1;
+    nx.textContent = cur < PAGES.length - 1 ? `Next: ${PAGES[cur + 1][0]} →` : 'Last page';
+    const target = scrollTo && document.getElementById(scrollTo);
+    if (!still) (target || nav).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function route() {
+    const h = location.hash.slice(1);
+    const m = h.match(/^page-(\d+)$/);
+    if (m) return show(+m[1] - 1);
+    const i = PAGES.findIndex(p => p[1].includes(h));
+    if (i >= 0) return show(i, h);
+    show(0, null, true);
+  }
+  pager.addEventListener('click', e => {
+    if (e.target.id === 'pgBack' && cur > 0) location.hash = 'page-' + cur;
+    if (e.target.id === 'pgNext' && cur < PAGES.length - 1) location.hash = 'page-' + (cur + 2);
+  });
+  addEventListener('hashchange', route);
+  route();
+})();
 </script>
 </body>
 </html>
