@@ -106,7 +106,7 @@ ul{padding-left:20px;margin:8px 0}
   </div>
   <nav>
     <a href="#height">Levitation height</a><a href="#what">What it is</a><a href="#loop">How it works</a><a href="#fees">Fees</a><a href="#rewards">Rewards</a>
-    <a href="#supply">Supply</a><a href="#locked">What's locked</a><a href="#treasury">Treasury</a><a href="#fund">Add to the pool</a><a href="#live">Live</a><a href="#dex">DexScreener fund</a><a href="#claim">Payouts</a>
+    <a href="#supply">Supply</a><a href="#locked">What's locked</a><a href="#pool4">Why a 4% pool</a><a href="#treasury">Treasury</a><a href="#fund">Add to the pool</a><a href="#live">Live</a><a href="#dex">DexScreener fund</a><a href="#claim">Payouts</a>
   </nav>
 </header>
 
@@ -158,7 +158,7 @@ ul{padding-left:20px;margin:8px 0}
   <p>Every LEV transfer, including buys and sells, sends the current tax (see the ladder above) to the token's fee collector. Each day the fees are split:</p>
   <ul>
     <li><b>Holder rewards share</b>: kept as LEV (never sold) and split among eligible holders, together with LEV bought with SOL from the pool's own trading fees. Rewards are saved up and paid out once 24-hour volume reaches $5,000 (or 2% of market cap, whichever is higher). The share depends on 24-hour trading volume (below).</li>
-    <li><b>Pool trading fees (0.25% of every trade)</b>: 95% stay inside the LEV/SOL pool and keep deepening it; 5% buy LEV for holder rewards. Once 24-hour volume reaches $50,000, the rewards part goes up to 10% (90% stays in the pool).<br>Why this split: the pool is the floor under the price, so almost all of the fees stay there to build it as fast as possible. The rewards part looks small at first because volume is small, but it grows with every trade: the more LEV trades, the more holders get.</li>
+    <li><b>Pool trading fees (4% of every trade, see <a href="#pool4">why 4%</a>)</b>: of the part that goes to the pool, 95% stays inside the LEV/SOL pool and keeps deepening it; 5% buy LEV for holder rewards. Once 24-hour volume reaches $50,000, the rewards part goes up to 10% (90% stays in the pool).<br>Why this split: the pool is the floor under the price, so almost all of the fees stay there to build it as fast as possible. The rewards part looks small at first because volume is small, but it grows with every trade: the more LEV trades, the more holders get.</li>
     <li><b>The rest is the owner's fee share.</b> A slice grows the treasury; the rest is kept as LEV and never sold. It is not paid out to the owner. Anything the owner takes from the treasury is paid in USDC (5% of its earnings), never in LEV, and the owner never sells.</li>
   </ul>
   <div class="note">Plainly: while volume is low, most of the tax builds the pool and treasury, not holder rewards. The holder share grows as trading volume grows.</div>
@@ -215,6 +215,18 @@ ul{padding-left:20px;margin:8px 0}
   </table>
   <p class="m" id="feeAuthNote">The fee setting: the owner keeps the ability to change the fee rate. Any change is visible on-chain and only takes effect after a delay.</p>
   <p class="m">The bot is software run by the owner. It runs as long as the owner keeps it running. Everything it does is a normal on-chain transaction anyone can check.</p>
+</section>
+
+<section id="pool4">
+  <h2>Why the LEV pool uses Raydium's 4% fee tier</h2>
+  <p>On December 20, 2026 the LEV/SOL pool moved to a new Raydium pool on the <b>4% fee tier</b>, the highest Raydium offers (the usual tier is 0.25%). The price stayed the same, and all of the pool's SOL and LEV moved with it. New pool: <span style="font-family:ui-monospace,monospace;word-break:break-all">3xdfb3rpTmwxaqWAKdvCFS2ZHG3sH96F2Hq7KBR9BTaX</span></p>
+  <h3>1. It builds the liquidity faster</h3>
+  <p>Every buy and every sell pays 4% into the pool's fees instead of 0.25%, so each trade adds 16 times more to the pool than a standard pool would. Raydium keeps 16% of that fee; the rest belongs to the pool's liquidity, and 95% of it stays in the LEV/SOL pool. Example: a $100 trade pays $4, about $3.36 of it is the pool's share, and about $3.19 stays in the pool. Even on quiet days, the little trading there is keeps deepening the pool.</p>
+  <h3>2. It keeps big sales from hurting the chart as much</h3>
+  <p>A deeper pool is a stronger floor: the deeper the pool, the less any single sale moves the price. On top of that, every sale pays its 4% into the pool on the way out, so a big sale leaves the pool deeper than before. Quick buy-and-dump bots pay 4% going in and 4% going out, which makes hitting LEV for a fast flip a losing trade, and what they pay stays behind for holders.</p>
+  <h3>3. It keeps the project going over time</h3>
+  <p>The pool grows from trading itself, not only from new money coming in. Combined with the treasury (which earns every day in Raydium's main SOL/USDC pool) and the daily bot, LEV has more than one engine building it, every day, for as long as it trades.</p>
+  <div class="note">Plainly: trading LEV costs more than a typical token. Each buy or sell pays the 4% pool fee plus the current token tax (see <a href="#fees">the tax ladder</a>). That is on purpose: the cost of trading goes into building the pool, not to anyone's pocket. Raydium sets the fee per pool and nobody, including the owner, can change this pool's fee.</div>
 </section>
 
 <section id="treasury">
@@ -315,7 +327,7 @@ fetch("status.json?" + Date.now()).then(r => r.ok ? r.json() : null).then(j => {
   $("dsNote").textContent = j.dexscreenerPaid ? "DexScreener info is paid for" : v >= t ? "Fully saved: ready to order" : "Updated " + new Date(j.updated).toLocaleDateString();
 }).catch(() => {});
 // ----- live chain data -----
-const LIVE = { POOL: "62haaiNVMHzz39UL1sRKhrNTBFJfL9tenRvMTX55uLqV", TREASURY: "58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2", OPS: "AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU", TREASURY_LP: "GVwuUEMAh6BqjcqLtTLqWTQaa6HyKF71MHCop9QXsHqp", RPC: "https://solana-rpc.publicnode.com" };
+const LIVE = { POOL: "3xdfb3rpTmwxaqWAKdvCFS2ZHG3sH96F2Hq7KBR9BTaX", TREASURY: "58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2", OPS: "AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU", TREASURY_LP: "GVwuUEMAh6BqjcqLtTLqWTQaa6HyKF71MHCop9QXsHqp", RPC: "https://solana-rpc.publicnode.com" };
 const rpc = (method, params) => fetch(LIVE.RPC, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }).then(r => r.json()).then(j => j.result);
 const fmt = (n, d = 2) => n.toLocaleString(undefined, { maximumFractionDigits: d });
 async function live() {
