@@ -607,12 +607,85 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
       const c = buy ? mix([150, 235, 160], [6, 95, 30], k) : mix([245, 150, 150], [120, 8, 8], k);
       el.style.background = `radial-gradient(ellipse at 50% 100%, rgba(${c},${(0.22 + 0.4 * k).toFixed(2)}) 0%, rgba(${c},${(0.08 + 0.25 * k).toFixed(2)}) 45%, rgba(${c},0) 85%)`;
       el.style.opacity = 1;
+      window.LEVMOOD = { buy, k };
       try { BG.speed = buy ? 1 + 1.5 * k : Math.max(0.3, 1 - 0.6 * k); } catch {} // the levitating coins rise faster while buys lead, slower while sells lead
       tag.textContent = (buy ? '🟢 Buyers leading' : '🔴 Sellers leading') + ' · last hour';
       tag.style.opacity = 1;
     } catch {}
   }
   tick(); setInterval(tick, 60e3);
+})();
+</script>
+<canvas id="events" aria-hidden="true"></canvas>
+<div id="toasts"></div>
+<style>
+#events{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#toasts{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
+.toast{background:rgba(8,14,10,.88);border:1px solid var(--line);color:var(--t);padding:7px 14px;border-radius:999px;font-size:14px;animation:tin .4s ease,tout .6s ease 5.4s forwards}
+.toast.up{border-color:#4CC25A}.toast.down{border-color:#c0392b}.toast.pool{border-color:#4aa3df}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}}@keyframes tout{to{opacity:0;transform:translateY(-8px)}}
+header{position:relative}
+#orbitFx{position:absolute;left:50%;top:56px;width:0;height:0;pointer-events:none}
+#orbitFx span{position:absolute;font-size:20px;animation:orb 9s linear infinite;opacity:.85}
+@keyframes orb{from{transform:rotate(0deg) translateX(108px) rotate(0deg)}to{transform:rotate(360deg) translateX(108px) rotate(-360deg)}}
+header img.boost{animation:boost 1.6s cubic-bezier(.2,.8,.2,1) 1 !important}
+header img.sink{animation:sink 1.6s ease 1 !important}
+@keyframes boost{0%{transform:translateY(0)}35%{transform:translateY(-60px) scale(1.08)}100%{transform:translateY(0)}}
+@keyframes sink{0%,100%{transform:translateY(0)}30%{transform:translateY(16px) rotate(-4deg)}60%{transform:translateY(6px) rotate(3deg)}}
+@media (prefers-reduced-motion: reduce){#orbitFx span{animation:none}}
+</style>
+<script>
+// the living page (owner Dec 21, 9:12 AM): what happens in the pool shows up around the levitating logo and coins
+// · learns what counts as a nice / big trade for Levitation from the trades it has seen (kept in this browser)
+// · the logo floats faster while buyers lead, wears the season, jumps on big buys, dips on big sells, celebrates new highs
+(() => {
+  const VS = 'DXnYnaima2Mf1DEqgEynbC9VAEQxaUDrvB3mZnEQbPKc', VL = '88K5fHmRGEt1VcWevRzH6BG5JrdBuH3pHCNxBHoxMBDR', POOL = '3xdfb3rpTmwxaqWAKdvCFS2ZHG3sH96F2Hq7KBR9BTaX', RPC = 'https://solana-rpc.publicnode.com';
+  const img = document.querySelector('header img'), hdr = document.querySelector('header');
+  const st = (() => { try { return JSON.parse(localStorage.getItem('levLive') || '{}'); } catch { return {}; } })();
+  st.sizes = st.sizes || []; const keep = () => { try { localStorage.setItem('levLive', JSON.stringify(st)); } catch {} };
+  const q = (a, f) => { if (a.length < 8) return null; const b = [...a].sort((x, y) => x - y); return b[Math.min(b.length - 1, Math.floor(f * b.length))]; };
+  const nice = () => q(st.sizes, 0.6) ?? 5, big = () => Math.max(nice() * 2, q(st.sizes, 0.9) ?? 30); // learned from this pool's own trades
+  // season around the logo
+  const sea = document.body.dataset.season || '', orn = { Christmas: '🎄', 'New Year': '🎉', Holidays: '❄', "Valentine's": '💗', Winter: '❄', "St. Patrick's": '☘', Spring: '🌸', 'Fourth of July': '🎆', Summer: '☀', Halloween: '🎃', Thanksgiving: '🍁', Fall: '🍂' }[sea];
+  if (orn && hdr && img) { const o = document.createElement('div'); o.id = 'orbitFx'; o.style.top = (img.offsetTop + img.offsetHeight / 2) + 'px'; for (let i = 0; i < 3; i++) { const s = document.createElement('span'); s.textContent = orn; s.style.animationDelay = (-3 * i) + 's'; o.appendChild(s); } hdr.appendChild(o); }
+  // effects canvas
+  const cv = document.getElementById('events'), x = cv.getContext('2d'); let W, H; const P = [];
+  const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; }; size(); addEventListener('resize', size);
+  const burst = (n, up, col) => { for (let i = 0; i < n; i++) P.push({ x: Math.random() * W, y: up ? H + 10 : -10, vy: (up ? -1 : 1) * (2 + Math.random() * 5), vx: (Math.random() - 0.5) * 1.5, r: 4 + Math.random() * 7, a: 0.7, col }); };
+  (function draw() { x.clearRect(0, 0, W, H); for (const p of P) { p.x += p.vx; p.y += p.vy; p.a *= 0.992; x.globalAlpha = p.a; x.fillStyle = p.col; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill(); } for (let i = P.length - 1; i >= 0; i--) if (P[i].y < -30 || P[i].y > H + 30 || P[i].a < 0.03) P.splice(i, 1); x.globalAlpha = 1; requestAnimationFrame(draw); })();
+  const toast = (t, c) => { const d = document.createElement('div'); d.className = 'toast ' + c; d.textContent = t; document.getElementById('toasts').appendChild(d); setTimeout(() => d.remove(), 6200); };
+  const anim = c => { if (!img) return; img.classList.remove('boost', 'sink'); void img.offsetWidth; img.classList.add(c); setTimeout(() => img.classList.remove(c), 1700); };
+  const usd = v => '$' + (v >= 1000 ? (v / 1000).toFixed(1) + 'K' : v.toFixed(v < 10 ? 2 : 0));
+  // market: SOL price, market cap, new highs
+  let solUsd = 0;
+  async function market() {
+    try { const j = await (await fetch('https://api.dexscreener.com/latest/dex/pairs/solana/' + POOL)).json(); const p = (j.pairs || [])[0]; if (!p) return;
+      solUsd = +p.priceUsd / +p.priceNative || solUsd; const mc = p.marketCap || p.fdv || 0;
+      if (mc && st.hiMc && mc > st.hiMc * 1.05) { toast('🎈 New high · market cap ' + usd(mc), 'up'); burst(60, true, '#b8f5c0'); anim('boost'); }
+      if (mc && (!st.hiMc || mc > st.hiMc)) { st.hiMc = mc; keep(); }
+    } catch {}
+  }
+  // trades: the pool's two vaults, every 15 s
+  let last = null;
+  const bal = a => fetch(RPC, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getTokenAccountBalance', params: [a] }) }).then(r => r.json()).then(j => +j.result.value.uiAmount);
+  async function trades() {
+    try {
+      const [s, l] = await Promise.all([bal(VS), bal(VL)]); if (!(s > 0 && l > 0)) return;
+      if (last && solUsd) {
+        const ds = s - last.s, dl = l - last.l, v = Math.abs(ds) * solUsd;
+        if (v >= 0.5) {
+          if (ds > 0 && dl > 0) { toast('💧 The pool just got deeper · +' + usd(v * 2), 'pool'); burst(25, true, '#4aa3df'); }
+          else if (ds > 0) { const B = big(), N = nice(); if (v >= B) { toast('🚀 Big buy · ' + usd(v), 'up'); burst(50, true, '#4CC25A'); anim('boost'); } else if (v >= N) { toast('🟢 Nice buy · ' + usd(v), 'up'); burst(18, true, '#4CC25A'); } else burst(6, true, '#4CC25A'); st.sizes.push(v); }
+          else if (ds < 0 && dl > 0) { const B = big(), N = nice(); if (v >= B) { toast('🔻 Big sell · ' + usd(v) + ' · buyback follows', 'down'); burst(30, false, '#c0392b'); anim('sink'); } else if (v >= N) { toast('🔴 Sell · ' + usd(v), 'down'); burst(10, false, '#c0392b'); } else burst(4, false, '#c0392b'); st.sizes.push(v); }
+          st.sizes = st.sizes.slice(-150); keep();
+        }
+      }
+      last = { s, l };
+    } catch {}
+  }
+  // the logo floats faster while buyers lead, slower while sellers lead
+  setInterval(() => { const m = window.LEVMOOD; if (img && m) img.style.animationDuration = (m.buy ? 4.5 - 2 * m.k : 4.5 + 2.5 * m.k).toFixed(1) + 's'; }, 5000);
+  market(); setInterval(market, 60e3); trades(); setInterval(trades, 15e3);
 })();
 </script>
 </body>
