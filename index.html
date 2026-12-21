@@ -210,10 +210,11 @@ section.pg-hide{display:none}
   <h2>The tax ladder</h2>
   <p>While the LEV pool is under 20% of the market cap, the tax on buys, sells and transfers is higher, and it steps down as LEV grows:</p>
   <ul>
-    <li><b>Market cap under $10,000:</b> 9.9%</li>
-    <li><b>$10,000 to $100,000:</b> 5.9%</li>
-    <li><b>Over $100,000, or whenever the pool is at 20% of market cap:</b> 2.9%</li>
+    <li data-bps="990"><b>Market cap under $10,000:</b> 9.9%</li>
+    <li data-bps="590"><b>$10,000 to $100,000:</b> 5.9%</li>
+    <li data-bps="290"><b>Over $100,000, or whenever the pool is at 20% of market cap:</b> 2.9%</li>
   </ul>
+  <div class="note" id="taxNow">Reading the tax from the token…</div>
   <p><b>Why:</b> at a tiny market cap, one big buy-and-dump can wreck the chart for everyone. The higher tax makes that unprofitable and builds the pool faster, so the floor under the price gets strong before the tax comes down. The bot checks every hour; each change takes about 4 days to take effect on Solana.</p>
   <p><b>Two ways in:</b> if you want all your LEV up front, buy it on the chart and pay the current tax. Or <a href="#fund">add to the pool</a>: you only ever pay the base 2.9% (the bot covers the difference), your SOL deepens the pool, and you get LEV right away plus more over 24 hours and a 60-day bonus.</p>
   <h2>Where the fee goes</h2>
@@ -699,7 +700,8 @@ header img.sink{animation:sink 1.6s ease 1 !important}
   // the levitating figure moves around (owner Dec 21, 9:14 AM): drifts, rises, tilts, spins, wanders, then comes back to the middle
   if (img && img.parentNode && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const sh = img.parentNode.querySelector('.shadow'), wr = document.createElement('div');
-    wr.style.cssText = 'display:inline-block;transition:transform 6s cubic-bezier(.45,0,.25,1);will-change:transform';
+    wr.style.cssText = 'display:inline-block;transition:transform 6s cubic-bezier(.45,0,.25,1),opacity 1.6s ease;will-change:transform,opacity';
+    const POSE = ['logo.png', 'logo-meditate.svg']; new Image().src = POSE[1]; let pose = 0;
     img.parentNode.insertBefore(wr, img); wr.appendChild(img); if (sh) wr.appendChild(sh); wr.style.position = 'relative'; const ob = document.getElementById('orbitFx'); if (ob) { wr.appendChild(ob); ob.style.top = '85px'; } // the season ornaments travel with him
     const span = () => Math.max(0, Math.min(innerWidth * 0.32, 340));
     const moves = [
@@ -716,10 +718,39 @@ header img.sink{animation:sink 1.6s ease 1 !important}
       const m = window.LEVMOOD; n++;
       let t = n % 3 === 0 ? moves[0]() : moves[1 + Math.floor(Math.random() * (moves.length - 1))]();
       if (m && m.buy && m.k > 0.5) t += ' translateY(-10px)'; else if (m && !m.buy && m.k > 0.5) t += ' translateY(14px)'; // higher while buyers lead, lower while sellers lead
-      wr.style.transform = t;
+      if (n % 4 === 2) { // now and then he fades out and comes back somewhere else, sometimes sitting cross-legged in the levitation pose
+        wr.style.opacity = 0;
+        setTimeout(() => { if (Math.random() < 0.6 || pose === 1) { pose = 1 - pose; img.src = POSE[pose]; } wr.style.transition = 'opacity 1.6s ease'; wr.style.transform = t; void wr.offsetWidth; wr.style.transition = 'transform 6s cubic-bezier(.45,0,.25,1),opacity 1.6s ease'; wr.style.opacity = 1; }, 1700);
+      } else wr.style.transform = t;
     }, 14e3);
   }
   market(); setInterval(market, 60e3); trades(); setInterval(trades, 15e3);
+})();
+</script>
+<style>
+li[data-bps].now{color:var(--g);list-style:"▶ "}li[data-bps].now::after{content:"  ← in effect now";font-size:13px;color:var(--g)}
+li[data-bps].next{list-style:"⏳ "}li[data-bps].next::after{content:"  ← coming next";font-size:13px;color:var(--warn)}
+</style>
+<script>
+// live tax (owner Dec 21, 9:23 AM): read straight from the token: the rate in effect now, and any change waiting to start
+(async () => {
+  const RPC = 'https://solana-rpc.publicnode.com', MINT = 'AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc';
+  const call = (method, params) => fetch(RPC, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) }).then(r => r.json()).then(j => j.result);
+  async function go() {
+    try {
+      const [acc, ep] = await Promise.all([call('getAccountInfo', [MINT, { encoding: 'jsonParsed' }]), call('getEpochInfo', [])]);
+      const ext = (acc?.value?.data?.parsed?.info?.extensions || []).find(e => e.extension === 'transferFeeConfig')?.state; if (!ext || !ep) return;
+      const older = ext.olderTransferFee, newer = ext.newerTransferFee, e = ep.epoch;
+      const nowF = e >= +newer.epoch ? newer : older, pend = +newer.epoch > e && newer.transferFeeBasisPoints !== older.transferFeeBasisPoints ? newer : null;
+      const pct = b => (b / 100).toFixed(1) + '%';
+      const lis = [...document.querySelectorAll('li[data-bps]')], near = b => lis.reduce((x, li) => Math.abs(+li.dataset.bps - b) < Math.abs(+x.dataset.bps - b) ? li : x); const nL = near(nowF.transferFeeBasisPoints), pL = pend && near(pend.transferFeeBasisPoints); lis.forEach(li => { li.classList.toggle('now', li === nL); li.classList.toggle('next', li === pL && pL !== nL); });
+      let t = `<b>Tax right now: ${pct(nowF.transferFeeBasisPoints)}</b> (read live from the token).`;
+      if (pend) { const left = (+pend.epoch - e) * ep.slotsInEpoch - ep.slotIndex, days = left * 0.4 / 86400; t += ` It changes to <b>${pct(pend.transferFeeBasisPoints)}</b> in about ${days < 1 ? Math.max(1, Math.round(days * 24)) + ' hours' : days.toFixed(1) + ' days'} (Solana epoch ${pend.epoch}), because the market cap and pool moved since the last setting.`; }
+      else t += ' No change is waiting.';
+      document.getElementById('taxNow').innerHTML = t;
+    } catch {}
+  }
+  go(); setInterval(go, 300e3);
 })();
 </script>
 </body>

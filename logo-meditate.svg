@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4CC25A" stop-opacity=".35"/><stop offset="1" stop-color="#4CC25A" stop-opacity="0"/></radialGradient>
+    <symbol id="inf" viewBox="-40 -60 80 120"><path d="M0 0 C-30 -25 -30 -55 0 -55 C30 -55 30 -25 0 0 C-30 25 -30 55 0 55 C30 55 30 25 0 0Z" fill="none" stroke="#4CC25A" stroke-width="11" stroke-linejoin="round"/></symbol>
+    <symbol id="coin" viewBox="-30 -30 60 60"><circle r="25" fill="#163a1f" stroke="#6fe07f" stroke-width="5"/><use href="#inf" x="-12" y="-17" width="24" height="34"/></symbol>
+  </defs>
+  <rect width="1024" height="1024" fill="#0B0F0C"/>
+  <ellipse cx="512" cy="930" rx="300" ry="34" fill="url(#glow)"/>
+  <path d="M20 940 C300 925 700 950 1004 938" stroke="#2f7a3a" stroke-width="4" fill="none"/>
+  <path d="M110 962 C400 955 650 968 914 960" stroke="#21502a" stroke-width="3" fill="none"/>
+  <!-- floating coins under him -->
+  <use href="#coin" x="300" y="840" width="56" height="56" opacity=".9"/>
+  <use href="#coin" x="484" y="862" width="56" height="56"/>
+  <use href="#coin" x="668" y="840" width="56" height="56" opacity=".9"/>
+  <use href="#coin" x="392" y="878" width="40" height="40" opacity=".7"/>
+  <use href="#coin" x="592" y="878" width="40" height="40" opacity=".7"/>
+  <g stroke="#2b3a2f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- hood behind the head -->
+    <path d="M372 300 C352 210 400 150 512 148 C624 150 672 210 652 300Z" fill="#141917"/>
+    <!-- crossed legs -->
+    <path d="M250 690 C300 640 460 650 600 700 C650 720 660 780 610 790 C480 800 330 790 255 760 C215 745 220 710 250 690Z" fill="#121614"/>
+    <path d="M774 690 C724 640 564 650 424 700 C374 720 364 780 414 790 C544 800 694 790 769 760 C809 745 804 710 774 690Z" fill="#151a17"/>
+    <!-- feet -->
+    <rect x="600" y="738" width="110" height="46" rx="23" fill="#1a201c"/>
+    <rect x="314" y="738" width="110" height="46" rx="23" fill="#1a201c"/>
+    <!-- hoodie body -->
+    <path d="M345 305 L680 305 L660 640 C560 668 464 668 364 640Z" fill="#121614"/>
+    <path d="M415 520 L610 520 L630 600 C550 616 474 616 394 600Z" fill="#101412"/>
+    <!-- arms resting on the knees -->
+    <path d="M352 320 C300 360 262 470 256 590 C254 640 270 680 300 690 L340 680 C318 600 330 480 378 380Z" fill="#151a17"/>
+    <path d="M672 320 C724 360 762 470 768 590 C770 640 754 680 724 690 L684 680 C706 600 694 480 646 380Z" fill="#151a17"/>
+  </g>
+  <!-- strings of the hood -->
+  <path d="M482 300 L478 365 M542 300 L546 365" stroke="#2b3a2f" stroke-width="6"/>
+  <use href="#inf" x="474" y="360" width="76" height="116"/>
+  <!-- hands in the levitation pose: thumb and finger making a circle, green wristbands -->
+  <g>
+    <rect x="270" y="640" width="70" height="26" rx="10" fill="#4CC25A"/>
+    <ellipse cx="300" cy="700" rx="40" ry="30" fill="#1a201c" stroke="#2b3a2f" stroke-width="6"/>
+    <circle cx="300" cy="704" r="13" fill="none" stroke="#6fe07f" stroke-width="5"/>
+    <rect x="684" y="640" width="70" height="26" rx="10" fill="#4CC25A"/>
+    <ellipse cx="724" cy="700" rx="40" ry="30" fill="#1a201c" stroke="#2b3a2f" stroke-width="6"/>
+    <circle cx="724" cy="704" r="13" fill="none" stroke="#6fe07f" stroke-width="5"/>
+  </g>
+  <!-- head, visor, calm closed eyes -->
+  <rect x="402" y="150" width="220" height="146" rx="50" fill="#1b211d" stroke="#2b3a2f" stroke-width="6"/>
+  <rect x="428" y="182" width="168" height="82" rx="30" fill="#080a09"/>
+  <path d="M458 226 Q477 240 496 226 M528 226 Q547 240 566 226" stroke="#6fe07f" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <!-- cap -->
+  <path d="M390 152 C390 70 445 40 512 40 C579 40 634 70 634 152Z" fill="#141917" stroke="#2b3a2f" stroke-width="6"/>
+  <path d="M370 154 C450 180 574 180 654 154" stroke="#2b3a2f" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <use href="#inf" x="488" y="56" width="48" height="84"/>
+  <!-- a soft aura -->
+  <circle cx="512" cy="430" r="330" fill="none" stroke="#4CC25A" stroke-opacity=".12" stroke-width="3"/>
+</svg>
