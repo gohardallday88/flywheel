@@ -599,7 +599,7 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
 <div id="moodTag"></div>
 <style>
 #mood{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 3s ease,background 3s ease}
-#moodTag{position:fixed;right:12px;bottom:12px;z-index:5;font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid var(--line);color:var(--t);opacity:0;transition:opacity 1s}
+#moodTag{position:fixed;right:12px;bottom:12px;z-index:5;font-size:12px;padding:8px 12px;border-radius:12px;min-width:210px;line-height:1.5;background:rgba(0,0,0,.55);border:1px solid var(--line);color:var(--t);opacity:0;transition:opacity 1s}
 </style>
 <script>
 // market mood (owner Dec 21, 9:07 AM): the page glows green when buys lead, red when sells lead · light = light volume, dark = heavy volume
@@ -612,7 +612,13 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
       const p = (j.pairs || j.pair && [j.pair] || [])[0]; if (!p) return;
       const b = p.txns?.h1?.buys || 0, s = p.txns?.h1?.sells || 0, vol = p.volume?.h1 || 0, liq = p.liquidity?.usd || 1;
       const el = document.getElementById('mood'), tag = document.getElementById('moodTag');
-      if (b + s === 0 || b === s) { el.style.opacity = 0; tag.style.opacity = 0; try { BG.speed = 1; } catch {} return; }
+      // live volume panel (owner Dec 21, 1:11 PM): volume for 5 min / 1 hour / 24 hours + a buys-vs-sells bar for each
+      const f$ = v => '$' + (v >= 1000 ? (v / 1000).toFixed(1) + 'K' : Math.round(v)), bar = (bb, ss) => { const t = bb + ss, g = t ? Math.round(100 * bb / t) : 50; return `<div style="display:flex;height:6px;border-radius:3px;overflow:hidden;margin:2px 0 4px;background:#333"><div style="width:${g}%;background:#4CC25A"></div><div style="width:${100 - g}%;background:#c0392b"></div></div>`; };
+      const row = (lbl, w) => { const bb = p.txns?.[w]?.buys || 0, ss = p.txns?.[w]?.sells || 0, t = bb + ss; return `<div style="display:flex;justify-content:space-between"><span>${lbl} · ${f$(p.volume?.[w] || 0)}</span><span>${t ? Math.round(100 * bb / t) + '% buys' : 'no trades'}</span></div>` + bar(bb, ss); };
+      const head = b + s === 0 || b === s ? '⚪ Even · last hour' : (b > s ? '🟢 Buyers leading' : '🔴 Sellers leading') + ' · last hour';
+      tag.innerHTML = `<b>${head}</b><div class="m" style="font-size:11px;margin:2px 0">Live volume (buys vs sells)</div>` + row('5 min', 'm5') + row('1 hour', 'h1') + row('24 hours', 'h24');
+      tag.style.opacity = 1;
+      if (b + s === 0 || b === s) { el.style.opacity = 0; try { BG.speed = 1; } catch {} return; }
       const buy = b > s, lead = Math.abs(b - s) / (b + s);
       const k = Math.max(0, Math.min(1, 0.15 + 0.85 * Math.min(1, vol / (liq * 0.3)) * (0.4 + 0.6 * lead)));
       const c = buy ? mix([150, 235, 160], [6, 95, 30], k) : mix([245, 150, 150], [120, 8, 8], k);
@@ -620,11 +626,9 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
       el.style.opacity = 1;
       window.LEVMOOD = { buy, k };
       try { BG.speed = buy ? 1 + 1.5 * k : Math.max(0.3, 1 - 0.6 * k); } catch {} // the levitating coins rise faster while buys lead, slower while sells lead
-      tag.textContent = (buy ? '🟢 Buyers leading' : '🔴 Sellers leading') + ' · last hour';
-      tag.style.opacity = 1;
     } catch {}
   }
-  tick(); setInterval(tick, 60e3);
+  tick(); setInterval(tick, 30e3);
 })();
 </script>
 <canvas id="events" aria-hidden="true"></canvas>
