@@ -481,13 +481,10 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
 // PAGES (owner Dec 21, 8:09 AM): the site reads as pages (tabs at the top + Back / Next) instead of one long scroll
 (function () {
   const PAGES = [
-    ['Home', ['height', 'poolhealth']],
-    ['Why the price swings', ['whymoves']],
-    ['How it works', ['what', 'loop']],
-    ['Fees & tax', ['fees', 'pool4']],
-    ['Rewards', ['rewards', 'claim']],
-    ['Add to the pool', ['fund']],
-    ['Treasury', ['treasury', 'dex']],
+    ['Home', ['height', 'what', 'loop']],
+    ['Liquidity pool', ['poolhealth', 'whymoves', 'pool4', 'fund']],
+    ['Fees & rewards', ['fees', 'rewards', 'claim']],
+    ['Treasury & buybacks', ['treasury', 'dex']],
     ['Supply & safety', ['supply', 'locked']],
     ['Live', ['live']],
   ];
