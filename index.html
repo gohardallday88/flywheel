@@ -358,6 +358,8 @@ section.pg-hide{display:none}
     <div class="stat"><small>Pool vs. market cap</small><b id="lvRatio">…</b><small>Target 15–20%</small></div>
     <div class="stat"><small>Treasury (in Raydium's main SOL/USDC pool)</small><b id="lvTreas">…</b><small>85% compound · 10% to LEV · 5% owner (USDC)</small></div>
   </div>
+  <h3>Live volume: LEV + SOL</h3>
+  <div id="moodTag"></div>
 </section>
 
 <section id="dex">
@@ -596,10 +598,9 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
 })();
 </script>
 <div id="mood" aria-hidden="true"></div>
-<div id="moodTag"></div>
 <style>
 #mood{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 3s ease,background 3s ease}
-#moodTag{position:fixed;right:12px;bottom:12px;z-index:5;font-size:12px;padding:8px 12px;border-radius:12px;min-width:210px;line-height:1.5;background:rgba(0,0,0,.55);border:1px solid var(--line);color:var(--t);opacity:0;transition:opacity 1s}
+#moodTag{text-align:left;margin:8px 0 0;font-size:13px;padding:12px 16px;border-radius:14px;line-height:1.5;background:var(--card);border:1px solid var(--line);color:var(--t);opacity:0;transition:opacity 1s} /* owner Dec 21, 1:19 PM: on the Live page */
 </style>
 <script>
 // market mood (owner Dec 21, 9:07 AM): the page glows green when buys lead, red when sells lead · light = light volume, dark = heavy volume
