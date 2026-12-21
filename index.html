@@ -613,10 +613,13 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
       const b = p.txns?.h1?.buys || 0, s = p.txns?.h1?.sells || 0, vol = p.volume?.h1 || 0, liq = p.liquidity?.usd || 1;
       const el = document.getElementById('mood'), tag = document.getElementById('moodTag');
       // live volume panel (owner Dec 21, 1:11 PM): volume for 5 min / 1 hour / 24 hours + a buys-vs-sells bar for each
-      const f$ = v => '$' + (v >= 1000 ? (v / 1000).toFixed(1) + 'K' : Math.round(v)), bar = (bb, ss) => { const t = bb + ss, g = t ? Math.round(100 * bb / t) : 50; return `<div style="display:flex;height:6px;border-radius:3px;overflow:hidden;margin:2px 0 4px;background:#333"><div style="width:${g}%;background:#4CC25A"></div><div style="width:${100 - g}%;background:#c0392b"></div></div>`; };
-      const row = (lbl, w) => { const bb = p.txns?.[w]?.buys || 0, ss = p.txns?.[w]?.sells || 0, t = bb + ss; return `<div style="display:flex;justify-content:space-between"><span>${lbl} · ${f$(p.volume?.[w] || 0)}</span><span>${t ? Math.round(100 * bb / t) + '% buys' : 'no trades'}</span></div>` + bar(bb, ss); };
+      const f$ = v => '$' + (v >= 1e9 ? (v / 1e9).toFixed(2) + 'B' : v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 1000 ? (v / 1000).toFixed(1) + 'K' : Math.round(v));
+      const rows = (q, key) => ['m5', 'h1', 'h24'].map((w, i) => { const bb = q?.txns?.[w]?.buys || 0, ss = q?.txns?.[w]?.sells || 0, t = bb + ss, g = t ? Math.round(100 * bb / t) : 50;
+        return `<div style="display:flex;justify-content:space-between"><span>${['5 min', '1 hour', '24 hours'][i]} · ${f$(q?.volume?.[w] || 0)}</span><span>${t ? g + '% buys' : 'no trades'}</span></div><div style="display:flex;height:6px;border-radius:3px;overflow:hidden;margin:2px 0 4px;background:#333"><div data-bar="${key + w}" style="width:${g}%;background:#4CC25A;transition:width 1s"></div><div style="flex:1;background:#c0392b"></div></div>`; }).join('');
+      let sp = null; try { const js = await (await fetch('https://api.dexscreener.com/latest/dex/pairs/solana/58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2')).json(); sp = (js.pairs || [])[0] || null; } catch {} // owner Dec 21, 1:13 PM: SOL's own live volume too (Raydium's main SOL/USDC pool, where the treasury earns)
       const head = b + s === 0 || b === s ? '⚪ Even · last hour' : (b > s ? '🟢 Buyers leading' : '🔴 Sellers leading') + ' · last hour';
-      tag.innerHTML = `<b>${head}</b><div class="m" style="font-size:11px;margin:2px 0">Live volume (buys vs sells)</div>` + row('5 min', 'm5') + row('1 hour', 'h1') + row('24 hours', 'h24');
+      const solCh = sp ? ` · SOL $${(+sp.priceUsd).toFixed(2)} (${sp.priceChange?.h24 >= 0 ? '+' : ''}${sp.priceChange?.h24}% 24h)` : '';
+      tag.innerHTML = `<b>${head}</b><div class="m" style="font-size:11px;margin:4px 0 2px"><b>LEV</b> live volume · buys vs sells</div>` + rows(p, 'lev') + (sp ? `<div class="m" style="font-size:11px;margin:6px 0 2px"><b>SOL</b> live volume (SOL/USDC)${solCh}</div>` + rows(sp, 'sol') : '');
       tag.style.opacity = 1;
       if (b + s === 0 || b === s) { el.style.opacity = 0; try { BG.speed = 1; } catch {} return; }
       const buy = b > s, lead = Math.abs(b - s) / (b + s);
@@ -628,7 +631,7 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
       try { BG.speed = buy ? 1 + 1.5 * k : Math.max(0.3, 1 - 0.6 * k); } catch {} // the levitating coins rise faster while buys lead, slower while sells lead
     } catch {}
   }
-  tick(); setInterval(tick, 30e3);
+  tick(); setInterval(tick, 15e3); // live: every 15 seconds
 })();
 </script>
 <canvas id="events" aria-hidden="true"></canvas>
