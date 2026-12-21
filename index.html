@@ -83,6 +83,14 @@ input{background:var(--bg);color:var(--t);border:1px solid var(--line);border-ra
 #msg{min-height:22px;font-size:15px}
 footer{color:var(--m);font-size:13px;text-align:center;padding:30px 0 50px}
 ul{padding-left:20px;margin:8px 0}
+.ph{border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:12px;transition:border-color .6s,box-shadow .6s;background:rgba(127,127,127,.06)}
+.ph.ok{border-color:var(--g);box-shadow:0 0 24px rgba(76,194,90,.35)}
+.ph .big{font-size:34px;font-weight:800;color:#8a8f8b}.ph.ok .big{color:var(--g)}
+.ph .bar{position:relative;height:16px;border-radius:8px;background:rgba(127,127,127,.25);margin:12px 0 4px;overflow:hidden}
+.ph .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:#8a8f8b;border-radius:8px;transition:width 1.5s,background .6s}.ph.ok .fill{background:var(--g)}
+.ph .mk{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--t);opacity:.7}
+.ph .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--m)}
+
 </style>
 </head>
 <body>
@@ -105,7 +113,7 @@ ul{padding-left:20px;margin:8px 0}
     <p class="m" style="margin:8px 0 0">Two different addresses, two different routes in. Buying on the chart: all your LEV right away, at the current tax. Adding to the pool: LEV within about 2 minutes, more every hour for 24 hours, a 60-day bonus, and only the base 2.9% tax.</p>
   </div>
   <nav>
-    <a href="#height">Levitation height</a><a href="#what">What it is</a><a href="#loop">How it works</a><a href="#fees">Fees</a><a href="#rewards">Rewards</a>
+    <a href="#height">Levitation height</a><a href="#poolhealth">Pool health</a><a href="#what">What it is</a><a href="#loop">How it works</a><a href="#fees">Fees</a><a href="#rewards">Rewards</a>
     <a href="#supply">Supply</a><a href="#locked">What's locked</a><a href="#pool4">Why a 4% pool</a><a href="#treasury">Treasury</a><a href="#fund">Add to the pool</a><a href="#live">Live</a><a href="#dex">DexScreener fund</a><a href="#claim">Payouts</a>
   </nav>
 </header>
@@ -126,6 +134,23 @@ ul{padding-left:20px;margin:8px 0}
   </div>
   <p class="m" style="font-size:14px">Each stage changes the bot: lift-off brings a coin orbit, levitating adds a pulsing aura, soaring and orbit grow it brighter, and the whole page reacts. When the pool reaches the 20% target, the bot is <b>fully charged</b> and its glow turns bright.</p>
   <p class="m" style="font-size:14px">Height: market cap from $100 to $10M (each line is 10×). Glow: the pool's share of market cap, full at the 20% target. <b>Feeding the LP raises the Levitation.</b></p>
+</section>
+
+<section id="poolhealth">
+  <h2>Pool health: is the floor at target?</h2>
+  <p>The target is a LEV/SOL pool worth <b>15–20% of the market cap</b>. This box turns <b style="color:var(--g)">green</b> when the pool is at 15% or more, and stays gray while it's below. Live from the blockchain every 30 seconds.</p>
+  <div class="ph" id="ph">
+    <div class="big" id="phPct">…</div>
+    <div class="m" id="phState">checking…</div>
+    <div class="bar"><div class="fill" id="phFill"></div><div class="mk" style="left:75%"></div><div class="mk" style="left:100%"></div></div>
+    <div class="lbl"><span>0%</span><span style="margin-left:auto;margin-right:22%">15%</span><span>20%</span></div>
+    <div class="grid" style="margin-top:12px">
+      <div class="stat"><small>Pool now</small><b id="phPool">…</b><small id="phPool2">…</small></div>
+      <div class="stat"><small>Needed for 15%</small><b id="ph15">…</b><small id="ph15b">…</small></div>
+      <div class="stat"><small>Needed for 20%</small><b id="ph20">…</b><small id="ph20b">…</small></div>
+    </div>
+    <p class="m" id="phEta" style="margin-top:10px">…</p>
+  </div>
 </section>
 
 <section id="what">
@@ -344,6 +369,23 @@ async function live() {
     $("lvPoolAmt").textContent = `${fmt(sol, 3)} SOL + ${fmt(fly, 0)} LEV`;
     $("lvRatio").textContent = (100 * liq / mcap).toFixed(1) + "%";
     levSet(mcap, liq / mcap);
+    // ----- pool health (owner Dec 21, 7:56 AM): green at 15%+, gray below; what it takes to get there -----
+    try {
+      const pct = 100 * liq / mcap, ok = pct >= 15;
+      $("ph").classList.toggle("ok", ok);
+      $("phPct").textContent = pct.toFixed(1) + "% of market cap";
+      $("phState").textContent = ok ? (pct >= 20 ? "At the 20% target: fully charged." : "At target (15%+). Next: 20%.") : "Below the 15% target: new SOL goes into the LEV pool first.";
+      $("phFill").style.width = Math.min(100, pct / 20 * 100) + "%";
+      $("phPool").textContent = "$" + fmt(liq, 0); $("phPool2").textContent = `${fmt(sol, 2)} SOL + ${fmt(fly, 0)} LEV`;
+      const need = t => Math.max(0, t * mcap - liq), fees = (p.day?.volumeFee || 0) * 0.84 * 0.95, vol = p.day?.volume || 0;
+      const say = (id, idb, t) => { const n = need(t); $(id).textContent = n > 0 ? "+$" + fmt(n, 0) : "reached ✓"; $(idb).textContent = n > 0 ? `≈ ${fmt(n / 2 / solUsd, 2)} SOL + matching LEV · or about $${fmt(n / 1.46, 0)} of contributions` : "the pool is past this level"; };
+      say("ph15", "ph15b", 0.15); say("ph20", "ph20b", 0.20);
+      const n15 = need(0.15), n20 = need(0.20);
+      $("phEta").textContent = n20 <= 0 ? "The pool is at the full 20% target." :
+        `At the last 24 hours' trading ($${fmt(vol, 0)} volume, about $${fmt(fees, 2)}/day of pool fees kept in the pool), fees alone would add the rest ` +
+        (fees > 0 ? `in about ${n15 > 0 ? fmt(n15 / fees, 0) + " days for 15% and " : ""}${fmt(n20 / fees, 0)} days for 20%.` : "slowly (no trading yet today).") +
+        ` Contributions get there much faster: every $50 added to the pool adds about $73 to it. Buys take LEV out of the pool and lower the percentage; contributions and pool fees raise it.`;
+    } catch (e) {}
     const acc = await rpc("getAccountInfo", [LIVE.TREASURY_LP, { encoding: "jsonParsed" }]);
     const lp = acc?.value?.data?.parsed?.info?.tokenAmount?.uiAmount || 0;
     $("lvTreas").textContent = "$" + fmt(t.tvl * lp / t.lpAmount, 2);
