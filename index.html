@@ -193,6 +193,19 @@ section.pg-hide{display:none}
   <p>Every day, Levitation collects its trading fees, sets holder rewards aside in LEV (nothing is ever sold for them), and grows its treasury: 85% of the treasury's earnings stay in and compound, 10% goes back into LEV, and 5% is the owner's cut in USDC (added to the LEV/SOL pool, or buying LEV back). Buybacks also happen right after sales. The owner's tokens are never sold into the pool.</p>
 </section>
 
+<section id="smart">
+  <h2>The smart part: the bot learns</h2>
+  <p>The bot that runs Levitation doesn't just follow a fixed clock. It watches what happens after every move it makes and adjusts how it does things, so it keeps working well whatever the market is doing.</p>
+  <ul>
+    <li><b>Slow market, no problem.</b> When trading is quiet, it learns to be patient: it doesn't rush its buys or overpay to get them through.</li>
+    <li><b>Fast market, no problem.</b> When things move quickly and the network gets busy, it learns to act faster and make sure its buys land on time.</li>
+    <li><b>Sideways market, no problem.</b> When price chops up and down, it learns to time its buys for the dips inside each hour, so every buy does more for the chart.</li>
+    <li><b>After a sale.</b> It learns the best moment to buy back: right away, or after the selling has settled, depending on what held the price up better before.</li>
+  </ul>
+  <p>It checks its own results all the time: what worked gets used more, what didn't gets used less. The longer it runs, the better it fits the market Levitation is actually in.</p>
+  <p class="m"><b>What learning never changes:</b> the promises on this site. The base tax for contributors, the pool target, the 24-hour spread of contributor buys, the 60-day bonus, the owner's cap and the rule that the Ops wallet never sells all stay exactly as written. The learning only makes the bot better at carrying them out.</p>
+</section>
+
 <section id="fees">
   <h2>The tax ladder</h2>
   <p>While the LEV pool is under 20% of the market cap, the tax on buys, sells and transfers is higher, and it steps down as LEV grows:</p>
@@ -489,7 +502,7 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
 // PAGES (owner Dec 21, 8:09 AM): the site reads as pages (tabs at the top + Back / Next) instead of one long scroll
 (function () {
   const PAGES = [
-    ['Home', ['height', 'what', 'loop']],
+    ['Home', ['height', 'what', 'loop', 'smart']],
     ['Liquidity pool', ['poolhealth', 'whymoves', 'pool4', 'fund']],
     ['Fees & rewards', ['fees', 'rewards', 'claim']],
     ['Treasury & buybacks', ['treasury', 'dex']],
@@ -530,6 +543,36 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
   });
   addEventListener('hashchange', route);
   route();
+})();
+</script>
+<div id="mood" aria-hidden="true"></div>
+<div id="moodTag"></div>
+<style>
+#mood{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 3s ease,background 3s ease}
+#moodTag{position:fixed;right:12px;bottom:12px;z-index:5;font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid var(--line);color:var(--t);opacity:0;transition:opacity 1s}
+</style>
+<script>
+// market mood (owner Dec 21, 9:07 AM): the page glows green when buys lead, red when sells lead · light = light volume, dark = heavy volume
+(() => {
+  const POOL = '3xdfb3rpTmwxaqWAKdvCFS2ZHG3sH96F2Hq7KBR9BTaX';
+  const mix = (a, b, k) => a.map((x, i) => Math.round(x + (b[i] - x) * k));
+  async function tick() {
+    try {
+      const j = await (await fetch('https://api.dexscreener.com/latest/dex/pairs/solana/' + POOL)).json();
+      const p = (j.pairs || j.pair && [j.pair] || [])[0]; if (!p) return;
+      const b = p.txns?.h1?.buys || 0, s = p.txns?.h1?.sells || 0, vol = p.volume?.h1 || 0, liq = p.liquidity?.usd || 1;
+      const el = document.getElementById('mood'), tag = document.getElementById('moodTag');
+      if (b + s === 0 || b === s) { el.style.opacity = 0; tag.style.opacity = 0; return; }
+      const buy = b > s, lead = Math.abs(b - s) / (b + s);
+      const k = Math.max(0, Math.min(1, 0.15 + 0.85 * Math.min(1, vol / (liq * 0.3)) * (0.4 + 0.6 * lead)));
+      const c = buy ? mix([150, 235, 160], [6, 95, 30], k) : mix([245, 150, 150], [120, 8, 8], k);
+      el.style.background = `radial-gradient(ellipse at 50% 100%, rgba(${c},${(0.22 + 0.4 * k).toFixed(2)}) 0%, rgba(${c},${(0.08 + 0.25 * k).toFixed(2)}) 45%, rgba(${c},0) 85%)`;
+      el.style.opacity = 1;
+      tag.textContent = (buy ? '🟢 Buyers leading' : '🔴 Sellers leading') + ' · last hour';
+      tag.style.opacity = 1;
+    } catch {}
+  }
+  tick(); setInterval(tick, 60e3);
 })();
 </script>
 </body>
