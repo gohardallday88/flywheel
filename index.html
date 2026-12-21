@@ -243,6 +243,7 @@ section.pg-hide{display:none}
     <div class="stat"><small>Owner / Ops wallet</small><b>~92.5%</b><small>Never sold · used to build the pool</small></div>
   </div>
   <p><b>Why the wallet holds so much:</b> the owner's LEV is the pool's fuel. SOL that goes to the LEV pool (contributions, project deposits and the treasury's 10%) is paired with the owner's LEV and added to the LEV/SOL pool, so the liquidity grows twice as fast as the SOL alone would make it. The same LEV pays the thank-you bonus to everyone who adds to the pool. Holding a large share is what lets the project build the pool up as fast as possible.</p>
+  <p class="m"><b>The Ops wallet can't sell.</b> The bot that runs it is built with a block on every LEV sale: if anything ever tries to sell LEV from that wallet, the bot refuses it. It only buys LEV and pairs LEV with SOL in the pool. So the LEV sitting in the Ops wallet is not a dump waiting to happen: you never have to worry about it hitting the chart.</p>
   <h3>What happens to the owner's tokens over time</h3>
   <ul>
     <li>They are <b>never sold</b>. There are no sales from the owner on the chart.</li>
@@ -292,12 +293,18 @@ section.pg-hide{display:none}
 
 <section id="fund">
   <h2>Add to the pool</h2>
-  <p><b>Feeding the LP raises the Levitation.</b></p>
+  <p><b>Adding to the pool is the best way to get LEV. Three reasons:</b></p>
+  <ul>
+    <li><b>Lower tax.</b> Buying on the chart pays the full token tax (the tax ladder, which can be higher than the base). Adding to the pool, you only ever pay the base 2.9% on the LEV you get: the bot covers the rest.</li>
+    <li><b>It builds the liquidity pool.</b> Most of what you send goes straight into the LEV/SOL pool. A deeper pool means steadier prices for everyone, so the market cap can grow on solid ground.</li>
+    <li><b>Buys on the chart for 24 hours.</b> Your LEV isn't bought all at once. It's spread out over 24 hours: one buy right away, then one every hour. Every new deposit starts its own 24 hours of buys, so the chart keeps getting steady buys instead of one spike.</li>
+  </ul>
   <p><b>The pool target: 75–100 million LEV (15–20% of market cap).</b> Buys take LEV out of the pool; every bit of SOL that comes in, from contributions and the project, puts it back. The bot keeps refilling toward the target, so the deeper the pool, the more solid the floor under the price.</p>
   <p class="m">Order of priority for new SOL: first the LEV pool, up to 15% of market cap (so a $50 buy at a $5,000 market cap costs about $58, close to fair). After that, 90% goes to the treasury and 10% keeps deepening the LEV pool.</p>
   <p class="m"><b>This is the Ops wallet, not the token contract.</b> Send SOL, USDC or USDT here to add to the pool. To buy on the chart instead, use the token contract at the top of the page. Never send SOL, USDC or USDT to the token contract or to the treasury pool: neither is a wallet, and anything sent to them is lost. The Ops wallet is the only address to send to.</p>
   <p>Anyone can help Levitation build faster by sending <b>SOL, USDC or USDT</b> to the Ops wallet (USDC and USDT are turned into SOL automatically, then handled exactly the same), and you get LEV back for it, a little now and more over time:</p>
   <div class="ca"><span>Ops wallet:&nbsp;</span><span id="opsText">AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU</span><button class="sec" id="copyOps" type="button">Copy</button></div>
+  <p class="m"><b>No sells, ever.</b> The Ops wallet's bot has a block on every LEV sale, so it can't sell the LEV it holds. It only buys LEV and adds it to the pool. New holders don't need to worry about the tokens in there.</p>
   <h3>What happens to your SOL (example: $50)</h3>
   <ul>
     <li><b>2.9% ($1.45) is a small pool fee</b> that stays in the pool. The rest ($48.55) is split:</li>
@@ -312,8 +319,9 @@ section.pg-hide{display:none}
   </ul>
   <h3>Why it helps</h3>
   <ul>
-    <li>A deeper pool means each buy and sell moves the price less, so the market cap can grow on solid ground.</li>
-    <li>Your SOL adds steady buys to the chart for a full day, and never a sale.</li>
+    <li>You pay less tax than buying on the chart: only the base 2.9%.</li>
+    <li>It builds the liquidity pool: a deeper pool means each buy and sell moves the price less, so the market cap can grow on solid ground.</li>
+    <li>Every deposit puts 24 hours of steady buys on the chart, and never a sale.</li>
     <li>The faster the liquidity builds, the faster the whole project builds.</li>
   </ul>
   <p class="m"><b>Send from your own wallet</b> (Phantom, Solflare, Backpack…), <b>not from an exchange</b>: the LEV goes back to the wallet that sent the SOL, and an exchange wallet isn't yours. SOL, USDC or USDT on the Solana network only, at least $5. Everything happens automatically, nothing to fill in.</p>
