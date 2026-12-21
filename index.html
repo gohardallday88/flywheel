@@ -341,7 +341,7 @@ section.pg-hide{display:none}
 </section>
 
 <section id="live">
-  <h2>Live: the flywheel at work</h2>
+  <h2>Live: the Levitation Loop at work</h2>
   <p>Liquidity, pool share and market cap, read straight from the blockchain and refreshed every 30 seconds. Nothing here is typed in by hand.</p>
   <div class="grid">
     <div class="stat"><small>LEV price</small><b id="lvPrice">…</b><small id="lvMcap">Market cap …</small></div>
@@ -469,20 +469,21 @@ function levSet(mcap, ratio) {
   BG.speed = 1 + stage * 0.8; BG.count = 38 + stage * 18;
 }
 // ----- background: infinity coins drifting upward, slowly -----
-const BG = { speed: 1, count: 38 };
+const BG = window.BG = { speed: 1, count: 38, glyph: null }; // glyph: what floats up (null = the ∞ coins) · picked from what is going on (see the living page script)
 (function () {
   const cv = $("bgfx"), x = cv.getContext("2d"); let W, H, P = [];
   const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
   size(); addEventListener("resize", size);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const add = () => P.push({ x: Math.random(), y: 1.05, r: 3 + Math.random() * 7, v: 0.00012 + Math.random() * 0.00035, a: 0.08 + Math.random() * 0.22, w: Math.random() * 6.28 });
+  const add = () => P.push({ g: BG.glyph, x: Math.random(), y: 1.05, r: 3 + Math.random() * 7, v: 0.00012 + Math.random() * 0.00035, a: 0.08 + Math.random() * 0.22, w: Math.random() * 6.28 });
   for (let i = 0; i < 38; i++) { add(); P[i].y = Math.random(); }
   function draw(t) {
     while (P.length < BG.count) add();
     x.clearRect(0, 0, W, H);
     for (const p of P) {
-      if (!reduce) { p.y -= p.v * 16 * BG.speed; p.w += 0.01; if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); } }
+      if (!reduce) { p.y -= p.v * 16 * BG.speed; p.w += 0.01; if (p.y < -0.05) { p.y = 1.05; p.x = Math.random(); p.g = BG.glyph; } }
       const px = (p.x + Math.sin(p.w) * 0.01) * W, py = p.y * H;
+      if (p.g) { x.globalAlpha = Math.min(0.55, p.a * 2); x.font = `${p.r * 2.6}px system-ui, "Segoe UI Emoji", "Apple Color Emoji"`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(p.g, px, py); continue; }
       x.globalAlpha = p.a; x.fillStyle = "#4CC25A"; x.beginPath(); x.arc(px, py, p.r, 0, 6.283); x.fill();
       x.globalAlpha = p.a * 1.6; x.fillStyle = "#0A0E0B"; x.font = `bold ${p.r * 1.3}px system-ui`; x.textAlign = "center"; x.textBaseline = "middle";
       x.save(); x.translate(px, py); x.rotate(Math.PI / 2); x.fillText("∞", 0, 0); x.restore();
@@ -661,7 +662,7 @@ header img.sink{animation:sink 1.6s ease 1 !important}
   async function market() {
     try { const j = await (await fetch('https://api.dexscreener.com/latest/dex/pairs/solana/' + POOL)).json(); const p = (j.pairs || [])[0]; if (!p) return;
       solUsd = +p.priceUsd / +p.priceNative || solUsd; const mc = p.marketCap || p.fdv || 0;
-      if (mc && st.hiMc && mc > st.hiMc * 1.05) { toast('🎈 New high · market cap ' + usd(mc), 'up'); burst(60, true, '#b8f5c0'); anim('boost'); }
+      if (mc && st.hiMc && mc > st.hiMc * 1.05) { toast('🎈 New high · market cap ' + usd(mc), 'up'); st.newHighAt = Date.now(); burst(60, true, '#b8f5c0'); anim('boost'); }
       if (mc && (!st.hiMc || mc > st.hiMc)) { st.hiMc = mc; keep(); }
     } catch {}
   }
@@ -685,6 +686,39 @@ header img.sink{animation:sink 1.6s ease 1 !important}
   }
   // the logo floats faster while buyers lead, slower while sellers lead
   setInterval(() => { const m = window.LEVMOOD; if (img && m) img.style.animationDuration = (m.buy ? 4.5 - 2 * m.k : 4.5 + 2.5 * m.k).toFixed(1) + 's'; }, 5000);
+  // what floats up changes with what is going on (owner Dec 21, 9:14 AM): coins most of the time, then other things that fit the moment
+  function pickGlyph() {
+    const m = window.LEVMOOD, h = new Date().getHours(), sea = document.body.dataset.season || '', o = [null, null];
+    if (m && m.buy && m.k > 0.6) o.push('🚀', '🚀', '🎈'); else if (m && m.buy) o.push('🎈', '🪶'); else if (m && !m.buy && m.k > 0.5) o.push('🫧', '🪶'); else o.push('🫧', '🪶');
+    if (h >= 21 || h < 6) o.push('⭐', '✨'); else if (h < 10) o.push('☁');
+    if (/Christmas|Holidays|New Year/.test(sea)) o.push('🎁', '⭐'); if (/Spring/.test(sea)) o.push('🦋'); if (/Summer|July/.test(sea)) o.push('🎈', '🪁'); if (/Fall|Halloween|Thanksgiving/.test(sea)) o.push('🍂'); if (/Valentine/.test(sea)) o.push('💗');
+    if (st.newHighAt && Date.now() - st.newHighAt < 3600e3) o.push('🎈', '🎈', '🚀');
+    try { BG.glyph = o[Math.floor(Math.random() * o.length)]; } catch {}
+  }
+  setTimeout(() => { pickGlyph(); setInterval(pickGlyph, 180e3); }, 90e3);
+  // the levitating figure moves around (owner Dec 21, 9:14 AM): drifts, rises, tilts, spins, wanders, then comes back to the middle
+  if (img && img.parentNode && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const sh = img.parentNode.querySelector('.shadow'), wr = document.createElement('div');
+    wr.style.cssText = 'display:inline-block;transition:transform 6s cubic-bezier(.45,0,.25,1);will-change:transform';
+    img.parentNode.insertBefore(wr, img); wr.appendChild(img); if (sh) wr.appendChild(sh); wr.style.position = 'relative'; const ob = document.getElementById('orbitFx'); if (ob) { wr.appendChild(ob); ob.style.top = '85px'; } // the season ornaments travel with him
+    const span = () => Math.max(0, Math.min(innerWidth * 0.32, 340));
+    const moves = [
+      () => 'translate(0,0)',
+      () => `translate(${-span()}px,10px) rotate(-6deg)`,
+      () => `translate(${span()}px,10px) rotate(6deg)`,
+      () => 'translate(0,-18px) scale(1.06)',
+      () => `translate(${span() * 0.6}px,-18px) rotate(360deg)`,
+      () => `translate(${-span() * 0.6}px,-8px) rotate(-12deg) scale(.94)`,
+      () => 'translate(0,6px) rotate(8deg)',
+    ];
+    let n = 0;
+    setInterval(() => {
+      const m = window.LEVMOOD; n++;
+      let t = n % 3 === 0 ? moves[0]() : moves[1 + Math.floor(Math.random() * (moves.length - 1))]();
+      if (m && m.buy && m.k > 0.5) t += ' translateY(-10px)'; else if (m && !m.buy && m.k > 0.5) t += ' translateY(14px)'; // higher while buyers lead, lower while sellers lead
+      wr.style.transform = t;
+    }, 14e3);
+  }
   market(); setInterval(market, 60e3); trades(); setInterval(trades, 15e3);
 })();
 </script>
