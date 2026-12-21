@@ -118,6 +118,13 @@ section.pg-hide{display:none}
     <div class="ca"><span>Ops wallet: AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU</span><button class="sec" id="copyOpsTop" type="button">Copy</button></div>
     <p class="m" style="margin:8px 0 0">Two different addresses, two different routes in. Buying on the chart: all your LEV right away, at the current tax. Adding to the pool: LEV within about 2 minutes, more every hour for 24 hours, a 60-day bonus, and only the base 2.9% tax.</p>
   </div>
+  <div id="askBox" style="text-align:left;max-width:640px;margin:0 auto 22px;border:1px solid var(--g);border-radius:14px;padding:14px 16px;background:rgba(16,48,26,.55)">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <div style="flex:1 1 260px"><b style="font-size:18px">💬 Have a question? Ask the Levitation bot</b><div class="m" style="font-size:14px">Answers in seconds about how Levitation works, the tax, adding to the pool, rewards, the treasury and the live numbers.</div></div>
+      <a id="askBtn" class="btn" href="#" target="_blank" rel="noopener" style="background:var(--g);color:#0A0E0B;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none">Ask now</a>
+    </div>
+    <div id="qaList" style="margin-top:10px"></div>
+  </div>
   <nav>
     <a href="#height">Levitation height</a><a href="#poolhealth">Pool health</a><a href="#whymoves">Why the price swings</a><a href="#what">What it is</a><a href="#loop">How it works</a><a href="#fees">Fees</a><a href="#rewards">Rewards</a>
     <a href="#supply">Supply</a><a href="#locked">What's locked</a><a href="#pool4">Why a 4% pool</a><a href="#treasury">Treasury</a><a href="#fund">Add to the pool</a><a href="#live">Live</a><a href="#dex">DexScreener fund</a><a href="#claim">Payouts</a>
@@ -753,6 +760,23 @@ li[data-bps].next{list-style:"⏳ "}li[data-bps].next::after{content:"  ← comi
     } catch {}
   }
   go(); setInterval(go, 300e3);
+})();
+</script>
+<script>
+// Q&A (owner Dec 21, 12:24 PM): the Ask button opens the Levitation Q&A bot in Telegram · the latest answered questions show here (qa.json, written by the bot)
+(async () => {
+  const btn = document.getElementById('askBtn'), L = document.getElementById('qaList');
+  const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  try {
+    const j = await fetch('qa.json?' + Date.now()).then(r => r.ok ? r.json() : null);
+    if (!j || !j.bot) throw 0;
+    btn.href = 'https://t.me/' + j.bot;
+    const it = (j.items || []).slice().reverse();
+    if (it.length) {
+      const row = x => `<details style="border-top:1px solid var(--line);padding:6px 0"><summary style="cursor:pointer"><b>${esc(x.q)}</b></summary><div class="m" style="white-space:pre-wrap;margin-top:4px">${esc(x.a)}</div></details>`;
+      L.innerHTML = `<div class="m" style="font-size:13px;margin-bottom:2px">Latest questions</div>` + it.slice(0, 4).map(row).join('') + (it.length > 4 ? `<details><summary class="m" style="cursor:pointer;font-size:13px">Show more (${it.length - 4})</summary>${it.slice(4).map(row).join('')}</details>` : '');
+    }
+  } catch { btn.textContent = 'Coming soon'; btn.removeAttribute('href'); btn.style.opacity = .6; }
 })();
 </script>
 </body>
