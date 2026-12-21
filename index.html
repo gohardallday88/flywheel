@@ -619,7 +619,8 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
       let sp = null; try { const js = await (await fetch('https://api.dexscreener.com/latest/dex/pairs/solana/58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2')).json(); sp = (js.pairs || [])[0] || null; } catch {} // owner Dec 21, 1:13 PM: SOL's own live volume too (Raydium's main SOL/USDC pool, where the treasury earns)
       const head = b + s === 0 || b === s ? '⚪ Even · last hour' : (b > s ? '🟢 Buyers leading' : '🔴 Sellers leading') + ' · last hour';
       const solCh = sp ? ` · SOL $${(+sp.priceUsd).toFixed(2)} (${sp.priceChange?.h24 >= 0 ? '+' : ''}${sp.priceChange?.h24}% 24h)` : '';
-      tag.innerHTML = `<b>${head}</b><div class="m" style="font-size:11px;margin:4px 0 2px"><b>LEV</b> live volume · buys vs sells</div>` + rows(p, 'lev') + (sp ? `<div class="m" style="font-size:11px;margin:6px 0 2px"><b>SOL</b> live volume (SOL/USDC)${solCh}</div>` + rows(sp, 'sol') : '');
+      { const tb = (p.txns?.h1?.buys || 0) + (sp?.txns?.h1?.buys || 0), ts = (p.txns?.h1?.sells || 0) + (sp?.txns?.h1?.sells || 0), g = tb + ts ? Math.round(100 * tb / (tb + ts)) : 50; // owner Dec 21, 1:18 PM: ONE overall bar (LEV + SOL trades, last hour)
+        tag.innerHTML = `<b>${head}</b><div class="m" style="font-size:11px;margin:3px 0 2px">Live volume · last hour: LEV ${f$(p.volume?.h1 || 0)} · SOL ${f$(sp?.volume?.h1 || 0)}${solCh}</div><div style="display:flex;justify-content:space-between;font-size:11px"><span>Buys ${g}%</span><span>Sells ${100 - g}%</span></div><div style="display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:2px;background:#333"><div style="width:${g}%;background:#4CC25A;transition:width 1s"></div><div style="flex:1;background:#c0392b"></div></div>`; }
       tag.style.opacity = 1;
       if (b + s === 0 || b === s) { el.style.opacity = 0; try { BG.speed = 1; } catch {} return; }
       const buy = b > s, lead = Math.abs(b - s) / (b + s);
