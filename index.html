@@ -763,20 +763,82 @@ li[data-bps].next{list-style:"⏳ "}li[data-bps].next::after{content:"  ← comi
 })();
 </script>
 <script>
-// Q&A (owner Dec 21, 12:24 PM): the Ask button opens the Levitation Q&A bot in Telegram · the latest answered questions show here (qa.json, written by the bot)
-(async () => {
-  const btn = document.getElementById('askBtn'), L = document.getElementById('qaList');
+// ASK LEVITATION (owner Dec 21, 12:35 PM): free, no sign-ups · type a question, get the closest answer from the site's own facts, with live numbers filled in
+(() => {
+  const T = id => (document.getElementById(id)?.textContent || '').trim();
+  const live = {
+    TAX: () => { const t = T('taxNow').replace(/\(read live from the token\)\.?/, '').trim(); return t && !/^Reading/.test(t) ? t : 'see the live tax on the Fees & rewards page'; },
+    PRICE: () => T('lvPrice') || 'see the Live page', MCAP: () => T('lvMcap').replace('Market cap ', '') || T('levCap') || 'see the Live page',
+    POOL: () => T('lvPool') ? `${T('lvPool')} (${T('lvPoolAmt')})` : 'see the Live page', RATIO: () => T('lvRatio') || T('phPct') || 'see Pool health',
+    TREAS: () => T('lvTreas') || 'see the Live page', DS: () => T('dsAmt') || '$0', PH: () => [T('phState'), T('phEta')].filter(Boolean).join(' ') || '',
+    CA: () => 'AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc', OPS: () => 'AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU',
+  };
+  const fill = s => s.replace(/\{(\w+)\}/g, (m, k) => live[k] ? live[k]() : m);
+  // [keywords, answer, page link]
+  const QA = [
+    ['what is levitation lev project about explain idea', 'Levitation ($LEV) is a Solana token built around one idea: every day, value is put back into the token\'s own liquidity, and a share of trading fees goes to holders in LEV. A bot runs it every day: it collects fees, builds the LEV/SOL pool, grows a treasury and buys back after sales.', '#what'],
+    ['how buy lev purchase get chart exchange phantom', 'Two ways: (1) Buy on the chart: paste the token contract {CA} into your wallet (Phantom, Solflare…) and swap. You get all your LEV right away and pay the current tax. (2) Add to the pool: send SOL, USDC or USDT ($5+) from your own wallet to the Ops wallet {OPS}. You pay only the base 2.9% tax and get LEV over 24 hours plus a 60-day bonus.', '#fund'],
+    ['contract address ca mint token address', 'The token contract (mint) is {CA}. Use it to buy on the chart. Never send SOL, USDC or USDT to it: it isn\'t a wallet and anything sent there is lost.', ''],
+    ['ops wallet address send where deposit address', 'The Ops wallet is {OPS}. Send SOL, USDC or USDT ($5 or more, on Solana, from your own wallet, not an exchange) there to add to the pool. It\'s the only address to send to.', '#fund'],
+    ['add pool contribute deposit send sol usdc usdt how works', 'Send SOL, USDC or USDT ($5+) on Solana from your own wallet to the Ops wallet {OPS}. Example with $50: 2.9% stays in the pool as a fee, 75% goes straight into the LEV/SOL pool (paired with the project\'s LEV, so the pool grows about $76), and 25% buys LEV for you in 24 hourly buys, the first within about 2 minutes. Then a 60-day bonus: about $58 of LEV in total for every $50.', '#fund'],
+    ['why add pool instead better cheaper benefit reason', 'Three reasons: lower tax (only the base 2.9%, while a chart buy pays the full ladder tax), it builds the liquidity pool (a deeper pool means steadier prices for everyone), and your LEV is bought in steady buys over 24 hours, so every deposit keeps buys coming on the chart for a full day.', '#fund'],
+    ['bonus 60 day thank you extra get back how much', 'Adding to the pool earns a thank-you bonus worth 95% of what you sent after the pool fee (the 75% that went into the pool plus 20% extra), counted in LEV at each day\'s price and sent a little every day for 60 days. In total about $58 of LEV for every $50.', '#fund'],
+    ['how long receive received arrive lev contribution tokens 24 hours waiting', 'After adding to the pool you get LEV within about 2 minutes, then more every hour for 24 hours, then the bonus a little every day for 60 days. It\'s all sent to the wallet that sent the money automatically: nothing to claim.', '#fund'],
+    ['exchange coinbase binance send from exchange cex', 'Please send from your own wallet (Phantom, Solflare, Backpack…), not from an exchange. The LEV goes back to the wallet that sent the money, and an exchange wallet isn\'t yours, so you wouldn\'t receive it.', '#fund'],
+    ['minimum smallest amount least deposit', 'The minimum to add to the pool is $5 (in SOL, USDC or USDT on Solana). Smaller amounts are treated as a plain deposit.', '#fund'],
+    ['tax fee rate now current percent ladder', 'Right now: {TAX}. The ladder: 9.9% under $10,000 market cap, 5.9% from $10,000 to $100,000, and 2.9% over $100,000 or whenever the pool is at 20% of market cap. Adding to the pool, you only ever pay the base 2.9%.', '#fees'],
+    ['why tax high expensive change delay 4 days epoch', 'At a tiny market cap one big buy-and-dump can wreck the chart. The higher tax makes that unprofitable and builds the pool faster, then steps down as LEV grows. Changes are set by the bot hourly and take about 4 days to start: Solana delays every tax change by 2 epochs so buyers always see it coming. Now: {TAX}', '#fees'],
+    ['where fee go tax used split', 'Each day the tax is split: a holders\' share (kept as LEV, never sold, paid to holders when volume allows), and the rest builds the pool and treasury. Separately, the 4% pool fee on every trade: 95% stays in the LEV/SOL pool, 5% buys LEV for holder rewards.', '#fees'],
+    ['4% pool fee raydium tier why expensive trading cost', 'The LEV/SOL pool is on Raydium\'s 4% fee tier on purpose: every trade adds 16× more to the pool than a normal 0.25% pool, a big sale leaves the pool deeper than before, and quick buy-and-dump bots lose money. Raydium sets it per pool; nobody can change it.', '#pool4'],
+    ['rewards holders earn paid how get rewards claim', 'Holders get LEV rewards sent straight to their wallet once a day, nothing to claim. Rewards are saved up and paid when 24-hour volume is at least $5,000 (or 2% of market cap). The holders\' share of the tax grows with volume, from 5% up to 25%. Anyone asking you to "claim" on another site is a scam.', '#rewards'],
+    ['minimum hold qualify eligible rewards how much hold', 'To qualify for rewards you hold at least: $10 of LEV under $100K market cap, $25 from $100K to $1M, $50 from $1M to $10M, and $100 above $10M. Payouts are sent once you reach $0.50; smaller amounts carry over.', '#rewards'],
+    ['dump rule sell lose rewards', 'Dump rule: a wallet that sells 95% or more of its LEV within 24 hours loses its unpaid rewards (they go back to everyone else) and any contributor bonus still owed. Holders who stay get paid.', '#claim'],
+    ['claim connect wallet sign scam', 'There\'s nothing to claim and you never connect your wallet or sign anything to get rewards: the bot sends them automatically. Anyone asking you to "claim" Levitation rewards on another site is a scam.', '#claim'],
+    ['ops wallet sell dump owner sell tokens rug pull dev developer team dump us', 'No. The Ops wallet\'s bot has a block on every LEV sale: if anything tries to sell LEV from that wallet, the bot refuses it. It only buys LEV and pairs LEV with SOL in the pool. The owner\'s tokens are never sold on the chart.', '#supply'],
+    ['supply total how many tokens mint new', 'Total supply is 1,000,000,000 LEV, and no new tokens can ever be made (the mint authority is removed). Nobody can freeze your LEV either.', '#locked'],
+    ['owner holds most why wallet holds 92 percent', 'About 92.5% started in the Owner/Ops wallet because that LEV is the pool\'s fuel: every bit of SOL added to the pool is paired with it, so liquidity grows twice as fast, and it pays the contributors\' bonus. It\'s never sold.', '#supply'],
+    ['safe safety locked freeze change guarantee risk', 'Locked in the token: 1B supply, no new tokens ever, no freeze. Run by the bot (off-chain): fee collection, adding liquidity, rewards, buybacks, contributor buys. The owner can change the fee rate, but any change is visible on-chain and only starts after a delay. The bot runs as long as the owner keeps it running; everything it does is a normal on-chain transaction anyone can check.', '#locked'],
+    ['price current worth cost', 'LEV price right now: {PRICE}, market cap {MCAP}. Live from the blockchain on the Live page.', '#live'],
+    ['market cap mcap', 'Market cap right now: {MCAP}.', '#live'],
+    ['liquidity pool size how big deep pool health target 15 20', 'The LEV/SOL pool right now: {POOL}, which is {RATIO} of the market cap. The target is 15–20%. {PH}', '#poolhealth'],
+    ['price swing volatile move moves moving drop pump why chart jump crash', 'The price comes from the LEV/SOL pool, which is still small next to the market cap, so a $50 trade is a big piece of it and moves the price a lot. As the pool grows toward its 15–20% target, each trade moves the price less. Every contribution and every trade\'s 4% fee makes it deeper.', '#whymoves'],
+    ['treasury what is how much worth earn', 'The treasury sits in Raydium\'s main SOL/USDC pool and earns fees around the clock, whether LEV trades or not. 85% of its earnings compound, 10% goes to LEV (pool or buying), 5% is the owner\'s cut in USDC. Right now it\'s worth {TREAS}.', '#treasury'],
+    ['owner income cut paid how make money', 'The owner\'s only income is 5% of the treasury\'s earnings, paid in USDC, disclosed openly. Nothing is sold on the chart to pay it, and the owner never sells LEV.', '#treasury'],
+    ['buyback buy back after sale sells', 'After sales, the bot buys LEV back with the buyback fund (half of the treasury\'s earnings in USDC). How much of each sale is bought back depends on the fund versus the day\'s sales. Buybacks only ever buy LEV. The bot also learns the best moment to buy back after a sale.', '#loop'],
+    ['bot what does bot do daily run automatic', 'The Levitation bot runs every day: it collects the tax, sets holder rewards aside in LEV, grows the treasury, adds to the LEV/SOL pool, buys back after sales, makes the hourly buys for contributors and pays bonuses. It learns from results and adjusts to slow, fast and sideways markets.', '#smart'],
+    ['learn learning smart ai adapt', 'The bot watches what happens after every move and adjusts: patient in slow markets, faster in busy ones, timing buys for dips in sideways markets, and choosing the best moment to buy back after a sale. What learning never changes: the promises on this site.', '#smart'],
+    ['dexscreener listing fund enhanced info', 'Once buybacks cover all of a day\'s sales, extra money is saved for Levitation\'s DexScreener Enhanced Token Info ($299). Saved so far: {DS}.', '#dex'],
+    ['stage levitation height lift off grounded orbit', 'The Levitation height rises with market cap: Grounded under $10K, Lift-off $10K+, Levitating $100K+, Soaring $1M+, Orbit $10M+. The glow grows with the pool and is "fully charged" at the 20% target.', '#height'],
+    ['wrong address sent token contract treasury lost mistake', 'Only the Ops wallet {OPS} accepts deposits. Anything sent to the token contract or the treasury pool address is lost: neither is a wallet. Always copy addresses from the website.', '#fund'],
+    ['usdc usdt stablecoin accept', 'Yes: SOL, USDC and USDT on Solana are all accepted at the Ops wallet. USDC and USDT are turned into SOL automatically and handled exactly the same.', '#fund'],
+    ['raydium pool address where trade dex', 'LEV trades on Raydium in the LEV/SOL pool 3xdfb3rpTmwxaqWAKdvCFS2ZHG3sH96F2Hq7KBR9BTaX (4% fee tier). Buy with any Solana wallet or aggregator using the contract {CA}.', '#pool4'],
+    ['team who owner run project', 'Levitation is run by its owner with an automated bot. Everything the bot does is an on-chain transaction anyone can check, and the rules it follows are written on this site.', '#locked'],
+    ['good investment buy now price prediction go up moon worth it', 'I can\'t give investment advice or price predictions. What I can tell you: how it works, the live numbers (price {PRICE}, market cap {MCAP}, pool {RATIO} of market cap) and the rules on this site. Only put in what you can afford to lose.', ''],
+    ['network fee gas sol needed', 'Network fees for rewards and contributor buys are paid for you, including opening your LEV account. You only need a little SOL for your own transactions.', '#claim'],
+    ['vesting lock locked tokens', 'What\'s locked by code: the 1B supply (no new tokens ever) and no freeze. See "What\'s locked" for exactly what is guaranteed and what the bot runs.', '#locked'],
+  ];
+  const STOP = new Set('work works so much a an the is are was be do does did i me my you your it its of to in on for and or how what why when where which who can will would should could get there this that with about from at by lev levitation please'.split(' '));
+  const SYN = { fees: 'tax', fee: 'tax', taxes: 'tax', lp: 'pool', liquidity: 'pool', contribution: 'contribute', deposit: 'add', adding: 'add', buyback: 'buyback', buybacks: 'buyback', reward: 'rewards', holder: 'holders', mc: 'mcap', marketcap: 'mcap', ca: 'contract', wallet: 'wallet', selling: 'sell', sells: 'sell', sold: 'sell', dumping: 'dump', buying: 'buy', bought: 'buy', purchase: 'buy' };
+  const words = s => s.toLowerCase().replace(/[^a-z0-9% ]/g, ' ').split(/\s+/).filter(w => w && !STOP.has(w)).map(w => { w = SYN[w] || w; return w.length > 4 ? w.replace(/(ing|es|s)$/, '') : w; });
+  const IDX = QA.map(q => new Set(words(q[0])));
+  const DF = {}; IDX.forEach(s => s.forEach(w => DF[w] = (DF[w] || 0) + 1));
+  function best(q) {
+    const ws = words(q); if (!ws.length) return [];
+    return QA.map((x, i) => [i, ws.reduce((a, w) => a + (IDX[i].has(w) ? Math.log(1 + QA.length / DF[w]) : 0), 0)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+  }
+  const box = document.getElementById('askBox'); if (!box) return;
+  box.innerHTML = `<b style="font-size:18px">💬 Have a question? Ask Levitation</b><div class="m" style="font-size:14px;margin-bottom:8px">How it works, the tax, adding to the pool, rewards, the treasury, live numbers… type it below.</div>
+    <form id="askF" style="display:flex;gap:8px"><input id="askQ" type="text" placeholder="e.g. What's the tax right now?" style="flex:1;width:auto" autocomplete="off"><button type="submit" style="background:var(--g);color:#0A0E0B;border:0;border-radius:10px;padding:0 16px;font-weight:700">Ask</button></form>
+    <div id="askA" style="margin-top:10px"></div>`;
   const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-  try {
-    const j = await fetch('qa.json?' + Date.now()).then(r => r.ok ? r.json() : null);
-    if (!j || !j.bot) throw 0;
-    btn.href = 'https://t.me/' + j.bot;
-    const it = (j.items || []).slice().reverse();
-    if (it.length) {
-      const row = x => `<details style="border-top:1px solid var(--line);padding:6px 0"><summary style="cursor:pointer"><b>${esc(x.q)}</b></summary><div class="m" style="white-space:pre-wrap;margin-top:4px">${esc(x.a)}</div></details>`;
-      L.innerHTML = `<div class="m" style="font-size:13px;margin-bottom:2px">Latest questions</div>` + it.slice(0, 4).map(row).join('') + (it.length > 4 ? `<details><summary class="m" style="cursor:pointer;font-size:13px">Show more (${it.length - 4})</summary>${it.slice(4).map(row).join('')}</details>` : '');
-    }
-  } catch { btn.textContent = 'Coming soon'; btn.removeAttribute('href'); btn.style.opacity = .6; }
+  const link = h => h ? ` <a href="${h}" class="m" style="font-size:13px">More on this →</a>` : '';
+  document.getElementById('askF').addEventListener('submit', e => {
+    e.preventDefault(); const q = document.getElementById('askQ').value.trim(), A = document.getElementById('askA'); if (!q) return;
+    const r = best(q);
+    if (!r.length || r[0][1] < 1.2) { A.innerHTML = `<div class="m">I don't have an answer for that one yet. Try asking about buying, adding to the pool, the tax, rewards, the treasury, safety or the live numbers.</div>` + (r.length ? `<div class="m" style="font-size:13px;margin-top:6px">Closest topics:</div>` + r.slice(0, 3).map(([i]) => `<div>• ${esc(fill(QA[i][1]).slice(0, 140))}…${link(QA[i][2])}</div>`).join('') : ''); return; }
+    const [i] = r[0];
+    A.innerHTML = `<div style="white-space:pre-wrap">${esc(fill(QA[i][1]))}${link(QA[i][2])}</div>` + (r[1] && r[1][1] > r[0][1] * 0.7 ? `<details style="margin-top:6px"><summary class="m" style="cursor:pointer;font-size:13px">Related</summary>${r.slice(1, 3).map(([j]) => `<div style="margin-top:4px">• ${esc(fill(QA[j][1]))}${link(QA[j][2])}</div>`).join('')}</details>` : '');
+  });
 })();
 </script>
 </body>
