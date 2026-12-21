@@ -545,6 +545,45 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
   route();
 })();
 </script>
+<canvas id="season" aria-hidden="true"></canvas>
+<style>#season{position:fixed;inset:0;z-index:-1;pointer-events:none}</style>
+<script>
+// seasons (owner Dec 21, 9:08 AM): the levitating background follows the time of year and holidays · the coins keep rising, the season drifts around them
+(() => {
+  const d = new Date(), m = d.getMonth() + 1, day = d.getDate(), md = m * 100 + day;
+  const S = md >= 1224 && md <= 1226 ? { n: 'Christmas', e: ['❄', '❄', '✨', '🎄'], fall: 1, col: '#ffffff' }
+    : (md >= 1230 || md <= 102) ? { n: 'New Year', e: ['✨', '🎉', '✨', '❄'], fall: 1, col: '#ffd54a' }
+    : m === 12 ? { n: 'Holidays', e: ['❄', '❄', '❄', '✨'], fall: 1, col: '#ffffff' }
+    : md >= 207 && md <= 214 ? { n: "Valentine's", e: ['💗', '💕', '❄'], fall: 1, col: '#ff8fb1' }
+    : m <= 2 ? { n: 'Winter', e: ['❄', '❄', '❅'], fall: 1, col: '#ffffff' }
+    : md >= 310 && md <= 317 ? { n: "St. Patrick's", e: ['☘', '🍀', '☘'], fall: 1, col: '#4CC25A' }
+    : m <= 5 ? { n: 'Spring', e: ['🌸', '🌸', '🌼'], fall: 1, col: '#ffb7d5' }
+    : md >= 701 && md <= 705 ? { n: 'Fourth of July', e: ['🎆', '✨', '🎇'], fall: 0, col: '#ff5a5a' }
+    : m <= 8 ? { n: 'Summer', e: [], fall: 0, fly: 1, col: '#ffe066' }
+    : md >= 1020 && md <= 1031 ? { n: 'Halloween', e: ['🎃', '🍂', '🦇'], fall: 1, col: '#ff8a1f' }
+    : md >= 1122 && md <= 1128 ? { n: 'Thanksgiving', e: ['🍂', '🍁', '🦃'], fall: 1, col: '#e07a2e' }
+    : { n: 'Fall', e: ['🍂', '🍁', '🍂'], fall: 1, col: '#e07a2e' };
+  document.body.dataset.season = S.n;
+  const img = document.querySelector('header img'); if (img) img.style.filter = `drop-shadow(0 18px 28px ${S.col}88)`;
+  const cv = document.getElementById('season'), x = cv.getContext('2d'); let W, H; const P = [];
+  const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; }; size(); addEventListener('resize', size);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, N = innerWidth < 600 ? 14 : 26;
+  const mk = y => ({ x: Math.random(), y: y ?? -0.05, s: 12 + Math.random() * 14, v: 0.0004 + Math.random() * 0.0008, w: Math.random() * 6.28, r: Math.random() * 6.28, a: 0.25 + Math.random() * 0.35, e: S.e[Math.floor(Math.random() * S.e.length)] });
+  for (let i = 0; i < N; i++) P.push(mk(Math.random()));
+  function draw(t) {
+    x.clearRect(0, 0, W, H);
+    for (const p of P) {
+      if (!reduce) { if (S.fly) { p.w += 0.01; p.x += Math.sin(p.w) * 0.0006; p.y += Math.cos(p.w * 0.7) * 0.0005; } else { p.y += p.v; p.w += 0.015; p.r += 0.01; if (p.y > 1.05) Object.assign(p, mk()); } }
+      const px = (p.x + (S.fly ? 0 : Math.sin(p.w) * 0.015)) * W, py = p.y * H;
+      if (S.fly) { const g = 0.35 + 0.35 * Math.sin(t / 600 + p.r * 10); x.globalAlpha = g; x.fillStyle = S.col; x.shadowColor = S.col; x.shadowBlur = 12; x.beginPath(); x.arc(px, py, 2.5, 0, 6.283); x.fill(); x.shadowBlur = 0; continue; }
+      x.globalAlpha = p.a; x.font = `${p.s}px system-ui, "Segoe UI Emoji", "Apple Color Emoji"`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = S.col;
+      x.save(); x.translate(px, py); x.rotate(Math.sin(p.r) * 0.6); x.fillText(p.e, 0, 0); x.restore();
+    }
+    x.globalAlpha = 1; requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
 <div id="mood" aria-hidden="true"></div>
 <div id="moodTag"></div>
 <style>
