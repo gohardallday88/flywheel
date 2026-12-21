@@ -601,12 +601,13 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
       const p = (j.pairs || j.pair && [j.pair] || [])[0]; if (!p) return;
       const b = p.txns?.h1?.buys || 0, s = p.txns?.h1?.sells || 0, vol = p.volume?.h1 || 0, liq = p.liquidity?.usd || 1;
       const el = document.getElementById('mood'), tag = document.getElementById('moodTag');
-      if (b + s === 0 || b === s) { el.style.opacity = 0; tag.style.opacity = 0; return; }
+      if (b + s === 0 || b === s) { el.style.opacity = 0; tag.style.opacity = 0; try { BG.speed = 1; } catch {} return; }
       const buy = b > s, lead = Math.abs(b - s) / (b + s);
       const k = Math.max(0, Math.min(1, 0.15 + 0.85 * Math.min(1, vol / (liq * 0.3)) * (0.4 + 0.6 * lead)));
       const c = buy ? mix([150, 235, 160], [6, 95, 30], k) : mix([245, 150, 150], [120, 8, 8], k);
       el.style.background = `radial-gradient(ellipse at 50% 100%, rgba(${c},${(0.22 + 0.4 * k).toFixed(2)}) 0%, rgba(${c},${(0.08 + 0.25 * k).toFixed(2)}) 45%, rgba(${c},0) 85%)`;
       el.style.opacity = 1;
+      try { BG.speed = buy ? 1 + 1.5 * k : Math.max(0.3, 1 - 0.6 * k); } catch {} // the levitating coins rise faster while buys lead, slower while sells lead
       tag.textContent = (buy ? '🟢 Buyers leading' : '🔴 Sellers leading') + ' · last hour';
       tag.style.opacity = 1;
     } catch {}
