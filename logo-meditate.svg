@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <defs>
     <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4CC25A" stop-opacity=".35"/><stop offset="1" stop-color="#4CC25A" stop-opacity="0"/></radialGradient>
-    <symbol id="inf" viewBox="-40 -60 80 120"><path d="M0 0 C-30 -25 -30 -55 0 -55 C30 -55 30 -25 0 0 C-30 25 -30 55 0 55 C30 55 30 25 0 0Z" fill="none" stroke="#4CC25A" stroke-width="11" stroke-linejoin="round"/></symbol>
-    <symbol id="coin" viewBox="-30 -30 60 60"><circle r="25" fill="#163a1f" stroke="#6fe07f" stroke-width="5"/><use href="#inf" x="-12" y="-17" width="24" height="34"/></symbol>
+    <symbol id="inf" viewBox="-50 -22 100 44"><path d="M42.0 0.0 L41.7 3.3 L40.8 6.5 L39.4 9.4 L37.5 11.8 L35.3 13.8 L32.9 15.3 L30.4 16.3 L27.8 16.9 L25.3 17.0 L22.8 16.8 L20.4 16.2 L18.1 15.4 L16.0 14.4 L13.9 13.2 L12.0 11.9 L10.2 10.5 L8.5 9.0 L6.8 7.4 L5.2 5.8 L3.7 4.2 L2.2 2.5 L0.7 0.8 L-0.7 -0.8 L-2.2 -2.5 L-3.7 -4.2 L-5.2 -5.8 L-6.8 -7.4 L-8.5 -9.0 L-10.2 -10.5 L-12.0 -11.9 L-13.9 -13.2 L-16.0 -14.4 L-18.1 -15.4 L-20.4 -16.2 L-22.8 -16.8 L-25.3 -17.0 L-27.8 -16.9 L-30.4 -16.3 L-32.9 -15.3 L-35.3 -13.8 L-37.5 -11.8 L-39.4 -9.4 L-40.8 -6.5 L-41.7 -3.3 L-42.0 -0.0 L-41.7 3.3 L-40.8 6.5 L-39.4 9.4 L-37.5 11.8 L-35.3 13.8 L-32.9 15.3 L-30.4 16.3 L-27.8 16.9 L-25.3 17.0 L-22.8 16.8 L-20.4 16.2 L-18.1 15.4 L-16.0 14.4 L-13.9 13.2 L-12.0 11.9 L-10.2 10.5 L-8.5 9.0 L-6.8 7.4 L-5.2 5.8 L-3.7 4.2 L-2.2 2.5 L-0.7 0.8 L0.7 -0.8 L2.2 -2.5 L3.7 -4.2 L5.2 -5.8 L6.8 -7.4 L8.5 -9.0 L10.2 -10.5 L12.0 -11.9 L13.9 -13.2 L16.0 -14.4 L18.1 -15.4 L20.4 -16.2 L22.8 -16.8 L25.3 -17.0 L27.8 -16.9 L30.4 -16.3 L32.9 -15.3 L35.3 -13.8 L37.5 -11.8 L39.4 -9.4 L40.8 -6.5 L41.7 -3.3 L42.0 -0.0Z" fill="none" stroke="#4CC25A" stroke-width="9" stroke-linejoin="round"/></symbol>
+    <symbol id="coin" viewBox="-30 -30 60 60"><circle r="25" fill="#163a1f" stroke="#6fe07f" stroke-width="5"/><use href="#inf" x="-17" y="-8" width="34" height="16"/></symbol>
   </defs>
   <rect width="1024" height="1024" fill="#0B0F0C"/>
   <ellipse cx="512" cy="930" rx="300" ry="34" fill="url(#glow)"/>
@@ -32,7 +32,7 @@
   </g>
   <!-- strings of the hood -->
   <path d="M482 300 L478 365 M542 300 L546 365" stroke="#2b3a2f" stroke-width="6"/>
-  <use href="#inf" x="474" y="360" width="76" height="116"/>
+  <use href="#inf" x="437" y="385" width="150" height="66"/>
   <!-- hands in the levitation pose: thumb and finger making a circle, green wristbands -->
   <g>
     <rect x="270" y="640" width="70" height="26" rx="10" fill="#4CC25A"/>
@@ -49,7 +49,7 @@
   <!-- cap -->
   <path d="M390 152 C390 70 445 40 512 40 C579 40 634 70 634 152Z" fill="#141917" stroke="#2b3a2f" stroke-width="6"/>
   <path d="M370 154 C450 180 574 180 654 154" stroke="#2b3a2f" stroke-width="10" fill="none" stroke-linecap="round"/>
-  <use href="#inf" x="488" y="56" width="48" height="84"/>
+  <use href="#inf" x="466" y="78" width="92" height="40"/>
   <!-- a soft aura -->
   <circle cx="512" cy="430" r="330" fill="none" stroke="#4CC25A" stroke-opacity=".12" stroke-width="3"/>
 </svg>
