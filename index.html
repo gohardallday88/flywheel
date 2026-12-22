@@ -136,7 +136,7 @@ section.pg-hide{display:none}
   <div class="tag">$LEV · <b>L</b>iquidity <b>E</b>levates <b>V</b>alue</div>
   <div class="tag" style="font-size:16px;margin-top:-14px">The flow is below us.</div>
   <div class="tag"><b>Every dollar added to the liquidity pool lifts Levitate higher.</b></div>
-  <div class="m" style="font-size:18px;margin:-12px 0 20px">Quiet day on the chart? The bot keeps building the pool every day, slow and steady. 🐢</div>
+  <div class="m" style="font-size:18px;margin:-12px 0 20px">Quiet day on the chart? The bot keeps building the pool every day, slow and steady. <span id="pulse" title="Live: the bars are trading volume (green = more buys, red = more sells) for the last 5 min, 1 hour, 6 hours and 24 hours · the figure glows with the buys and the liquidity pool"><svg class="pfig" viewBox="200 70 624 900" aria-hidden="true"><use href="#lvFig"/></svg><span class="pbars"><i></i><i></i><i></i><i></i></span></span></div>
   <div style="text-align:left;max-width:640px;margin:0 auto 18px">
     <p style="margin:6px 0"><b>1. To BUY LEV on the chart</b>: paste this token contract into your wallet or exchange and press Buy. Never send SOL to it.</p>
     <div class="ca"><span id="caText">Contract: (set after launch)</span><button class="sec" id="copyCa" type="button">Copy</button></div>
@@ -582,6 +582,38 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
   });
   addEventListener('hashchange', route);
   route();
+})();
+</script>
+<style>/* owner Dec 22, 9:28 AM: in place of the turtle, the sitting figure + live buy/sell bars from the contract */
+#pulse{display:inline-flex;align-items:flex-end;gap:6px;vertical-align:middle;margin-left:6px;height:36px}
+#pulse .pfig{width:25px;height:36px;overflow:visible;--pa:.5;animation:pglow var(--pd,3s) ease-in-out infinite}
+@keyframes pglow{0%,100%{filter:drop-shadow(0 0 1px var(--lgs))}50%{filter:drop-shadow(0 0 calc(10px * var(--pa)) var(--lg)) brightness(calc(1 + .35 * var(--pa)))}}
+#pulse .pbars{display:inline-flex;align-items:flex-end;gap:3px;height:26px}
+#pulse .pbars i{display:block;width:6px;height:3px;border-radius:2px;background:#4CC25A;opacity:.85;transition:height 1.2s ease,background 1.2s ease}
+</style>
+<script>
+(() => { // live: bars = volume for 5 min / 1 h / 6 h / 24 h (green more buys, red more sells) · the figure pulses faster with buys, glows brighter with a fuller liquidity pool
+  const POOL = '3xdfb3rpTmwxaqWAKdvCFS2ZHG3sH96F2Hq7KBR9BTaX';
+  async function tick() {
+    try {
+      const j = await (await fetch('https://api.dexscreener.com/latest/dex/pairs/solana/' + POOL)).json();
+      const p = (j.pairs || (j.pair && [j.pair]) || [])[0]; if (!p) return;
+      const box = document.getElementById('pulse'); if (!box) return;
+      const W = ['m5', 'h1', 'h6', 'h24'], per = [5, 60, 360, 1440];
+      const rate = W.map((w, i) => (p.volume?.[w] || 0) / per[i]), top = Math.max(...rate, 1e-9);
+      [...box.querySelectorAll('.pbars i')].forEach((el, i) => {
+        const b = p.txns?.[W[i]]?.buys || 0, s = p.txns?.[W[i]]?.sells || 0;
+        el.style.height = (3 + 23 * Math.sqrt(rate[i] / top)) + 'px';
+        el.style.background = b + s === 0 ? 'rgba(255,255,255,.25)' : b >= s ? '#4CC25A' : '#e0524a';
+      });
+      const b1 = p.txns?.h1?.buys || 0, s1 = p.txns?.h1?.sells || 0, net = b1 + s1 ? (b1 - s1) / (b1 + s1) : 0;
+      const pool = (p.liquidity?.usd || 0) / Math.max(p.marketCap || p.fdv || 1, 1), full = Math.min(1, pool / 0.2);
+      const f = box.querySelector('.pfig');
+      f.style.setProperty('--pd', (3 - 1.6 * net).toFixed(2) + 's');
+      f.style.setProperty('--pa', (0.25 + 0.75 * full).toFixed(2));
+    } catch {}
+  }
+  tick(); setInterval(tick, 30000);
 })();
 </script>
 <canvas id="season" aria-hidden="true"></canvas>
