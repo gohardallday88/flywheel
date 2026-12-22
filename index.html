@@ -261,7 +261,7 @@ section.pg-hide{display:none}
 
 <section id="rewards">
   <h2>Holder rewards: they grow with volume</h2>
-  <p>Every day the bot looks at the last 24 hours of trading and sets the holders' share of the tax. Quiet days build the pool; busy days pay holders more. This adjusts automatically, forever.</p>
+  <p>Every day the bot looks at the last 24 hours of trading and sets the holders' share of the tax, compared with the last 7 days: busier than usual pays holders more, quieter than usual builds the pool. Payouts go out once a day at the hour Solana's network fees are lowest (the bot learns which hours are cheapest), and only while the bot holds enough SOL to send them. This adjusts automatically, forever.</p>
   <table>
     <tr><th>24-hour volume</th><th>Share of the tax to holders</th><th>Kept to build the pool and treasury</th></tr>
     <tr><td>Under $5,000</td><td>5%</td><td>95%</td></tr>
@@ -343,7 +343,7 @@ section.pg-hide{display:none}
   <ul>
     <li><b>Lower tax.</b> Buying on the chart pays the full token tax (the tax ladder, which can be higher than the base). Adding to the pool, you only ever pay the base 2.9% on the LEV you get: the bot covers the rest.</li>
     <li><b>It builds the liquidity pool.</b> Most of what you send goes straight into the LEV/SOL pool. A deeper pool means steadier prices for everyone, so the market cap can grow on solid ground.</li>
-    <li><b>Buys on the chart for 24 hours.</b> Your LEV isn't bought all at once. It's spread out over 24 hours: one buy right away, then one every hour. Every new deposit starts its own 24 hours of buys, so the chart keeps getting steady buys instead of one spike.</li>
+    <li><b>Buys on the chart for 24 hours.</b> Your LEV isn't bought all at once. It's spread out over about a day: one buy right away, then about one an hour, timed to land right after someone sells on the chart (so your buys pick up the dip). When the chart is quiet with no sales, the buys slow down to about every 2 hours, each one bigger, so you still get the same total. Every new deposit starts its own buys, so the chart keeps getting steady buys instead of one spike.</li>
   </ul>
   <p><b>The pool target: 75–100 million LEV (15–20% of market cap).</b> Buys take LEV out of the pool; every bit of SOL that comes in, from contributions and the project, puts it back. The bot keeps refilling toward the target, so the deeper the pool, the more solid the floor under the price.</p>
   <p class="m">Order of priority for new SOL: first the LEV pool, up to 15% of market cap (so a $50 buy at a $5,000 market cap costs about $58, close to fair). After that, 90% goes to the treasury and 10% keeps deepening the LEV pool.</p>
@@ -355,11 +355,11 @@ section.pg-hide{display:none}
   <ul>
     <li><b>2.9% ($1.45) is a small pool fee</b> that stays in the pool. The rest ($48.55) is split:</li>
     <li><b>75% ($36.41) builds the project</b>: while the LEV pool is under 15% of market cap it goes into the LEV/SOL pool right away, paired with the same value of the project's LEV, so together with the fee the pool grows by about <b>$76</b>. Nothing is bought or sold, so the price doesn't move. (Once the LEV pool reaches its 15% target, 90% of this part goes to the <a href="#treasury">treasury</a> instead and 10% still deepens the LEV pool.)</li>
-    <li><b>25% ($12.14) buys LEV for you</b>, in 24 small buys: the first one within about 2 minutes of your SOL landing, so you get LEV right away, then one every hour from that moment. Steady buys on the chart, and the LEV is sent to your wallet as it's bought.</li>
+    <li><b>25% ($12.14) buys LEV for you</b>, in 24 small buys: the first one within about 2 minutes of your SOL landing, so you get LEV right away, then about one an hour, each timed right after a sale on the chart (slower and bigger when there are no sales). Steady buys on the chart, and the LEV is sent to your wallet as it's bought.</li>
   </ul>
   <h3>What you get</h3>
   <ul>
-    <li><b>Over the first day:</b> LEV within about 2 minutes, then more every hour for 24 hours.</li>
+    <li><b>Over the first day:</b> LEV within about 2 minutes, then more about every hour (right after sales on the chart, a little slower when it's quiet).</li>
     <li><b>Over the next 60 days:</b> a thank-you bonus from the Ops wallet worth <b>95% of what you sent after the pool fee</b> (the 75% that went into the pool plus 20% extra, about $46), counted in LEV at that day's price and sent to you a little every day.</li>
     <li>In total, about <b>$58 worth of LEV for every $50</b> at the day's price, most of it over time. (Contributors only ever pay the base 2.9% token tax on the LEV they receive, even while the ladder is higher: the bot adds the difference.) If LEV's price rises while it's paid out, what you receive is worth more.</li>
   </ul>
@@ -834,7 +834,7 @@ li[data-bps].next{list-style:"⏳ "}li[data-bps].next::after{content:"  ← comi
     ['why tax high expensive change delay 4 days epoch', 'At a tiny market cap one big buy-and-dump can wreck the chart. The higher tax makes that unprofitable and builds the pool faster, then steps down as LEV grows. Changes are set by the bot hourly and take about 4 days to start: Solana delays every tax change by 2 epochs so buyers always see it coming. {TAX}', '#fees'],
     ['where fee go tax used split', 'Each day the tax is split: a holders\' share (kept as LEV, never sold, paid to holders when volume allows), and the rest builds the pool and treasury. Separately, the 4% pool fee on every trade: 95% stays in the LEV/SOL pool, 5% buys LEV for holder rewards.', '#fees'],
     ['4% pool fee raydium tier why expensive trading cost', 'The LEV/SOL pool is on Raydium\'s 4% fee tier on purpose: every trade adds 16× more to the pool than a normal 0.25% pool, a big sale leaves the pool deeper than before, and quick buy-and-dump bots lose money. Raydium sets it per pool; nobody can change it.', '#pool4'],
-    ['rewards holders earn paid how get rewards claim', 'Holders get LEV rewards sent straight to their wallet once a day, nothing to claim. Rewards are saved up and paid when 24-hour volume is at least $5,000 (or 2% of market cap). The holders\' share of the tax grows with volume, from 5% up to 25%. Anyone asking you to "claim" on another site is a scam.', '#rewards'],
+    ['rewards holders earn paid how get rewards claim', 'Holders get LEV rewards sent straight to their wallet once a day (at the hour network fees are lowest), nothing to claim. Rewards are saved up and paid when 24-hour volume is at least $5,000 (or 2% of market cap). The holders\' share of the tax grows with volume, and pays more on days busier than the last week\'s average. Anyone asking you to "claim" on another site is a scam.', '#rewards'],
     ['minimum hold qualify eligible rewards how much hold', 'To qualify for rewards you hold at least: $10 of LEV under $100K market cap, $25 from $100K to $1M, $50 from $1M to $10M, and $100 above $10M. Payouts are sent once you reach $0.50; smaller amounts carry over.', '#rewards'],
     ['dump rule sell lose rewards', 'Dump rule: a wallet that sells 95% or more of its LEV within 24 hours loses its unpaid rewards (they go back to everyone else) and any contributor bonus still owed. Holders who stay get paid.', '#claim'],
     ['claim connect wallet sign scam', 'There\'s nothing to claim and you never connect your wallet or sign anything to get rewards: the bot sends them automatically. Anyone asking you to "claim" Levitate rewards on another site is a scam.', '#claim'],
