@@ -950,7 +950,7 @@ li[data-bps].next{list-style:"⏳ "}li[data-bps].next::after{content:"  ← comi
   const fill = s => s.replace(/\{(\w+)\}/g, (m, k) => live[k] ? live[k]() : m);
   // [keywords, answer, page link]
   const QA = [
-    ['what is levitate lev project about explain idea', 'Levitate ($LEV) is a Solana token built around one idea: every day, value is put back into the token\'s own liquidity, and a share of trading fees goes to holders in LEV. A bot runs it every day: it collects fees, builds the LEV/SOL pool, grows a treasury and buys back after sales.', '#what'],
+    ['what is levitate lev project about explain idea website site token coin overview', 'Levitate ($LEV) is a Solana token built around one idea: every day, value is put back into the token\'s own liquidity, and a share of trading fees goes to holders in LEV. A bot runs it every day: it collects fees, builds the LEV/SOL pool, grows a treasury and buys back after sales.', '#what'],
     ['how buy lev purchase get chart exchange phantom', 'Two ways: (1) Buy on the chart: paste the token contract {CA} into your wallet (Phantom, Solflare…) and swap. You get all your LEV right away and pay the current tax. (2) Add to the pool: send SOL, USDC or USDT ($5+) from your own wallet to the Ops wallet {OPS}. You pay only the base 2.9% tax and get LEV over 24 hours plus a 60-day bonus.', '#fund'],
     ['contract address ca mint token address', 'The token contract (mint) is {CA}. Use it to buy on the chart. Never send SOL, USDC or USDT to it: it isn\'t a wallet and anything sent there is lost.', ''],
     ['ops wallet address send where deposit address', 'The Ops wallet is {OPS}. Send SOL, USDC or USDT ($5 or more, on Solana, from your own wallet, not an exchange) there to add to the pool. It\'s the only address to send to.', '#fund'],
@@ -991,25 +991,41 @@ li[data-bps].next{list-style:"⏳ "}li[data-bps].next::after{content:"  ← comi
     ['network fee gas sol needed', 'Network fees for rewards and contributor buys are paid for you, including opening your LEV account. You only need a little SOL for your own transactions.', '#claim'],
     ['vesting lock locked tokens', 'What\'s locked by code: the 1B supply (no new tokens ever) and no freeze. See "What\'s locked" for exactly what is guaranteed and what the bot runs.', '#locked'],
   ];
-  const STOP = new Set('work works so much a an the is are was be do does did i me my you your it its of to in on for and or how what why when where which who can will would should could get there this that with about from at by lev levitate please'.split(' '));
+  const STOP = new Set('work works so much a an the is are was be do does did i me my you your it its of to in on for and or how what why when where which who can will would should could get there this that with about from at by lev levitate please'.split(' ')); // 'levitate' / 'lev' alone mean the whole project (see best())
   const SYN = { fees: 'tax', fee: 'tax', taxes: 'tax', lp: 'pool', liquidity: 'pool', contribution: 'contribute', deposit: 'add', adding: 'add', buyback: 'buyback', buybacks: 'buyback', reward: 'rewards', holder: 'holders', mc: 'mcap', marketcap: 'mcap', ca: 'contract', wallet: 'wallet', selling: 'sell', sells: 'sell', sold: 'sell', dumping: 'dump', buying: 'buy', bought: 'buy', purchase: 'buy' };
   const words = s => s.toLowerCase().replace(/[^a-z0-9% ]/g, ' ').split(/\s+/).filter(w => w && !STOP.has(w)).map(w => { w = SYN[w] || w; return w.length > 4 ? w.replace(/(ing|es|s)$/, '') : w; });
   const IDX = QA.map(q => new Set(words(q[0])));
   const DF = {}; IDX.forEach(s => s.forEach(w => DF[w] = (DF[w] || 0) + 1));
   function best(q) {
-    const ws = words(q); if (!ws.length) return [];
+    const ws = words(q); if (!ws.length) return /lev|project|token|coin|site/i.test(q) ? [[0, 9]] : []; // owner Dec 22, 9:35 AM: "what is Levitate?" -> the overview
     return QA.map((x, i) => [i, ws.reduce((a, w) => a + (IDX[i].has(w) ? Math.log(1 + QA.length / DF[w]) : 0), 0)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
   }
   const box = document.getElementById('askBox'); if (!box) return;
   box.innerHTML = `<b style="font-size:18px">💬 Have a question? Ask Levitate</b><div class="m" style="font-size:14px;margin-bottom:8px">How it works, the tax, adding to the pool, rewards, the treasury, live numbers… type it below.</div>
     <form id="askF" style="display:flex;gap:8px"><input id="askQ" type="text" placeholder="e.g. What's the tax right now?" style="flex:1;width:auto" autocomplete="off"><button type="submit" style="background:var(--g);color:#0A0E0B;border:0;border-radius:10px;padding:0 16px;font-weight:700">Ask</button></form>
     <div id="askA" style="margin-top:10px"></div>`;
+  // owner Dec 22, 9:35 AM: never a dead end · when a question isn't clear, ask what they want to know and offer the 6 parts of the project, each explained from its own section
+  const TOP = [
+    ['How Levitate works', ['what is levitate', 'bot what does', 'learn learning', 'stage levitate'], '#page-1'],
+    ['The liquidity pool', ['add pool contribute', 'why add pool', 'bonus 60', 'liquidity pool size'], '#page-2'],
+    ['Tax, fees & rewards', ['tax fee rate', 'where fee go', 'rewards holders', 'minimum hold'], '#page-3'],
+    ['Treasury & buybacks', ['treasury what', 'buyback buy back', 'owner income'], '#page-4'],
+    ['Supply & safety', ['supply total', 'safe safety', 'ops wallet sell', 'claim connect'], '#page-5'],
+    ['Live numbers', ['price current', 'liquidity pool size', 'price swing'], '#page-6'],
+  ];
+  function topics(A) {
+    A.innerHTML = `<div style="margin-bottom:8px">Happy to explain. What would you like to know about Levitate? Pick one:</div><div style="display:flex;flex-wrap:wrap;gap:6px">${TOP.map((t, k) => `<button type="button" class="sec" data-t="${k}" style="font-size:13px;padding:6px 10px">${t[0]}</button>`).join('')}</div>`;
+    A.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const t = TOP[+b.dataset.t];
+      const parts = t[1].map(k => QA.find(x => x[0].startsWith(k))).filter(Boolean).map(x => fill(x[1]));
+      A.innerHTML = `<b>${t[0]}</b><div style="white-space:pre-wrap;margin-top:6px">${parts.map(x => '• ' + esc(x)).join('\n\n')}</div><div style="margin-top:8px"><a href="${t[2]}" class="m" style="font-size:13px">Open this page →</a> · <a href="#" class="m" style="font-size:13px" data-more>Something else</a></div>`;
+      A.querySelector('[data-more]').onclick = e => { e.preventDefault(); topics(A); }; });
+  }
   const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   const link = h => h ? ` <a href="${h}" class="m" style="font-size:13px">More on this →</a>` : '';
   document.getElementById('askF').addEventListener('submit', e => {
     e.preventDefault(); const q = document.getElementById('askQ').value.trim(), A = document.getElementById('askA'); if (!q) return;
     const r = best(q);
-    if (!r.length || r[0][1] < 1.2) { A.innerHTML = `<div class="m">I don't have an answer for that one yet. Try asking about buying, adding to the pool, the tax, rewards, the treasury, safety or the live numbers.</div>` + (r.length ? `<div class="m" style="font-size:13px;margin-top:6px">Closest topics:</div>` + r.slice(0, 3).map(([i]) => `<div>• ${esc(fill(QA[i][1]).slice(0, 140))}…${link(QA[i][2])}</div>`).join('') : ''); return; }
+    if (!r.length || r[0][1] < 1.2) { topics(A); return; }
     const [i] = r[0];
     A.innerHTML = `<div style="white-space:pre-wrap">${esc(fill(QA[i][1]))}${link(QA[i][2])}</div>` + (r[1] && r[1][1] > r[0][1] * 0.7 ? `<details style="margin-top:6px"><summary class="m" style="cursor:pointer;font-size:13px">Related</summary>${r.slice(1, 3).map(([j]) => `<div style="margin-top:4px">• ${esc(fill(QA[j][1]))}${link(QA[j][2])}</div>`).join('')}</details>` : '');
   });
