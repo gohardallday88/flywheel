@@ -33,7 +33,7 @@
   <!-- strings of the hood -->
   <path d="M482 300 L478 365 M542 300 L546 365" stroke="#2b3a2f" stroke-width="6"/>
   <use href="#inf" x="437" y="385" width="150" height="66"/>
-  <!-- hands in the levitation pose: thumb and finger making a circle, green wristbands -->
+  <!-- hands in the levitate pose: thumb and finger making a circle, green wristbands -->
   <g>
     <rect x="270" y="640" width="70" height="26" rx="10" fill="#4CC25A"/>
     <ellipse cx="300" cy="700" rx="40" ry="30" fill="#1a201c" stroke="#2b3a2f" stroke-width="6"/>

@@ -31,7 +31,7 @@
   <!-- strings of the hood -->
   <path d="M482 300 L478 365 M542 300 L546 365" stroke="#2b3a2f" stroke-width="6"/>
   <use href="#inf" x="437" y="385" width="150" height="66"/>
-  <!-- arms up a little, hands open, thumb and finger touching in a circle (the levitation pose) -->
+  <!-- arms up a little, hands open, thumb and finger touching in a circle (the levitate pose) -->
     <path d="M352 330 C300 420 268 520 282 602 L212 548" fill="none" stroke="#2b3a2f" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M352 330 C300 420 268 520 282 602 L212 548" fill="none" stroke="#151a17" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/>
     <rect x="204" y="560" width="72" height="24" rx="10" fill="#4CC25A" transform="rotate(-38 240 572)"/>
