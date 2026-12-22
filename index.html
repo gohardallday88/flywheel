@@ -395,6 +395,16 @@ section.pg-hide{display:none}
     <small id="dsNote">Updated daily by the Levitate bot</small></div>
 </section>
 
+<section id="listings"><!-- owner Dec 22, 1:15 – 1:21 PM: listings + what the project still needs paid for -->
+  <h2>Listings &amp; updates</h2>
+  <p>Where Levitate is listed, and what's on the way. Official channel for news: <a href="https://t.me/Levitate_LEV" target="_blank" rel="noopener">t.me/Levitate_LEV</a></p>
+  <div id="lstList" class="m" style="font-size:14px"></div>
+  <h2 style="margin-top:22px">What the project still needs paid for</h2>
+  <p>Some listings and profile updates cost money. <b>Anyone can pay for one</b> on the provider's own site, or <b>wait and the project pays it</b> when its funds allow. The project never sells LEV: the ops wallet only earns from the fees its liquidity positions collect (the LEV/SOL pool and the treasury in Raydium's SOL/USDC pool), so these get paid as the pools earn.</p>
+  <div id="needList" class="m" style="font-size:14px"></div>
+  <p class="m" style="font-size:12px">Paying for one yourself? Post in the official channel first: the details sent to the provider have to match this website, and paid items are crossed off here once done.</p>
+</section>
+
 <section id="claim">
   <h2>Rewards go straight to your wallet</h2>
   <p>There's nothing to claim and no button to press. Once a day, the bot sends LEV rewards straight to every qualifying wallet, whenever 24-hour volume is at $5,000 (or 2% of market cap) or more.</p>
@@ -530,6 +540,37 @@ const BG = window.BG = { speed: 1, count: 38, glyph: null }; // glyph: what floa
   requestAnimationFrame(draw);
 })();
 live(); setInterval(live, 30000);
+// LISTINGS & NEEDS (owner Dec 22, 1:15 – 1:21 PM) · status.json (pushed by the LEV bot) can add / update entries later (listings[], needs[]) · listed ones that brought the most new buyers show first
+(function () {
+  const L0 = [
+    { n: 'DexScreener', s: 'listed', u: 'https://dexscreener.com/solana/3xdfb3rpTmwxaqWAKdvCFS2ZHG3sH96F2Hq7KBR9BTaX' },
+    { n: 'GeckoTerminal', s: 'listed', u: 'https://www.geckoterminal.com/solana/pools/3xdfb3rpTmwxaqWAKdvCFS2ZHG3sH96F2Hq7KBR9BTaX', note: 'still shows the old name: the info update is paid (below)' },
+    { n: 'Raydium', s: 'listed', u: 'https://raydium.io/swap/?inputMint=sol&outputMint=AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc' },
+    { n: 'Jupiter', s: 'listed', u: 'https://jup.ag/swap/SOL-AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc' },
+    { n: 'Coinranking', s: 'applied', d: 'Dec 22, 2026', note: 'free · usually 1–3 working days' },
+    { n: 'CoinMarketCap', s: 'next', note: 'free application · needs the official X account first' },
+    { n: 'CoinGecko', s: 'next', note: 'free application (slow) · needs the official X account first' },
+  ];
+  const N0 = [
+    { n: 'DexScreener Enhanced Token Info', c: 299, u: 'https://marketplace.dexscreener.com/', note: 'logo, links and description on DexScreener · the bot is already saving for this (see the DexScreener fund)' },
+    { n: 'GeckoTerminal token info update', c: 200, u: 'https://partner.coingecko.com/', note: 'replaces the old FLYWHEEL name and description on GeckoTerminal' },
+    { n: 'CoinGecko listing (Fast Pass)', c: 1500, u: 'https://partner.coingecko.com/', note: 'optional: the free application is used first' },
+  ];
+  const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const tag = { listed: ['✅', 'Listed'], applied: ['⏳', 'Applied'], next: ['➡️', 'Next'] };
+  function draw(L, N) {
+    L = L.slice().sort((a, b) => (a.s === 'listed' ? 0 : a.s === 'applied' ? 1 : 2) - (b.s === 'listed' ? 0 : b.s === 'applied' ? 1 : 2) || (b.buyers || 0) - (a.buyers || 0));
+    document.getElementById('lstList').innerHTML = L.filter(x => !x.hide).map(x => `<div style="padding:6px 0;border-bottom:1px solid var(--line)">${tag[x.s]?.[0] || '•'} <b>${x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a>` : esc(x.n)}</b> · ${tag[x.s]?.[1] || esc(x.s)}${x.d ? ' ' + esc(x.d) : ''}${x.buyers != null ? ` · brought ${x.buyers} new buyer${x.buyers === 1 ? '' : 's'}` : ''}${x.note ? `<br><span style="font-size:12px">${esc(x.note)}</span>` : ''}</div>`).join('');
+    document.getElementById('needList').innerHTML = N.map(x => `<div style="padding:6px 0;border-bottom:1px solid var(--line)">${x.paid ? '✅' : '💳'} <b>${esc(x.n)}</b> · ${x.paid ? 'paid' : '$' + x.c.toLocaleString()}${x.u && !x.paid ? ` · <a href="${esc(x.u)}" target="_blank" rel="noopener">provider</a>` : ''}<br><span style="font-size:12px">${esc(x.note || '')}</span></div>`).join('');
+  }
+  draw(L0, N0);
+  fetch('status.json?t=' + Date.now()).then(r => r.json()).then(j => {
+    const L = L0.map(x => ({ ...x, ...((j.listings || []).find(y => y.n === x.n) || {}) })).concat((j.listings || []).filter(y => !L0.some(x => x.n === y.n)));
+    const N = N0.map(x => ({ ...x, ...((j.needs || []).find(y => y.n === x.n) || {}) }));
+    if (j.dexscreenerPaid) N[0].paid = true;
+    draw(L, N);
+  }).catch(() => {});
+})();
 $("copyOps").onclick = () => navigator.clipboard.writeText($("opsText").textContent).then(() => $("copyOps").textContent = "Copied").catch(() => {});
 $("copyOpsTop").onclick = () => navigator.clipboard.writeText("AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU").then(() => $("copyOpsTop").textContent = "Copied").catch(() => {});
 $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CONFIG.MINT).then(() => $("copyCa").textContent = "Copied").catch(() => {}); };
@@ -545,7 +586,7 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
     ['Fees & rewards', ['fees', 'rewards', 'claim']],
     ['Treasury & buybacks', ['treasury', 'dex']],
     ['Supply & safety', ['supply', 'locked']],
-    ['Live', ['live']],
+    ['Live', ['live', 'listings']],
   ];
   const nav = document.querySelector('header nav');
   const all = PAGES.flatMap(p => p[1]);
