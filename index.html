@@ -668,18 +668,22 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
 })();
 </script>
 <script>
-// LIVING BACKGROUND (owner Dec 22, 8:31 – 8:32 AM): the background rotates through levitating places (space, night sky, aurora, dawn, sky, sunset, storm) · it picks from what fits right now: the time of day, the season, and the market (buyers leading → up into space / aurora · sellers leading → storm) · and it learns which scenes keep each visitor on the page longer (kept in this browser only)
+// LIVING BACKGROUND (owner Dec 22, 8:31 – 8:42 AM): the background rotates through levitating places (space, Earth from space, night sky, aurora, dawn, sky, sunset, storm, snow, waterfall, the Amazon jungle, the safari) · the real sun by day and the moon (real phase) by night · it picks from what fits right now: the time of day, the season, and the market (buyers leading → up into space / aurora · sellers leading → storm) · and it learns which scenes keep each visitor on the page longer (kept in this browser only)
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const SC = {
     space:  { g: 'radial-gradient(ellipse at 20% 30%,rgba(120,60,200,.35),transparent 55%),radial-gradient(ellipse at 80% 70%,rgba(40,120,220,.30),transparent 55%),linear-gradient(180deg,#05040f,#0b0a24 60%,#120c2c)', fx: 'stars', n: 260 },
-    night:  { g: 'radial-gradient(circle at 82% 18%,rgba(230,235,255,.22),transparent 9%),linear-gradient(180deg,#040814,#0a1630 70%,#0f2238)', fx: 'stars', n: 160 },
+    night:  { g: 'linear-gradient(180deg,#040814,#0a1630 70%,#0f2238)', fx: 'stars', n: 160 },
     aurora: { g: 'linear-gradient(180deg,#02070a,#04131a 60%,#06201c)', fx: 'aurora', n: 90 },
     dawn:   { g: 'linear-gradient(180deg,#1a1038 0%,#4a2350 45%,#8a4a4a 80%,#c07a4a 100%)', fx: 'clouds', n: 7 },
     sky:    { g: 'linear-gradient(180deg,#0b2a4a 0%,#14476e 55%,#2a6d8a 100%)', fx: 'clouds', n: 10 },
     sunset: { g: 'linear-gradient(180deg,#140c2a 0%,#3d1a4a 40%,#7a2e45 70%,#c4573a 100%)', fx: 'clouds', n: 8 },
     storm:  { g: 'linear-gradient(180deg,#07090d,#10151c 60%,#1a2028)', fx: 'storm', n: 9 },
     snow:   { g: 'linear-gradient(180deg,#081320,#11243a 60%,#1c3550)', fx: 'snow', n: 140 },
+    waterfall: { g: 'linear-gradient(180deg,#06140f 0%,#0b2a22 55%,#0f3a33 100%)', fx: 'falls', n: 70 },   // owner Dec 22, 8:40 AM: waterfalls, the Amazon, the safari
+    jungle: { g: 'linear-gradient(180deg,#04110a 0%,#0a2414 50%,#0f301a 100%)', fx: 'jungle', n: 40 },
+    safari: { g: 'linear-gradient(180deg,#1a0f1c 0%,#5a2a22 45%,#a8582a 75%,#d08a3a 100%)', fx: 'safari', n: 6 },
+    earth:  { g: 'linear-gradient(180deg,#02030a,#050818 70%,#070b22)', fx: 'earth', n: 220 },               // owner Dec 22, 8:41 AM: Earth from space
   };
   const els = document.querySelectorAll('#scene .sl'), cv = document.getElementById('scfx'), x = cv.getContext('2d');
   let W, H, cur = null, fx = null, pts = [], t0 = Date.now(), li = 0;
@@ -688,7 +692,12 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
   const keepW = () => { try { localStorage.setItem('levScene', JSON.stringify(wt)); } catch {} };
   function fits() {
     const h = new Date().getHours(), sea = document.body.dataset.season || '', m = window.LEVMOOD, o = [];
-    if (h >= 5 && h < 8) o.push('dawn', 'dawn', 'sky'); else if (h < 17) o.push('sky', 'sky', 'space'); else if (h < 20) o.push('sunset', 'sunset', 'night'); else o.push('night', 'space', 'aurora');
+    // owner Dec 22, 8:41 – 8:42 AM: EVERYTHING is in the rotation; the time of day and the time of year make some places come up more
+    o.push('space', 'earth', 'waterfall', 'jungle', 'safari', 'aurora');
+    if (h >= 5 && h < 8) o.push('dawn', 'dawn', 'dawn', 'waterfall', 'sky');
+    else if (h < 17) o.push('sky', 'sky', 'sky', 'jungle', 'jungle', 'waterfall', 'waterfall', 'safari');
+    else if (h < 20) o.push('sunset', 'sunset', 'sunset', 'safari', 'safari');
+    else o.push('night', 'night', 'night', 'space', 'earth', 'earth', 'aurora');
     if (/Winter|Christmas|Holidays|New Year/.test(sea)) o.push('snow', 'aurora');
     if (/Summer|July/.test(sea)) o.push('sky', 'sunset');
     if (m && m.buy && m.k > 0.4) o.push('space', 'space', 'aurora'); // buyers leading: up we go
@@ -712,6 +721,42 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
       if (fx === 'storm' && Math.random() < 0.002) { x.globalAlpha = 0.12; x.fillStyle = '#cfe0ff'; x.fillRect(0, 0, W, H); } }
     else if (fx === 'aurora') { for (const p of pts.slice(0, 60)) { x.globalAlpha = 0.5 * p.r; x.fillStyle = '#e8f0ff'; x.fillRect(p.x * W, p.y * H * 0.7, 1.2, 1.2); }
       for (let b = 0; b < 3; b++) { x.globalAlpha = 0.10; x.strokeStyle = ['#39ff88', '#2bd4c0', '#7a6bff'][b]; x.lineWidth = 60; x.beginPath(); for (let i = 0; i <= 40; i++) { const xx = i / 40 * W, yy = H * (0.22 + b * 0.07) + Math.sin(i / 5 + t * 0.3 + b) * 40 + Math.sin(i / 11 + t * 0.17) * 30; i ? x.lineTo(xx, yy) : x.moveTo(xx, yy); } x.stroke(); } }
+    else if (fx === 'falls') { // cliffs, falling water, mist
+      x.globalAlpha = 0.9; x.fillStyle = '#04100c'; x.beginPath(); x.moveTo(0, H); x.lineTo(0, H * 0.25); x.lineTo(W * 0.38, H * 0.2); x.lineTo(W * 0.4, H); x.fill(); x.beginPath(); x.moveTo(W, H); x.lineTo(W, H * 0.3); x.lineTo(W * 0.6, H * 0.18); x.lineTo(W * 0.58, H); x.fill();
+      for (let i = 0; i < 26; i++) { const xx = W * (0.41 + 0.17 * i / 26), off = (t * 260 + i * 97) % H; x.globalAlpha = 0.10 + 0.05 * (i % 3); x.fillStyle = '#cfeff0'; x.fillRect(xx, off - H * 0.5, 3, H * 0.45); x.fillRect(xx, off, 3, H * 0.45); }
+      x.filter = 'blur(26px)'; for (const p of pts) { x.globalAlpha = 0.06; x.fillStyle = '#e6fbff'; x.beginPath(); x.arc(W * (0.38 + 0.24 * p.x), H * (0.82 + 0.15 * Math.sin(t * p.v + p.p)), 30 + 50 * p.r, 0, 6.283); x.fill(); } x.filter = 'none'; }
+    else if (fx === 'jungle') { // the Amazon: layered canopy, mist, fireflies
+      for (const [c, base, amp] of [['#0a2a16', 0.55, 40], ['#07200f', 0.68, 55], ['#04150a', 0.82, 70]]) { x.globalAlpha = 0.95; x.fillStyle = c; x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= 60; i++) x.lineTo(i / 60 * W, H * base - Math.abs(Math.sin(i * 1.7 + base * 9)) * amp - Math.abs(Math.sin(i * 0.5)) * amp * 0.8); x.lineTo(W, H); x.fill(); }
+      x.filter = 'blur(30px)'; x.globalAlpha = 0.07; x.fillStyle = '#d8f5e0'; x.fillRect(0, H * (0.5 + 0.03 * Math.sin(t * 0.2)), W, H * 0.12); x.filter = 'none';
+      for (const p of pts) { x.globalAlpha = 0.35 + 0.5 * Math.sin(t * 2 * p.v + p.p) ** 2; x.fillStyle = '#d9ff7a'; x.beginPath(); x.arc((p.x + 0.01 * Math.sin(t + p.p)) * W, (0.35 + 0.55 * p.y) * H, 1.4, 0, 6.283); x.fill(); } }
+    else if (fx === 'safari') { // savanna: big sun, acacia trees, grass, birds
+      x.globalAlpha = 0.35; x.fillStyle = '#ffd08a'; x.beginPath(); x.arc(W * 0.7, H * 0.62, Math.min(W, H) * 0.12, 0, 6.283); x.fill();
+      x.globalAlpha = 0.95; x.fillStyle = '#1a0c08'; x.fillRect(0, H * 0.8, W, H * 0.2); x.beginPath(); x.moveTo(0, H * 0.8); for (let i = 0; i <= 40; i++) x.lineTo(i / 40 * W, H * 0.8 - Math.abs(Math.sin(i * 2.3)) * 8); x.lineTo(W, H * 0.8); x.fill();
+      for (const [tx, ts] of [[0.15, 1], [0.42, 0.7], [0.86, 1.2]]) { const bx = W * tx, by = H * 0.8, sz = 90 * ts; x.fillRect(bx - 3 * ts, by - sz, 6 * ts, sz); x.beginPath(); x.ellipse(bx, by - sz, sz * 1.1, sz * 0.22, 0, 0, 6.283); x.fill(); }
+      x.strokeStyle = '#1a0c08'; x.lineWidth = 2; for (const p of pts) { const bx = ((p.x + t * 0.01 * p.v) % 1) * W, by = H * (0.25 + 0.2 * p.y); x.beginPath(); x.moveTo(bx - 8, by - 4); x.quadraticCurveTo(bx - 4, by - 8, bx, by); x.quadraticCurveTo(bx + 4, by - 8, bx + 8, by - 4); x.stroke(); } }
+    else if (fx === 'earth') { // the planet from space: stars, a blue globe with land, clouds and a glowing rim, turning slowly
+      for (const p of pts) { x.globalAlpha = 0.3 + 0.4 * Math.sin(t * p.v + p.p) ** 2; x.fillStyle = '#eef3ff'; x.fillRect(p.x * W, p.y * H, 1.3, 1.3); }
+      const R = Math.min(W, H) * 0.42, cx = W * 0.78, cy = H * 1.02;
+      const gl = x.createRadialGradient(cx, cy, R * 0.95, cx, cy, R * 1.12); gl.addColorStop(0, 'rgba(90,170,255,.45)'); gl.addColorStop(1, 'rgba(90,170,255,0)'); x.globalAlpha = 1; x.fillStyle = gl; x.beginPath(); x.arc(cx, cy, R * 1.12, 0, 6.283); x.fill();
+      const oc = x.createRadialGradient(cx - R * 0.3, cy - R * 0.4, R * 0.1, cx, cy, R); oc.addColorStop(0, '#2a6fb8'); oc.addColorStop(1, '#071a3a'); x.fillStyle = oc; x.beginPath(); x.arc(cx, cy, R, 0, 6.283); x.fill();
+      x.save(); x.beginPath(); x.arc(cx, cy, R, 0, 6.283); x.clip(); const sp = (t * 6) % (R * 4);
+      x.globalAlpha = 0.75; x.fillStyle = '#2f6b3a'; for (let k = 0; k < 5; k++) { x.beginPath(); x.ellipse(cx - R * 2 + ((k * R * 0.9 + sp) % (R * 4)), cy - R * (0.3 + 0.15 * (k % 3)), R * 0.28, R * 0.16, k, 0, 6.283); x.fill(); }
+      x.filter = 'blur(6px)'; x.globalAlpha = 0.35; x.fillStyle = '#ffffff'; for (let k = 0; k < 7; k++) { x.beginPath(); x.ellipse(cx - R * 2 + ((k * R * 0.6 + sp * 1.3) % (R * 4)), cy - R * (0.2 + 0.1 * (k % 4)), R * 0.22, R * 0.04, 0.2, 0, 6.283); x.fill(); } x.filter = 'none'; x.restore(); }
+    // owner Dec 22, 8:42 AM: the SUN by day and the MOON by night (its real phase tonight), at the real time: the sun climbs and sets across the sky, the moon follows the night
+    if (['dawn', 'sky', 'sunset', 'night', 'snow', 'aurora', 'storm', 'jungle', 'waterfall'].includes(cur)) {
+      const d = new Date(), hr = d.getHours() + d.getMinutes() / 60, day = hr >= 6 && hr < 19;
+      if (day && cur !== 'night' && cur !== 'aurora') {
+        const f = (hr - 6) / 13, sx = W * (0.1 + 0.8 * f), sy = H * (0.75 - 0.6 * Math.sin(Math.PI * f));
+        const sg = x.createRadialGradient(sx, sy, 0, sx, sy, 90); sg.addColorStop(0, 'rgba(255,240,200,.55)'); sg.addColorStop(0.25, 'rgba(255,220,150,.25)'); sg.addColorStop(1, 'rgba(255,200,120,0)');
+        x.globalAlpha = cur === 'storm' ? 0.3 : 1; x.fillStyle = sg; x.beginPath(); x.arc(sx, sy, 90, 0, 6.283); x.fill();
+      } else if (!day) {
+        const nf = ((hr - 19 + 24) % 24) / 11, mx = W * (0.15 + 0.7 * nf), my = H * (0.7 - 0.55 * Math.sin(Math.PI * Math.min(1, nf))), mr = 26;
+        const ph = (((d.getTime() / 864e5 - 10957.5 + 3.0) % 29.53) + 29.53) % 29.53 / 29.53; // 0 new · 0.5 full (days since a known new moon, 29.53-day cycle)
+        x.globalAlpha = 0.9; x.fillStyle = '#e9eef8'; x.beginPath(); x.arc(mx, my, mr, 0, 6.283); x.fill();
+        const lit = (1 - Math.cos(ph * 2 * Math.PI)) / 2; x.save(); x.beginPath(); x.arc(mx, my, mr, 0, 6.283); x.clip(); x.fillStyle = 'rgba(5,10,25,.93)'; x.beginPath(); x.arc(mx + (ph < 0.5 ? -1 : 1) * 2 * mr * lit, my, mr * 1.02, 0, 6.283); x.fill(); x.restore(); // waxing: lit on the right · waning: lit on the left
+        const mg = x.createRadialGradient(mx, my, mr, mx, my, mr * 3); mg.addColorStop(0, 'rgba(220,230,255,.18)'); mg.addColorStop(1, 'rgba(220,230,255,0)'); x.globalAlpha = 1; x.fillStyle = mg; x.beginPath(); x.arc(mx, my, mr * 3, 0, 6.283); x.fill();
+      }
+    }
     x.globalAlpha = 1; requestAnimationFrame(draw);
   })();
   document.body.style.background = 'transparent'; document.documentElement.style.background = '#05080a';
