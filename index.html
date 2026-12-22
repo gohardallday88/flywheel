@@ -721,22 +721,20 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
   const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; }; size(); addEventListener('resize', size);
   const wt = (() => { try { return JSON.parse(localStorage.getItem('levScene') || '{}'); } catch { return {}; } })();
   const keepW = () => { try { localStorage.setItem('levScene', JSON.stringify(wt)); } catch {} };
+  // owner Dec 22, 10:20 AM: the background follows the LIVE time in Central Time: dawn at dawn, daytime places in the day, sunset at sunset, night places at night
+  // (it changes when the time of day changes, and only slowly inside it: a new fitting place every 20 minutes)
+  const ctHour = () => { const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()); const g = t => +(p.find(x => x.type === t)?.value || 0); return g('hour') + g('minute') / 60; };
+  window.ctHour = ctHour;
+  const part = h => h >= 5.5 && h < 7.5 ? 'dawn' : h >= 7.5 && h < 16.5 ? 'day' : h >= 16.5 && h < 18.5 ? 'sunset' : 'night';
   function fits() {
-    const h = new Date().getHours(), sea = document.body.dataset.season || '', m = window.LEVMOOD, o = [];
-    // owner Dec 22, 8:41 – 8:42 AM: EVERYTHING is in the rotation; the time of day and the time of year make some places come up more
-    o.push('space', 'earth', 'waterfall', 'jungle', 'safari', 'aurora');
-    if (h >= 5 && h < 8) o.push('dawn', 'dawn', 'dawn', 'waterfall', 'sky');
-    else if (h < 17) o.push('sky', 'sky', 'sky', 'jungle', 'jungle', 'waterfall', 'waterfall', 'safari');
-    else if (h < 20) o.push('sunset', 'sunset', 'sunset', 'safari', 'safari');
-    else o.push('night', 'night', 'night', 'space', 'earth', 'earth', 'aurora');
-    if (/Winter|Christmas|Holidays|New Year/.test(sea)) o.push('snow', 'aurora');
-    if (/Summer|July/.test(sea)) o.push('sky', 'sunset');
-    if (m && m.buy && m.k > 0.4) o.push('space', 'space', 'aurora'); // buyers leading: up we go
-    if (m && !m.buy && m.k > 0.5) o.push('storm');                     // sellers leading: weather
+    const sea = document.body.dataset.season || '', m = window.LEVMOOD, pt = part(ctHour()), win = /Winter|Christmas|Holidays|New Year/.test(sea);
+    const o = { dawn: ['dawn'], day: ['sky', 'waterfall', 'jungle', 'safari'], sunset: ['sunset'], night: ['night', 'space', 'earth', 'aurora'] }[pt].slice();
+    if (win && (pt === 'night' || pt === 'day')) o.push('snow');      // winter: snow comes up too
+    if (m && !m.buy && m.k > 0.5 && pt !== 'night') o.push('storm');  // sellers leading: weather
     return o;
   }
   function pick() {
-    const o = fits().filter(k => k !== cur), w = o.map(k => Math.max(0.3, Math.min(3, (wt[k] || 60) / 60)));
+    const f = fits(), o = f.length > 1 ? f.filter(k => k !== cur) : f, w = o.map(k => Math.max(0.3, Math.min(3, (wt[k] || 60) / 60)));
     let r = Math.random() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < o.length; i++) { r -= w[i]; if (r <= 0) return o[i]; } return o[0] || 'night';
   }
   function show(k) {
@@ -775,7 +773,7 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
       x.filter = 'blur(6px)'; x.globalAlpha = 0.35; x.fillStyle = '#ffffff'; for (let k = 0; k < 7; k++) { x.beginPath(); x.ellipse(cx - R * 2 + ((k * R * 0.6 + sp * 1.3) % (R * 4)), cy - R * (0.2 + 0.1 * (k % 4)), R * 0.22, R * 0.04, 0.2, 0, 6.283); x.fill(); } x.filter = 'none'; x.restore(); }
     // owner Dec 22, 8:42 AM: the SUN by day and the MOON by night (its real phase tonight), at the real time: the sun climbs and sets across the sky, the moon follows the night
     if (['dawn', 'sky', 'sunset', 'night', 'snow', 'aurora', 'storm', 'jungle', 'waterfall'].includes(cur)) {
-      const d = new Date(), hr = d.getHours() + d.getMinutes() / 60, day = hr >= 6 && hr < 19;
+      const d = new Date(), hr = window.ctHour ? window.ctHour() : d.getHours() + d.getMinutes() / 60, day = hr >= 6 && hr < 19; // Central Time
       if (day && cur !== 'night' && cur !== 'aurora') {
         const f = (hr - 6) / 13, sx = W * (0.1 + 0.8 * f), sy = H * (0.75 - 0.6 * Math.sin(Math.PI * f));
         const sg = x.createRadialGradient(sx, sy, 0, sx, sy, 90); sg.addColorStop(0, 'rgba(255,240,200,.55)'); sg.addColorStop(0.25, 'rgba(255,220,150,.25)'); sg.addColorStop(1, 'rgba(255,200,120,0)');
@@ -791,7 +789,8 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
     x.globalAlpha = 1; requestAnimationFrame(draw);
   })();
   document.body.style.background = 'transparent'; document.documentElement.style.background = '#05080a';
-  show(pick()); setInterval(() => show(pick()), 90e3); // a new place every 90 seconds
+  let lastPart = part(ctHour()), lastShow = Date.now(); show(pick());
+  setInterval(() => { const pt = part(ctHour()); if (pt !== lastPart || Date.now() - lastShow >= 20 * 60e3) { lastPart = pt; lastShow = Date.now(); const k = pick(); if (k !== cur) show(k); } }, 60e3); // checks the Central Time clock every minute
 })();
 </script>
 <canvas id="events" aria-hidden="true"></canvas>
