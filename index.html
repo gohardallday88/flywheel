@@ -13,8 +13,10 @@ body{margin:0;background:radial-gradient(ellipse at 50% 110%,#123a1c 0%,var(--bg
 a{color:var(--g)}
 .wrap{max-width:920px;margin:0 auto;padding:0 20px}
 header{text-align:center;padding:56px 0 28px}
-header img{width:170px;height:170px;border-radius:50%;animation:hover 4.5s ease-in-out infinite;filter:drop-shadow(0 18px 28px rgba(76,194,90,.45))}
-.shadow{width:120px;height:16px;margin:4px auto 0;border-radius:50%;background:radial-gradient(rgba(76,194,90,.45),transparent 70%);animation:shadow 4.5s ease-in-out infinite}
+:root{--lg:#39ff88;--lt:#c8ffe0;--lgs:rgba(57,255,136,.5)}
+header .fig{display:block;margin:0 auto;width:150px;height:216px;overflow:visible;animation:hover 4.5s ease-in-out infinite;filter:drop-shadow(0 0 22px var(--lgs));transition:filter 3s ease}
+header .fig *,.lev .bot *{transition:stop-color 3s,fill 3s,stroke 3s}
+.shadow{width:120px;height:16px;margin:4px auto 0;border-radius:50%;background:radial-gradient(var(--lgs,rgba(76,194,90,.45)),transparent 70%);animation:shadow 4.5s ease-in-out infinite}
 @keyframes hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
 @keyframes shadow{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.7);opacity:.5}}
 #bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none}
@@ -27,7 +29,7 @@ h1{background:linear-gradient(180deg,#b8f5c0,#4CC25A);-webkit-background-clip:te
 .lev .ground{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(180deg,#1d4a28,#0e2414);border-top:2px solid rgba(76,194,90,.5)}
 .lev .marks{position:absolute;left:10px;top:10px;bottom:46px;width:90px;font-size:12px;color:var(--m)}
 .lev .marks div{position:absolute;left:0;border-top:1px dashed rgba(76,194,90,.25);width:calc(100vw);padding-top:2px}
-.lev .bot{position:absolute;left:50%;width:96px;height:96px;margin-left:-48px;border-radius:50%;transition:bottom 2.5s cubic-bezier(.2,.8,.2,1);animation:hover 4.5s ease-in-out infinite;filter:drop-shadow(0 14px 22px rgba(76,194,90,.55))}
+.lev .bot{position:absolute;left:50%;width:76px;height:110px;margin-left:-38px;overflow:visible;transition:bottom 2.5s cubic-bezier(.2,.8,.2,1);animation:hover 4.5s ease-in-out infinite;filter:drop-shadow(0 0 14px var(--lgs))}
 .lev .beam{position:absolute;left:50%;bottom:46px;width:70px;margin-left:-35px;background:linear-gradient(0deg,rgba(76,194,90,.35),transparent);transition:height 2.5s cubic-bezier(.2,.8,.2,1),opacity 2.5s;border-radius:40px 40px 0 0}
 .lev .read{position:absolute;right:14px;top:12px;text-align:right;font-size:14px}
 .lev .read b{display:block;font-size:22px;color:var(--g)}
@@ -46,10 +48,10 @@ body[data-stage="1"] .halo{opacity:1}
 body[data-stage="2"] .halo{opacity:1;animation:pulse 3s ease-in-out infinite}
 body[data-stage="3"] .halo,body[data-stage="4"] .halo{opacity:1;animation:pulse 2s ease-in-out infinite;border:2px solid rgba(184,245,192,.6)}
 body[data-stage="4"] .halo{border-color:#eaffd0;box-shadow:0 0 80px 30px rgba(200,255,140,.5)}
-body[data-stage="2"] header img{animation-duration:3.5s;filter:drop-shadow(0 24px 34px rgba(76,194,90,.6))}
-body[data-stage="3"] header img,body[data-stage="4"] header img{animation-duration:3s;filter:drop-shadow(0 30px 44px rgba(120,230,120,.75)) brightness(1.1)}
+body[data-stage="2"] header .fig{animation-duration:3.5s}
+body[data-stage="3"] header .fig,body[data-stage="4"] header .fig{animation-duration:3s}
 body[data-charged="1"] .lev .beam{background:linear-gradient(0deg,rgba(150,255,150,.6),transparent)}
-body[data-charged="1"] header img{outline:3px solid rgba(76,194,90,.5);outline-offset:6px}
+
 @keyframes rise{0%{transform:translateY(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-280px);opacity:0}}
 h1{font-size:44px;letter-spacing:4px;margin:14px 0 0}
 .tag{color:var(--g);font-size:20px;margin:4px 0 20px}
@@ -101,10 +103,32 @@ section.pg-hide{display:none}
 </head>
 <body>
 <canvas id="bgfx"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+
+<linearGradient id="lvcloth" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#2a2f2d"/><stop offset="0.5" stop-color="#151918"/><stop offset="1" stop-color="#070908"/></linearGradient>
+<linearGradient id="lvclothL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--lg,#39ff88)" stop-opacity="0.55"/><stop offset="0.12" stop-color="#1d2421" stop-opacity="0"/><stop offset="0.88" stop-color="#1d2421" stop-opacity="0"/><stop offset="1" style="stop-color:var(--lg,#39ff88)" stop-opacity="0.55"/></linearGradient>
+<linearGradient id="lvunder" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--lg,#39ff88)" stop-opacity="0.45"/><stop offset="0.35" style="stop-color:var(--lg,#39ff88)" stop-opacity="0"/></linearGradient>
+<radialGradient id="lvhood" cx="50%" cy="62%" r="55%"><stop offset="0" stop-color="#000"/><stop offset="0.7" stop-color="#050706"/><stop offset="1" stop-color="#1a201d"/></radialGradient>
+<linearGradient id="lvskin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9977a"/><stop offset="1" stop-color="#6b4535"/></linearGradient>
+<radialGradient id="lvorb" cx="50%" cy="50%" r="50%"><stop offset="0" style="stop-color:var(--lt,#c8ffe0)"/><stop offset="0.25" style="stop-color:var(--lg,#39ff88)"/><stop offset="1" style="stop-color:var(--lg,#39ff88)" stop-opacity="0"/></radialGradient>
+<radialGradient id="lvpool" cx="50%" cy="50%" r="50%"><stop offset="0" style="stop-color:var(--lg,#39ff88)" stop-opacity="0.9"/><stop offset="1" style="stop-color:var(--lg,#39ff88)" stop-opacity="0"/></radialGradient>
+<linearGradient id="lvbeam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--lg,#39ff88)" stop-opacity="0.35"/><stop offset="1" style="stop-color:var(--lg,#39ff88)" stop-opacity="0"/></linearGradient>
+<filter id="lvb4"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="lvb10"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="lvb30"><feGaussianBlur stdDeviation="30"/></filter>
+
+<clipPath id="lvbodyclip"><path d="M 512 250 C 430 250 392 300 380 360 C 360 440 340 520 330 600 L 694 600 C 684 520 664 440 644 360 C 632 300 594 250 512 250 Z"/></clipPath>
+</defs><symbol id="lvFig" viewBox="200 70 624 900">
+
+
+<path d="M 330 980 L 420 300 L 604 300 L 694 980 Z" fill="url(#lvbeam)" opacity="0.5" filter="url(#lvb30)"/>
+<ellipse cx="512" cy="930" rx="330" ry="40" fill="url(#lvpool)" opacity="0.55" filter="url(#lvb10)"/>
+<ellipse cx="512" cy="930" rx="150" ry="14" style="fill:var(--lt,#c8ffe0)" opacity="0.6" filter="url(#lvb4)"/>
+<ellipse cx="512" cy="935" rx="200" ry="18" fill="#000" opacity="0.45" filter="url(#lvb10)"/><path d="M 250 760 C 250 700 340 668 470 672 C 560 676 640 700 700 712 C 770 726 790 760 776 790 C 760 826 640 842 512 842 C 380 842 270 826 254 792 Z" fill="url(#lvcloth)"/><path d="M 300 800 C 380 740 520 724 640 750 C 700 764 740 782 760 800 C 720 830 620 842 512 842 C 410 842 330 830 300 800 Z" fill="#0d100f"/><path d="M 330 760 C 400 735 470 732 540 745" fill="none" stroke="#2c3431" stroke-width="5" stroke-linecap="round" opacity="0.8"/><path d="M 560 735 C 630 742 700 758 750 782" fill="none" stroke="#2c3431" stroke-width="5" stroke-linecap="round" opacity="0.8"/><path d="M 290 790 C 340 772 400 768 450 776" fill="none" stroke="#2c3431" stroke-width="5" stroke-linecap="round" opacity="0.8"/><path d="M 470 800 C 540 790 610 795 690 812" fill="none" stroke="#2c3431" stroke-width="5" stroke-linecap="round" opacity="0.8"/><path d="M 300 812 C 330 796 380 800 400 815 C 380 832 330 834 300 822 Z" fill="url(#lvskin)" opacity="0.9"/><path d="M 724 812 C 694 796 644 800 624 815 C 644 832 694 834 724 822 Z" fill="url(#lvskin)"/><path d="M 512 250 C 430 250 392 300 380 360 C 360 440 345 520 338 600 C 336 640 360 672 400 682 L 624 682 C 664 672 688 640 686 600 C 679 520 664 440 644 360 C 632 300 594 250 512 250 Z" fill="url(#lvcloth)"/><path d="M 512 250 C 430 250 392 300 380 360 C 360 440 345 520 338 600 C 336 640 360 672 400 682 L 624 682 C 664 672 688 640 686 600 C 679 520 664 440 644 360 C 632 300 594 250 512 250 Z" fill="url(#lvclothL)"/><path d="M 512 250 C 430 250 392 300 380 360 C 360 440 345 520 338 600 C 336 640 360 672 400 682 L 624 682 C 664 672 688 640 686 600 C 679 520 664 440 644 360 C 632 300 594 250 512 250 Z" fill="url(#lvunder)"/><path d="M 430 330 C 450 400 452 470 440 540" fill="none" stroke="#262d2a" stroke-width="5" stroke-linecap="round" opacity="0.9"/><path d="M 594 330 C 574 400 572 470 584 540" fill="none" stroke="#262d2a" stroke-width="5" stroke-linecap="round" opacity="0.9"/><path d="M 400 600 C 470 620 554 620 624 600" fill="none" stroke="#262d2a" stroke-width="5" stroke-linecap="round" opacity="0.9"/><path d="M -1 0 C -1 -0.55 -0.35 -0.55 0 0 C 0.35 0.55 1 0.55 1 0 C 1 -0.55 0.35 -0.55 0 0 C -0.35 0.55 -1 0.55 -1 0 Z" transform="translate(512,600) scale(46)" fill="none" style="stroke:var(--lg,#39ff88)" stroke-width="0.34782608695652173" opacity="0.6" filter="url(#lvb10)"/><path d="M -1 0 C -1 -0.55 -0.35 -0.55 0 0 C 0.35 0.55 1 0.55 1 0 C 1 -0.55 0.35 -0.55 0 0 C -0.35 0.55 -1 0.55 -1 0 Z" transform="translate(512,600) scale(46)" fill="none" style="stroke:var(--lt,#c8ffe0)" stroke-width="0.15217391304347827"/><path d="M 392 330 C 322 380 312 470 347 530 C 377 575 432 560 472 520" fill="none" stroke="#141817" stroke-width="86" stroke-linecap="round"/><path d="M 392 330 C 322 380 312 470 347 530 C 377 575 432 560 472 520" fill="none" stroke="#232a27" stroke-width="60" stroke-linecap="round"/><path d="M 337 400 C 314 450 320 495 342 528" fill="none" style="stroke:var(--lg,#39ff88)" stroke-width="5" stroke-linecap="round" opacity="0.7" filter="url(#lvb4)"/><path d="M 362 540 C 392 560 422 556 450 538" fill="none" stroke="#2f3834" stroke-width="5" stroke-linecap="round"/><path d="M 632 330 C 702 380 712 470 677 530 C 647 575 592 560 552 520" fill="none" stroke="#141817" stroke-width="86" stroke-linecap="round"/><path d="M 632 330 C 702 380 712 470 677 530 C 647 575 592 560 552 520" fill="none" stroke="#232a27" stroke-width="60" stroke-linecap="round"/><path d="M 687 400 C 710 450 704 495 682 528" fill="none" style="stroke:var(--lg,#39ff88)" stroke-width="5" stroke-linecap="round" opacity="0.7" filter="url(#lvb4)"/><path d="M 662 540 C 632 560 602 556 574 538" fill="none" stroke="#2f3834" stroke-width="5" stroke-linecap="round"/><path d="M 512 418 C 500 426 480 455 474 488 C 470 512 484 532 512 534 C 540 532 554 512 550 488 C 544 455 524 426 512 418 Z" fill="url(#lvskin)"/><path d="M 512 420 L 512 532" stroke="#6b4535" stroke-width="3" opacity="0.8"/><path d="M 486 510 C 490 490 496 470 510 464" fill="none" stroke="#6b4535" stroke-width="2.5" opacity="0.55"/><path d="M 538 510 C 534 490 528 470 514 464" fill="none" stroke="#6b4535" stroke-width="2.5" opacity="0.55"/><path d="M 492 492 C 496 472 502 452 510 446" fill="none" stroke="#6b4535" stroke-width="2.5" opacity="0.55"/><path d="M 532 492 C 528 472 522 452 514 446" fill="none" stroke="#6b4535" stroke-width="2.5" opacity="0.55"/><path d="M 500 476 C 504 456 510 436 510 430" fill="none" stroke="#6b4535" stroke-width="2.5" opacity="0.55"/><path d="M 524 476 C 520 456 514 436 514 430" fill="none" stroke="#6b4535" stroke-width="2.5" opacity="0.55"/><path d="M 512 418 C 500 426 480 455 474 488 C 470 512 484 532 512 534 C 540 532 554 512 550 488 C 544 455 524 426 512 418 Z" fill="url(#lvunder)" opacity="0.9"/><circle cx="512" cy="408" r="60" fill="url(#lvorb)" opacity="0.55" filter="url(#lvb10)"/><circle cx="512" cy="410" r="10" style="fill:var(--lt,#c8ffe0)"/><path d="M 512 92 C 412 92 372 170 372 250 C 372 300 398 336 430 350 C 470 368 554 368 594 350 C 626 336 652 300 652 250 C 652 170 612 92 512 92 Z" fill="url(#lvcloth)"/><path d="M 512 92 C 412 92 372 170 372 250 C 372 300 398 336 430 350 C 470 368 554 368 594 350 C 626 336 652 300 652 250 C 652 170 612 92 512 92 Z" fill="url(#lvclothL)"/><path d="M 512 150 C 450 150 422 200 422 252 C 422 300 460 336 512 336 C 564 336 602 300 602 252 C 602 200 574 150 512 150 Z" fill="url(#lvhood)"/><path d="M 470 268 C 476 312 492 330 512 332 C 532 330 548 312 554 268 C 548 300 532 318 512 320 C 492 318 476 300 470 268 Z" fill="#6b4535" opacity="0.85"/><path d="M 470 268 C 476 312 492 330 512 332 C 532 330 548 312 554 268" fill="none" style="stroke:var(--lg,#39ff88)" stroke-width="3" opacity="0.6"/><path d="M 506 262 L 512 290 L 518 262" fill="none" style="stroke:var(--lg,#39ff88)" stroke-width="2.5" opacity="0.5"/><path d="M 498 304 Q 512 309 526 304" fill="none" style="stroke:var(--lg,#39ff88)" stroke-width="2.5" opacity="0.55"/><path d="M 476 246 Q 488 252 500 246 M 524 246 Q 536 252 548 246" fill="none" style="stroke:var(--lg,#39ff88)" stroke-width="3" opacity="0.7"/><path d="M 380 230 C 380 160 430 96 512 94" fill="none" style="stroke:var(--lg,#39ff88)" stroke-width="4" opacity="0.6" filter="url(#lvb4)"/><path d="M 644 230 C 644 160 594 96 512 94" fill="none" style="stroke:var(--lg,#39ff88)" stroke-width="4" opacity="0.6" filter="url(#lvb4)"/><circle cx="469" cy="801" r="1.5" style="fill:var(--lt,#c8ffe0)" opacity="0.65"/><circle cx="599" cy="595" r="4" style="fill:var(--lt,#c8ffe0)" opacity="0.15"/><circle cx="465" cy="720" r="1.5" style="fill:var(--lt,#c8ffe0)" opacity="0.30"/><circle cx="510" cy="764" r="1.5" style="fill:var(--lt,#c8ffe0)" opacity="0.61"/><circle cx="598" cy="792" r="1.5" style="fill:var(--lt,#c8ffe0)" opacity="0.52"/><circle cx="597" cy="707" r="2" style="fill:var(--lt,#c8ffe0)" opacity="0.21"/><circle cx="601" cy="613" r="1.5" style="fill:var(--lt,#c8ffe0)" opacity="0.32"/><circle cx="403" cy="767" r="2" style="fill:var(--lt,#c8ffe0)" opacity="0.27"/><circle cx="413" cy="596" r="1.5" style="fill:var(--lt,#c8ffe0)" opacity="0.30"/><circle cx="465" cy="789" r="3" style="fill:var(--lt,#c8ffe0)" opacity="0.57"/><circle cx="379" cy="777" r="3" style="fill:var(--lt,#c8ffe0)" opacity="0.40"/><circle cx="577" cy="652" r="2" style="fill:var(--lt,#c8ffe0)" opacity="0.40"/><circle cx="520" cy="754" r="2.5" style="fill:var(--lt,#c8ffe0)" opacity="0.55"/><circle cx="734" cy="667" r="1.5" style="fill:var(--lt,#c8ffe0)" opacity="0.21"/><circle cx="263" cy="616" r="3" style="fill:var(--lt,#c8ffe0)" opacity="0.27"/><circle cx="653" cy="916" r="1.5" style="fill:var(--lt,#c8ffe0)" opacity="0.78"/><circle cx="201" cy="676" r="2.5" style="fill:var(--lt,#c8ffe0)" opacity="0.40"/><circle cx="358" cy="775" r="3" style="fill:var(--lt,#c8ffe0)" opacity="0.26"/><circle cx="624" cy="818" r="1.5" style="fill:var(--lt,#c8ffe0)" opacity="0.28"/><circle cx="587" cy="820" r="4" style="fill:var(--lt,#c8ffe0)" opacity="0.77"/><circle cx="573" cy="703" r="2.5" style="fill:var(--lt,#c8ffe0)" opacity="0.20"/><circle cx="387" cy="731" r="2" style="fill:var(--lt,#c8ffe0)" opacity="0.47"/><circle cx="393" cy="666" r="2" style="fill:var(--lt,#c8ffe0)" opacity="0.31"/><circle cx="517" cy="899" r="3" style="fill:var(--lt,#c8ffe0)" opacity="0.33"/><circle cx="308" cy="887" r="3" style="fill:var(--lt,#c8ffe0)" opacity="0.80"/><circle cx="579" cy="663" r="3" style="fill:var(--lt,#c8ffe0)" opacity="0.52"/><circle cx="444" cy="645" r="1.5" style="fill:var(--lt,#c8ffe0)" opacity="0.22"/><circle cx="360" cy="646" r="2" style="fill:var(--lt,#c8ffe0)" opacity="0.16"/><circle cx="565" cy="664" r="2" style="fill:var(--lt,#c8ffe0)" opacity="0.32"/><circle cx="663" cy="690" r="10" style="fill:var(--lg,#39ff88)" opacity="0.25" filter="url(#lvb4)"/><circle cx="631" cy="698" r="10" style="fill:var(--lg,#39ff88)" opacity="0.25" filter="url(#lvb4)"/><circle cx="537" cy="777" r="10" style="fill:var(--lg,#39ff88)" opacity="0.25" filter="url(#lvb4)"/><circle cx="335" cy="833" r="10" style="fill:var(--lg,#39ff88)" opacity="0.25" filter="url(#lvb4)"/><circle cx="650" cy="792" r="10" style="fill:var(--lg,#39ff88)" opacity="0.25" filter="url(#lvb4)"/><circle cx="427" cy="762" r="10" style="fill:var(--lg,#39ff88)" opacity="0.25" filter="url(#lvb4)"/><circle cx="282" cy="747" r="10" style="fill:var(--lg,#39ff88)" opacity="0.25" filter="url(#lvb4)"/><circle cx="494" cy="769" r="10" style="fill:var(--lg,#39ff88)" opacity="0.25" filter="url(#lvb4)"/><circle cx="158" cy="816" r="10" style="fill:var(--lg,#39ff88)" opacity="0.25" filter="url(#lvb4)"/><circle cx="561" cy="865" r="10" style="fill:var(--lg,#39ff88)" opacity="0.25" filter="url(#lvb4)"/><circle cx="621" cy="777" r="10" style="fill:var(--lg,#39ff88)" opacity="0.25" filter="url(#lvb4)"/><circle cx="471" cy="884" r="10" style="fill:var(--lg,#39ff88)" opacity="0.25" filter="url(#lvb4)"/></symbol></svg>
 <div class="wrap">
 
 <header>
-  <img src="logo.png" alt="Levitation logo">
+  <svg class="fig" viewBox="200 70 624 900" role="img" aria-label="Levitation logo"><use href="#lvFig"/></svg>
   <div class="shadow"></div>
   <h1>Levitation</h1>
   <div class="tag">$LEV · <b>L</b>iquidity <b>E</b>levates <b>V</b>alue</div>
@@ -138,7 +162,7 @@ section.pg-hide{display:none}
     <div class="marks" id="levMarks"></div>
     <div class="beam" id="levBeam" style="height:0"></div>
     <div class="halo" id="levHalo" style="bottom:20px"><div class="orbit" id="levOrbit"></div></div>
-    <img class="bot" id="levBot" src="logo.png" alt="" style="bottom:60px">
+    <svg class="bot" id="levBot" viewBox="200 70 624 900" style="bottom:60px"><use href="#lvFig"/></svg>
     <div class="read"><small class="m">Market cap</small><b id="levCap">…</b><small class="m">Pool</small><b id="levPool">…</b></div>
     <div class="ground"></div>
   </div>
@@ -577,7 +601,6 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
     : md >= 1122 && md <= 1128 ? { n: 'Thanksgiving', e: ['🍂', '🍁', '🦃'], fall: 1, col: '#e07a2e' }
     : { n: 'Fall', e: ['🍂', '🍁', '🍂'], fall: 1, col: '#e07a2e' };
   document.body.dataset.season = S.n;
-  const img = document.querySelector('header img'); if (img) img.style.filter = `drop-shadow(0 18px 28px ${S.col}88)`;
   const cv = document.getElementById('season'), x = cv.getContext('2d'); let W, H; const P = [];
   const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; }; size(); addEventListener('resize', size);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, N = innerWidth < 600 ? 14 : 26;
@@ -624,6 +647,10 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
         const net = tb + ts ? (tb - ts) / (tb + ts) : 0, up = net >= 0, pc = Math.round(Math.abs(net) * 100), seg = Math.round(pc / 5), col = up ? '#4CC25A' : '#e0524a'; // owner Dec 21, 1:22 PM: the bar like SCOUT's VOLUME row (BUYING / SELLING · % of push · a block bar under it)
         tag.innerHTML = `<b>${tb === ts ? '⚪ Even' : tb > ts ? '🟢 Buyers leading' : '🔴 Sellers leading'} · last hour</b><div class="m" style="font-size:11px;margin:3px 0 6px">Last hour volume: ${f$((p.volume?.h1 || 0) + (sp?.volume?.h1 || 0))} (LEV + SOL measured together)</div><div style="display:inline-block;padding:6px 10px;border-radius:6px;background:${up ? 'rgba(15,110,86,.45)' : 'rgba(163,45,45,.45)'};min-width:220px"><div style="font-weight:800;font-size:12px;letter-spacing:.3px;color:${up ? '#b8f5c0' : '#ffb3ad'}">VOLUME ${up ? '▲ BUYING' : '▼ SELLING'} · ${pc}%</div><div style="display:flex;gap:2px;margin-top:4px">${Array.from({ length: 20 }, (_, i) => `<span style="width:8px;height:8px;border-radius:1px;background:${i < seg ? col : 'rgba(255,255,255,.12)'};transition:background .8s"></span>`).join('')}</div></div>`; }
       tag.style.opacity = 1;
+      // the figure's glow (owner Dec 21, night): green while buys lead, red while sells lead, soft white when even · brighter the more volume against the pool · gold for an hour after a new market-cap high
+      const glow = (c, a) => { const r = document.documentElement.style, w = c.map(v => Math.round(v + (255 - v) * 0.65)); r.setProperty('--lg', `rgb(${c})`); r.setProperty('--lt', `rgb(${w})`); r.setProperty('--lgs', `rgba(${c},${a.toFixed(2)})`); };
+      let hi = 0; try { hi = JSON.parse(localStorage.getItem('levLive') || '{}').newHighAt || 0; } catch {}
+      if (Date.now() - hi < 3600e3) glow([255, 200, 60], 0.75); else if (b + s === 0 || b === s) glow([200, 225, 235], 0.35);
       if (b + s === 0 || b === s) { el.style.opacity = 0; try { BG.speed = 1; } catch {} return; }
       const buy = b > s, lead = Math.abs(b - s) / (b + s);
       const k = Math.max(0, Math.min(1, 0.15 + 0.85 * Math.min(1, vol / (liq * 0.3)) * (0.4 + 0.6 * lead)));
@@ -631,6 +658,7 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
       el.style.background = `radial-gradient(ellipse at 50% 100%, rgba(${c},${(0.22 + 0.4 * k).toFixed(2)}) 0%, rgba(${c},${(0.08 + 0.25 * k).toFixed(2)}) 45%, rgba(${c},0) 85%)`;
       el.style.opacity = 1;
       window.LEVMOOD = { buy, k };
+      if (Date.now() - hi >= 3600e3) glow(buy ? mix([120, 230, 160], [20, 255, 110], k) : mix([240, 140, 140], [255, 30, 30], k), 0.35 + 0.5 * k);
       try { BG.speed = buy ? 1 + 1.5 * k : Math.max(0.3, 1 - 0.6 * k); } catch {} // the levitating coins rise faster while buys lead, slower while sells lead
     } catch {}
   }
@@ -649,8 +677,8 @@ header{position:relative}
 #orbitFx{position:absolute;left:50%;top:56px;width:0;height:0;pointer-events:none}
 #orbitFx span{position:absolute;font-size:20px;animation:orb 9s linear infinite;opacity:.85}
 @keyframes orb{from{transform:rotate(0deg) translateX(108px) rotate(0deg)}to{transform:rotate(360deg) translateX(108px) rotate(-360deg)}}
-header img.boost{animation:boost 1.6s cubic-bezier(.2,.8,.2,1) 1 !important}
-header img.sink{animation:sink 1.6s ease 1 !important}
+header .fig.boost{animation:boost 1.6s cubic-bezier(.2,.8,.2,1) 1 !important}
+header .fig.sink{animation:sink 1.6s ease 1 !important}
 @keyframes boost{0%{transform:translateY(0)}35%{transform:translateY(-60px) scale(1.08)}100%{transform:translateY(0)}}
 @keyframes sink{0%,100%{transform:translateY(0)}30%{transform:translateY(16px) rotate(-4deg)}60%{transform:translateY(6px) rotate(3deg)}}
 @media (prefers-reduced-motion: reduce){#orbitFx span{animation:none}}
@@ -661,7 +689,7 @@ header img.sink{animation:sink 1.6s ease 1 !important}
 // · the logo floats faster while buyers lead, wears the season, jumps on big buys, dips on big sells, celebrates new highs
 (() => {
   const VS = 'DXnYnaima2Mf1DEqgEynbC9VAEQxaUDrvB3mZnEQbPKc', VL = '88K5fHmRGEt1VcWevRzH6BG5JrdBuH3pHCNxBHoxMBDR', POOL = '3xdfb3rpTmwxaqWAKdvCFS2ZHG3sH96F2Hq7KBR9BTaX', RPC = 'https://solana-rpc.publicnode.com';
-  const img = document.querySelector('header img'), hdr = document.querySelector('header');
+  const img = document.querySelector('header .fig'), hdr = document.querySelector('header');
   const st = (() => { try { return JSON.parse(localStorage.getItem('levLive') || '{}'); } catch { return {}; } })();
   st.sizes = st.sizes || []; const keep = () => { try { localStorage.setItem('levLive', JSON.stringify(st)); } catch {} };
   const q = (a, f) => { if (a.length < 8) return null; const b = [...a].sort((x, y) => x - y); return b[Math.min(b.length - 1, Math.floor(f * b.length))]; };
@@ -716,19 +744,20 @@ header img.sink{animation:sink 1.6s ease 1 !important}
     try { BG.glyph = o[Math.floor(Math.random() * o.length)]; } catch {}
   }
   setTimeout(() => { pickGlyph(); setInterval(pickGlyph, 180e3); }, 90e3);
-  // the levitating figure moves around (owner Dec 21, 9:14 AM): drifts, rises, tilts, spins, wanders, then comes back to the middle
+  // the levitating figure (owner Dec 21, night): floats, fades out, and reappears anywhere on the screen, now and then back at home in the header
   if (img && img.parentNode && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const sh = img.parentNode.querySelector('.shadow'), wr = document.createElement('div');
-    wr.style.cssText = 'display:inline-block;transition:transform 6s cubic-bezier(.45,0,.25,1),opacity 1.6s ease;will-change:transform,opacity';
-    const POSE = ['logo.png', 'logo-meditate.svg']; new Image().src = POSE[1]; let pose = 0;
-    img.parentNode.insertBefore(wr, img); wr.appendChild(img); if (sh) wr.appendChild(sh); wr.style.position = 'relative'; const ob = document.getElementById('orbitFx'); if (ob) { wr.appendChild(ob); ob.style.top = '85px'; } // the season ornaments travel with him
-    const span = () => Math.max(0, Math.min(innerWidth * 0.32, 340));
+    const sh = img.parentNode.querySelector('.shadow'), home = document.createElement('div'), wr = document.createElement('div');
+    wr.style.cssText = 'display:inline-block;position:relative;z-index:60;pointer-events:none;transition:transform 6s cubic-bezier(.45,0,.25,1),opacity 1.6s ease;will-change:transform,opacity';
+    img.parentNode.insertBefore(home, img); home.appendChild(wr); wr.appendChild(img); if (sh) wr.appendChild(sh); const ob = document.getElementById('orbitFx'); if (ob) { wr.appendChild(ob); ob.style.top = '108px'; } // the season ornaments travel with him
+    home.style.minHeight = home.offsetHeight + 'px'; // the header keeps his spot while he is away
+    let away = false;
+    const span = () => away ? 50 : Math.max(0, Math.min(innerWidth * 0.32, 340));
     const moves = [
       () => 'translate(0,0)',
       () => `translate(${-span()}px,10px) rotate(-6deg)`,
       () => `translate(${span()}px,10px) rotate(6deg)`,
       () => 'translate(0,-18px) scale(1.06)',
-      () => `translate(${span() * 0.6}px,-18px) rotate(360deg)`,
+      () => `translate(${span() * 0.6}px,-18px) rotate(-8deg)`,
       () => `translate(${-span() * 0.6}px,-8px) rotate(-12deg) scale(.94)`,
       () => 'translate(0,6px) rotate(8deg)',
     ];
@@ -737,11 +766,16 @@ header img.sink{animation:sink 1.6s ease 1 !important}
       const m = window.LEVMOOD; n++;
       let t = n % 3 === 0 ? moves[0]() : moves[1 + Math.floor(Math.random() * (moves.length - 1))]();
       if (m && m.buy && m.k > 0.5) t += ' translateY(-10px)'; else if (m && !m.buy && m.k > 0.5) t += ' translateY(14px)'; // higher while buyers lead, lower while sellers lead
-      if (n % 4 === 2) { // now and then he fades out and comes back somewhere else, sometimes sitting cross-legged in the levitation pose
+      if (n % 2 === 1) { // he disappears and reappears somewhere else on the screen
         wr.style.opacity = 0;
-        setTimeout(() => { if (Math.random() < 0.6 || pose === 1) { pose = 1 - pose; img.src = POSE[pose]; } wr.style.transition = 'opacity 1.6s ease'; wr.style.transform = t; void wr.offsetWidth; wr.style.transition = 'transform 6s cubic-bezier(.45,0,.25,1),opacity 1.6s ease'; wr.style.opacity = 1; }, 1700);
+        setTimeout(() => {
+          away = away ? Math.random() < 0.7 : true;
+          if (away) { const w = wr.offsetWidth || 150, h = wr.offsetHeight || 240; wr.style.position = 'fixed'; wr.style.left = Math.round(Math.random() * Math.max(0, innerWidth - w)) + 'px'; wr.style.top = Math.round(Math.random() * Math.max(0, innerHeight - h)) + 'px'; }
+          else { wr.style.position = 'relative'; wr.style.left = wr.style.top = ''; }
+          wr.style.transition = 'opacity 1.6s ease'; wr.style.transform = 'translate(0,0)'; void wr.offsetWidth; wr.style.transition = 'transform 6s cubic-bezier(.45,0,.25,1),opacity 1.6s ease'; wr.style.opacity = 1;
+        }, 1700);
       } else wr.style.transform = t;
-    }, 14e3);
+    }, 9e3);
   }
   market(); setInterval(market, 60e3); trades(); setInterval(trades, 15e3);
 })();
