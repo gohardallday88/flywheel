@@ -238,6 +238,15 @@ section.pg-hide{display:none}
     </div>
     <p class="m" id="phEta" style="margin-top:10px">…</p>
   </div>
+  <!-- owner Dec 23, 1:48 PM: the treasury goal · at ~$2,500 the treasury's own earnings pay for at least one LEV buy every day -->
+  <h3 style="margin-top:26px">Goal: a buy on the chart every day, no matter what</h3>
+  <p>The treasury sits in Raydium's main SOL/USDC pool, so it earns fees from everyone trading SOL, even on days nobody trades LEV. Once the treasury reaches <b>$2,500</b>, those earnings are enough to pay for <b>at least one LEV buy on the chart every single day</b>, on their own, with no outside buys needed. Everything added to the treasury gets it there faster.</p>
+  <div class="ph" id="goalBox">
+    <div class="big" id="goalPct">…</div>
+    <div class="m" id="goalState">checking…</div>
+    <div class="bar"><div class="fill" id="goalFill"></div></div>
+    <div class="lbl"><span>$0</span><span style="margin-left:auto">$2,500</span></div>
+  </div>
 </section>
 
 <section id="whymoves">
@@ -540,6 +549,7 @@ async function live() {
     const acc = await rpc("getAccountInfo", [LIVE.TREASURY_LP, { encoding: "jsonParsed" }]);
     const lp = acc?.value?.data?.parsed?.info?.tokenAmount?.uiAmount || 0;
     $("lvTreas").textContent = "$" + fmt(t.tvl * lp / t.lpAmount, 2);
+    try { const tv = t.tvl * lp / t.lpAmount, G = 2500, gp = Math.min(100, 100 * tv / G); $("goalPct").textContent = "$" + fmt(tv, 2) + " of $" + fmt(G, 0); $("goalFill").style.width = gp + "%"; $("goalState").textContent = tv >= G ? "Goal reached: the treasury now pays for a LEV buy every day on its own." : `${gp.toFixed(1)}% of the way · $${fmt(G - tv, 0)} to go`; $("goalBox").classList.toggle("ok", tv >= G); } catch (e) {} // owner Dec 23, 1:48 PM: treasury goal, live
   } catch (e) { console.log("live data error", e); }
 }
 // ----- levitate height: the bot rises with market cap (log scale $100 -> $10M), the glow grows with the pool ratio -----
