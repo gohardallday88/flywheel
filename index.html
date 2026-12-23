@@ -705,8 +705,41 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
   tick(); setInterval(tick, 30000);
 })();
 </script>
+<canvas id="levaura" aria-hidden="true"></canvas>
+<style>#levaura{position:fixed;inset:0;z-index:2;pointer-events:none}</style>
+<script>
+// owner Dec 23, 11:09 AM: around the logo = levitation (glowing energy rising from under him, a soft floating ring) · the season only tints its color
+(() => {
+  const cv = document.getElementById('levaura'), x = cv.getContext('2d'), fig = document.querySelector('header .fig'); if (!fig) return;
+  const d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
+  const cols = md >= 1201 && md <= 1226 ? ['#4CC25A', '#ff5a5a', '#eaffd0'] : (md >= 1230 || md <= 102) ? ['#ffd54a', '#fff3b0', '#4CC25A'] : ['#4CC25A', '#b8f5c0', '#eaffd0'];
+  let W, H; const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; }; size(); addEventListener('resize', size);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, P = [];
+  const mk = () => ({ ox: (Math.random() - 0.5) * 0.9, y: 0, v: 0.0035 + Math.random() * 0.005, s: 1.5 + Math.random() * 2.5, w: Math.random() * 6.28, c: cols[Math.floor(Math.random() * cols.length)] });
+  for (let i = 0; i < 28; i++) { const p = mk(); p.y = Math.random(); P.push(p); }
+  function draw(t) {
+    x.clearRect(0, 0, W, H);
+    const r = fig.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < H) {
+      const cx = r.left + r.width / 2, base = r.bottom - r.height * 0.08, span = r.height * 1.05, wd = r.width;
+      const ry = base + Math.sin(t / 900) * 4; x.globalAlpha = 0.55; x.strokeStyle = cols[0]; x.shadowColor = cols[0]; x.shadowBlur = 18; x.lineWidth = 2;
+      x.beginPath(); x.ellipse(cx, ry, wd * 0.42, wd * 0.09, 0, 0, 6.283); x.stroke();
+      x.globalAlpha = 0.25; x.beginPath(); x.ellipse(cx, ry + 6, wd * 0.55, wd * 0.12, 0, 0, 6.283); x.stroke();
+      for (const p of P) {
+        if (!reduce) { p.y += p.v; p.w += 0.03; if (p.y > 1) Object.assign(p, mk()); }
+        const px = cx + p.ox * wd + Math.sin(p.w) * 6, py = base - p.y * span;
+        x.globalAlpha = Math.sin(p.y * Math.PI) * 0.85; x.fillStyle = p.c; x.shadowColor = p.c; x.shadowBlur = 10;
+        x.beginPath(); x.arc(px, py, p.s, 0, 6.283); x.fill();
+      }
+      x.shadowBlur = 0;
+    }
+    x.globalAlpha = 1; requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
 <canvas id="season" aria-hidden="true"></canvas>
-<style>#season{position:fixed;inset:0;z-index:-1;pointer-events:none}</style>
+<style>#season{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.6}</style>
 <script>
 // seasons (owner Dec 21, 9:08 AM): the levitating background follows the time of year and holidays · the coins keep rising, the season drifts around them
 (() => {
@@ -731,9 +764,11 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
   for (let i = 0; i < N; i++) P.push(mk(Math.random()));
   function draw(t) {
     x.clearRect(0, 0, W, H);
+    const fr = document.querySelector('header .fig')?.getBoundingClientRect(), pad = 70; // owner Dec 23, 11:09 AM: the season stays in the background · nothing seasonal near the logo (levitation goes around him)
     for (const p of P) {
       if (!reduce) { if (S.fly) { p.w += 0.01; p.x += Math.sin(p.w) * 0.0006; p.y += Math.cos(p.w * 0.7) * 0.0005; } else { p.y += p.v; p.w += 0.015; p.r += 0.01; if (p.y > 1.05) Object.assign(p, mk()); } }
       const px = (p.x + (S.fly ? 0 : Math.sin(p.w) * 0.015)) * W, py = p.y * H;
+      if (fr && px > fr.left - pad && px < fr.right + pad && py > fr.top - pad && py < fr.bottom + pad) continue;
       if (S.fly) { const g = 0.35 + 0.35 * Math.sin(t / 600 + p.r * 10); x.globalAlpha = g; x.fillStyle = S.col; x.shadowColor = S.col; x.shadowBlur = 12; x.beginPath(); x.arc(px, py, 2.5, 0, 6.283); x.fill(); x.shadowBlur = 0; continue; }
       x.globalAlpha = p.a; x.font = `${p.s}px system-ui, "Segoe UI Emoji", "Apple Color Emoji"`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = S.col;
       x.save(); x.translate(px, py); x.rotate(Math.sin(p.r) * 0.6); x.fillText(p.e, 0, 0); x.restore();
@@ -912,9 +947,7 @@ header .fig.sink{animation:sink 1.6s ease 1 !important}
   st.sizes = st.sizes || []; const keep = () => { try { localStorage.setItem('levLive', JSON.stringify(st)); } catch {} };
   const q = (a, f) => { if (a.length < 8) return null; const b = [...a].sort((x, y) => x - y); return b[Math.min(b.length - 1, Math.floor(f * b.length))]; };
   const nice = () => q(st.sizes, 0.6) ?? 5, big = () => Math.max(nice() * 2, q(st.sizes, 0.9) ?? 30); // learned from this pool's own trades
-  // season around the logo
-  const sea = document.body.dataset.season || '', orn = { Christmas: '🎄', 'New Year': '🎉', Holidays: '❄', "Valentine's": '💗', Winter: '❄', "St. Patrick's": '☘', Spring: '🌸', 'Fourth of July': '🎆', Summer: '☀', Halloween: '🎃', Thanksgiving: '🍁', Fall: '🍂' }[sea];
-  if (orn && hdr && img) { const o = document.createElement('div'); o.id = 'orbitFx'; o.style.top = (img.offsetTop + img.offsetHeight / 2) + 'px'; for (let i = 0; i < 3; i++) { const s = document.createElement('span'); s.textContent = orn; s.style.animationDelay = (-3 * i) + 's'; o.appendChild(s); } hdr.appendChild(o); }
+  // owner Dec 23, 11:09 AM: the season ornaments that circled the logo are gone · levitation goes around him (see #levaura) · the season stays in the background
   // effects canvas
   const cv = document.getElementById('events'), x = cv.getContext('2d'); let W, H; const P = [];
   const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; }; size(); addEventListener('resize', size);
