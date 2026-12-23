@@ -346,7 +346,8 @@ section.pg-hide{display:none}
   <p>Total supply is 1,000,000,000 LEV and no new tokens can ever be made. Since December 23, 2026 the supply is split like this:</p>
   <div class="grid">
     <div class="stat"><small>Halving release pool</small><b>~67.7%</b><small>677M LEV · released only as the price rises</small></div>
-    <div class="stat"><small>Ops wallet: LEV pool adds</small><b>~15%</b><small>150M LEV · paired with treasury SOL over time</small></div>
+    <div class="stat"><small>LEV/USDC release pool</small><b>5%</b><small>50M LEV · released only as the price rises</small></div>
+    <div class="stat"><small>Ops wallet: LEV pool adds</small><b>~10%</b><small>100M LEV · paired with treasury SOL over time</small></div>
     <div class="stat"><small>Ops wallet: exchange reserve</small><b>5%</b><small>50M LEV · for future exchange listings</small></div>
     <div class="stat"><small>LEV/SOL pool + holders</small><b>~12%</b><small>trading and held by the community</small></div>
   </div>
@@ -356,7 +357,8 @@ section.pg-hide{display:none}
   <ul>
     <li>They are <b>never sold</b> on the chart.</li>
     <li>677M sit in the halving release pool and leave only when buyers push the price up to each step (the positions are held by the Ops wallet, not time-locked).</li>
-    <li>150M go into the LEV/SOL pool a little at a time, always paired with treasury SOL, so the price is never pushed down.</li>
+    <li>50M sit in the LEV/USDC release pool (2× to 128× the December 23 price) and leave only as buyers reach it.</li>
+    <li>100M go into the LEV/SOL pool a little at a time, always paired with treasury SOL, so the price is never pushed down.</li>
     <li>50M stay aside for exchange listings.</li>
   </ul>
 </section>
@@ -395,7 +397,7 @@ section.pg-hide{display:none}
   <h3>What flows in</h3>
   <ul>
     <li>Every contribution (all new SOL goes into the treasury).</li>
-    <li>The trading fees from the <a href="#halving">halving release pool</a>, collected every day.</li>
+    <li>The trading fees from both <a href="#halving">release pools</a> (LEV/SOL and LEV/USDC), collected every day.</li>
     <li>Its own earnings from the SOL/USDC pool, every day.</li>
   </ul>
   <h3>What it does with its earnings, every day</h3>
@@ -434,7 +436,9 @@ section.pg-hide{display:none}
     <li>Supply only enters as demand grows, and each step is half the size of the one before, so the release slows down the higher LEV goes.</li>
     <li>It turns the project's supply into a second source of income for the treasury.</li>
   </ul>
-  <p class="m"><b>Plainly:</b> this is not a time-lock. The release pool's positions belong to the Ops wallet, so the owner could technically withdraw them. The plan is to leave them in place, and anyone can watch the pool's LEV balance on-chain at any time.</p>
+  <h3>A second release pool in dollars</h3>
+  <p>Alongside it, <b>50 million LEV</b> sits in a LEV/USDC pool (also concentrated liquidity, 4% fee), in one range from 2× to 128× the December 23 price. It works the same way, except buyers who reach it pay in USDC, so it builds dollar liquidity that doesn't move with SOL's price, and it gives LEV a second trading route. Its fees also go to the treasury every day. Address: <span style="font-family:ui-monospace,monospace;word-break:break-all">8zjXp4riQSHkrpRS4uL9tXPwJoKGooh1DsYzJVSqzUm3</span></p>
+  <p class="m"><b>Plainly:</b> these are not time-locks. Both release pools' positions belong to the Ops wallet, so the owner could technically withdraw them. The plan is to leave them in place, and anyone can watch both pools' LEV balances on-chain at any time.</p>
   <p>Release pool address: <span style="font-family:ui-monospace,monospace;word-break:break-all">38hGnSXnAY44tfyNGffS2CcdLsyRmXS1bqYMXrwPSsff</span></p>
 </section>
 
@@ -1166,7 +1170,7 @@ li[data-bps].next{list-style:"⏳ "}li[data-bps].next::after{content:"  ← comi
     ['market cap mcap', 'Market cap right now: {MCAP}.', '#live'],
     ['liquidity pool size how big deep pool health target 15 20', 'The LEV/SOL pool right now: {POOL}, which is {RATIO} of the market cap. The target is 15–20%. {PH}', '#poolhealth'],
     ['price swing volatile move moves moving drop pump why chart jump crash', 'The price comes from the LEV/SOL pool, which is still small next to the market cap, so a $50 trade is a big piece of it and moves the price a lot. As the pool grows toward its 15–20% target, each trade moves the price less. Every contribution and every trade\'s 4% fee makes it deeper.', '#whymoves'],
-    ['treasury what is how much worth earn engine', 'The treasury is Levitate\'s engine. It sits in Raydium\'s main SOL/USDC pool and earns fees around the clock, whether LEV trades or not, plus every contribution and the halving release pool\'s fees flow into it. Half of its earnings compound, 25% buys LEV on the chart all day, 20% deepens the LEV pool, 5% is the owner\'s cut in USDC. Right now it\'s worth {TREAS}.', '#treasury'],
+    ['treasury what is how much worth earn engine', 'The treasury is Levitate\'s engine. It sits in Raydium\'s main SOL/USDC pool and earns fees around the clock, whether LEV trades or not, plus every contribution and both release pools\' fees flow into it. Half of its earnings compound, 25% buys LEV on the chart all day, 20% deepens the LEV pool, 5% is the owner\'s cut in USDC. Right now it\'s worth {TREAS}.', '#treasury'],
     ['halving release pool bitcoin supply 677 unlock schedule', '677M LEV sits in a second Raydium pool, only above the December 23 price, in halving steps: 338.5M at 2-4x, 169.3M at 4-8x, 84.6M at 8-16x, then 42.3M, 21.2M and 21.2M. LEV only leaves when buyers push the price into a step; their SOL stays in liquidity and the pool\'s fees go to the treasury. Nothing is dumped onto the chart. It is not a time-lock: the positions belong to the Ops wallet, and anyone can watch the pool on-chain.', '#halving'],
     ['owner income cut paid how make money', 'The owner\'s only income is 5% of the treasury\'s earnings, paid in USDC, disclosed openly. Nothing is sold on the chart to pay it, and the owner never sells LEV.', '#treasury'],
     ['buyback buy back after sale sells', 'After sales, the bot buys LEV back with the buyback fund (half of the treasury\'s earnings in USDC). How much of each sale is bought back depends on the fund versus the day\'s sales. Buybacks only ever buy LEV. The bot also learns the best moment to buy back after a sale.', '#loop'],
