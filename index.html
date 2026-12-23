@@ -262,7 +262,7 @@ section.pg-hide{display:none}
   <h3>The pool builds itself</h3>
   <ul>
     <li><b>Every trade feeds it:</b> 4% of every buy and sell is a pool fee, and almost all of it stays in the pool.</li>
-    <li><b>The treasury feeds it:</b> the treasury's earnings buy LEV on the chart every day, and the 4% pool fee on every trade stays in the pool.</li>
+    <li><b>The treasury feeds it:</b> 20% of the treasury's earnings goes straight into the pool, and the 4% pool fee on every trade stays in the pool.</li>
     <li><b>So over time, each trade moves the price less.</b> Big sells stop crashing the chart, and the floor under the price gets stronger.</li>
   </ul>
   <div class="note">On its own the pool fills slowly, from trading fees. <b>The treasury is what speeds everything up</b>: every contribution goes into the treasury, which earns around the clock and keeps buying LEV on the chart. The bigger the treasury, the bigger those buys, every day.</div>
@@ -281,7 +281,7 @@ section.pg-hide{display:none}
 
 <section id="loop">
   <h2>How it works</h2>
-  <p>Every day, Levitate collects its trading fees, sets holder rewards aside in LEV (nothing is ever sold for them), and grows its treasury. <b>Everything runs through the treasury</b>: half of its earnings stay in and compound, the other half buys LEV on the chart, spread through the day at the cheapest network-fee hours, and 5% of the earnings is the owner's cut in USDC. The owner's tokens are never sold.</p>
+  <p>Every day, Levitate collects its trading fees, sets holder rewards aside in LEV (nothing is ever sold for them), and grows its treasury. <b>Everything runs through the treasury</b>: half of its earnings stay in and compound, 25% buys LEV on the chart (spread through the day at the cheapest network-fee hours), 20% deepens the LEV pool (paired with LEV, nothing sold), and 5% is the owner's cut in USDC. The owner's tokens are never sold.</p>
 </section>
 
 <section id="smart">
@@ -390,7 +390,8 @@ section.pg-hide{display:none}
   <ul>
     <li><b>Half of its earnings stay in</b> and compound, so the treasury grows on its own every day.</li>
     <li><b>Owner's cut: 5%</b> of the treasury's earnings, paid to the owner in USDC. This is the owner's only income from the project, disclosed here openly. Nothing is sold on the chart to pay it.</li>
-    <li><b>The other half buys LEV on the chart</b>, split into as many small buys as the network fees allow, at the cheapest hours of the day. Small at first, bigger every day as the treasury grows.</li>
+    <li><b>25% buys LEV on the chart</b>, split into as many small buys as the network fees allow, at the cheapest hours of the day. Small at first, bigger every day as the treasury grows.</li>
+    <li><b>20% deepens the LEV pool</b>: SOL paired with LEV from the Ops wallet, added straight into the LEV/SOL pool (nothing is bought or sold, so the price doesn't move).</li>
     <li><b>All new SOL goes into the treasury</b>: contributions and the project's deposits. Everything runs through the treasury.</li>
   </ul>
   <p><b>Why:</b> trading fees only come when people trade. The treasury earns even on quiet days, so there is always something pushing LEV up, a little at a time, forever. The bigger it gets, the bigger that push.</p>
@@ -439,7 +440,7 @@ section.pg-hide{display:none}
     <div class="stat"><small>LEV price</small><b id="lvPrice">…</b><small id="lvMcap">Market cap …</small></div>
     <div class="stat"><small>LEV/SOL pool</small><b id="lvPool">…</b><small id="lvPoolAmt">…</small></div>
     <div class="stat"><small>Pool vs. market cap</small><b id="lvRatio">…</b><small>Target 15–20%</small></div>
-    <div class="stat"><small>Treasury (in Raydium's main SOL/USDC pool)</small><b id="lvTreas">…</b><small>half compounds · half buys LEV on the chart · 5% owner</small></div>
+    <div class="stat"><small>Treasury (in Raydium's main SOL/USDC pool)</small><b id="lvTreas">…</b><small>50% compounds · 25% chart buys · 20% LEV pool · 5% owner</small></div>
   </div>
   <h3>Live volume: LEV + SOL</h3>
   <div id="moodTag"></div>
