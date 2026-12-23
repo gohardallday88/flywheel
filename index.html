@@ -708,32 +708,36 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
 <canvas id="levaura" aria-hidden="true"></canvas>
 <style>#levaura{position:fixed;inset:0;z-index:2;pointer-events:none}</style>
 <script>
-// owner Dec 23, 11:09 AM: around the logo = levitation (glowing energy rising from under him, a soft floating ring) · the season only tints its color
+// owner Dec 23, 11:09 AM: around the logo = levitation · 11:28 AM: 'more realistic · like he's controlling air' -> swirling air currents (thin wind streaks with fading tails and dust caught in them) circle him, brighter in front, faint behind · a soft floating ring under him · the season only tints the color
 (() => {
   const cv = document.getElementById('levaura'), x = cv.getContext('2d'), fig = document.querySelector('header .fig'); if (!fig) return;
   const d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
-  const cols = md >= 1201 && md <= 1226 ? ['#4CC25A', '#ff5a5a', '#eaffd0'] : (md >= 1230 || md <= 102) ? ['#ffd54a', '#fff3b0', '#4CC25A'] : ['#4CC25A', '#b8f5c0', '#eaffd0'];
-  let W, H; const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; }; size(); addEventListener('resize', size);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, P = [];
-  const mk = () => ({ ox: (Math.random() - 0.5) * 0.9, y: 0, v: 0.0035 + Math.random() * 0.005, s: 1.5 + Math.random() * 2.5, w: Math.random() * 6.28, c: cols[Math.floor(Math.random() * cols.length)] });
-  for (let i = 0; i < 28; i++) { const p = mk(); p.y = Math.random(); P.push(p); }
+  const tint = md >= 1201 && md <= 1226 ? '220,255,235' : (md >= 1230 || md <= 102) ? '255,240,200' : '215,255,230';
+  let W, H; const size = () => { W = cv.width = innerWidth * devicePixelRatio; H = cv.height = innerHeight * devicePixelRatio; cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px'; }; size(); addEventListener('resize', size);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, dpr = () => devicePixelRatio;
+  const S = Array.from({ length: 7 }, (_, k) => ({ a0: Math.random() * 6.283, sp: (0.7 + Math.random() * 0.6) * (k % 2 ? 1 : 1.15), h: 0.15 + (k / 6) * 0.65, r: 0.5 + Math.random() * 0.18, len: 1.1 + Math.random() * 0.9, w: 1 + Math.random() * 1.6, wob: Math.random() * 6.283 }));
+  const D = Array.from({ length: 26 }, () => ({ a: Math.random() * 6.283, sp: 0.9 + Math.random() * 0.8, h: 0.1 + Math.random() * 0.8, r: 0.45 + Math.random() * 0.3, s: 0.6 + Math.random() * 1.1 }));
   function draw(t) {
-    x.clearRect(0, 0, W, H);
+    x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); const k = dpr(); x.setTransform(k, 0, 0, k, 0, 0);
     const r = fig.getBoundingClientRect();
-    if (r.bottom > 0 && r.top < H) {
-      const cx = r.left + r.width / 2, base = r.bottom - r.height * 0.08, span = r.height * 1.05, wd = r.width;
-      const ry = base + Math.sin(t / 900) * 4; x.globalAlpha = 0.55; x.strokeStyle = cols[0]; x.shadowColor = cols[0]; x.shadowBlur = 18; x.lineWidth = 2;
-      x.beginPath(); x.ellipse(cx, ry, wd * 0.42, wd * 0.09, 0, 0, 6.283); x.stroke();
-      x.globalAlpha = 0.25; x.beginPath(); x.ellipse(cx, ry + 6, wd * 0.55, wd * 0.12, 0, 0, 6.283); x.stroke();
-      for (const p of P) {
-        if (!reduce) { p.y += p.v; p.w += 0.03; if (p.y > 1) Object.assign(p, mk()); }
-        const px = cx + p.ox * wd + Math.sin(p.w) * 6, py = base - p.y * span;
-        x.globalAlpha = Math.sin(p.y * Math.PI) * 0.85; x.fillStyle = p.c; x.shadowColor = p.c; x.shadowBlur = 10;
-        x.beginPath(); x.arc(px, py, p.s, 0, 6.283); x.fill();
+    if (r.bottom > 0 && r.top < innerHeight) {
+      const ur = fig.querySelector('use')?.getBoundingClientRect() || r, cx = ur.left + ur.width / 2, top = r.top + r.height * 0.18, bot = r.bottom - r.height * 0.1, wd = r.width, ts = reduce ? 0 : t / 1000; // the drawing sits left of its box, so the center comes from the figure itself
+      const ry = bot + Math.sin(t / 900) * 3; x.strokeStyle = `rgba(${tint},0.35)`; x.lineWidth = 1.5; x.shadowColor = `rgba(${tint},0.6)`; x.shadowBlur = 14;
+      x.beginPath(); x.ellipse(cx, ry, wd * 0.4, wd * 0.07, 0, 0, 6.283); x.stroke(); x.shadowBlur = 0;
+      for (const s of S) { // air currents: a streak along a tilted orbit, its tail fading out
+        const y0 = bot - (bot - top) * s.h + Math.sin(ts * 0.8 + s.wob) * 6, A = wd * s.r + Math.sin(ts + s.wob) * 4, B = A * 0.22, head = s.a0 + ts * s.sp, n = 26;
+        for (let i = 0; i < n; i++) {
+          const u0 = head - s.len * (i / n), u1 = head - s.len * ((i + 1) / n), front = Math.sin(u0) > 0, f = 1 - i / n;
+          x.strokeStyle = `rgba(${tint},${(front ? 0.55 : 0.14) * f * f})`; x.lineWidth = s.w * (0.4 + 0.6 * f); x.lineCap = 'round';
+          x.beginPath(); x.moveTo(cx + Math.cos(u0) * A, y0 + Math.sin(u0) * B - Math.sin(u0 * 2 + s.wob) * 3); x.lineTo(cx + Math.cos(u1) * A, y0 + Math.sin(u1) * B - Math.sin(u1 * 2 + s.wob) * 3); x.stroke();
+        }
       }
-      x.shadowBlur = 0;
+      for (const p of D) { // dust caught in the air
+        const u = p.a + ts * p.sp, y0 = bot - (bot - top) * p.h, A = wd * p.r, front = Math.sin(u) > 0;
+        x.fillStyle = `rgba(${tint},${front ? 0.6 : 0.15})`; x.beginPath(); x.arc(cx + Math.cos(u) * A, y0 + Math.sin(u) * A * 0.22, p.s, 0, 6.283); x.fill();
+      }
     }
-    x.globalAlpha = 1; requestAnimationFrame(draw);
+    requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
 })();
