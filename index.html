@@ -732,7 +732,7 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
       el.style.background = `radial-gradient(ellipse at 50% 100%, rgba(${c},${(0.22 + 0.4 * k).toFixed(2)}) 0%, rgba(${c},${(0.08 + 0.25 * k).toFixed(2)}) 45%, rgba(${c},0) 85%)`;
       el.style.opacity = 1;
       window.LEVMOOD = { buy, k };
-      if (Date.now() - hi >= 3600e3) glow(buy ? mix([120, 230, 160], [20, 255, 110], k) : mix([240, 140, 140], [255, 30, 30], k), 0.35 + 0.5 * k);
+      if (Date.now() - hi >= 3600e3) glow(buy ? mix([215, 230, 238], [255, 255, 255], k) : mix([240, 140, 140], [255, 30, 30], k), 0.35 + 0.5 * k); // owner Dec 23, 3:00 AM: lights up WHITE when buys lead (was green)
       try { BG.speed = buy ? 1 + 1.5 * k : Math.max(0.3, 1 - 0.6 * k); } catch {} // the levitating coins rise faster while buys lead, slower while sells lead
     } catch {}
   }
