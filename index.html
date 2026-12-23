@@ -524,7 +524,7 @@ async function live() {
       $("phFill").style.width = Math.min(100, pct / 20 * 100) + "%";
       $("phPool").textContent = "$" + fmt(liq, 0); $("phPool2").textContent = `${fmt(sol, 2)} SOL + ${fmt(fly, 0)} LEV`;
       const need = t => Math.max(0, t * mcap - liq), fees = (p.day?.volumeFee || 0) * 0.84 * 0.95, vol = p.day?.volume || 0;
-      const say = (id, idb, t) => { const n = need(t); $(id).textContent = n > 0 ? "+$" + fmt(n, 0) : "reached ✓"; $(idb).textContent = n > 0 ? `≈ ${fmt(n / 2 / solUsd, 2)} SOL + matching LEV · or about $${fmt(n / 1.46, 0)} of contributions` : "the pool is past this level"; };
+      const say = (id, idb, t) => { const n = need(t); $(id).textContent = n > 0 ? "+$" + fmt(n, 0) : "reached ✓"; $(idb).textContent = n > 0 ? `≈ ${fmt(n / 2 / solUsd, 2)} SOL + matching LEV · or about $${fmt(n / 1.46, 0)} of contributions · today's pool would be ${t * 100}% at a $${fmt(liq / t, 0)} market cap` : "the pool is past this level"; }; // owner Dec 23, 5:40 AM: also the market cap where today's pool is 15% / 20%
       say("ph15", "ph15b", 0.15); say("ph20", "ph20b", 0.20);
       const n15 = need(0.15), n20 = need(0.20);
       $("phEta").textContent = n20 <= 0 ? "The pool is at the full 20% target." :
