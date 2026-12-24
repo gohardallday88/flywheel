@@ -281,7 +281,7 @@ section.pg-hide{display:none}
 
 <section id="loop">
   <h2>How it works</h2>
-  <p>Every day, Levitate collects its trading fees, sets holder rewards aside in LEV (nothing is ever sold for them), and grows its treasury. <b>Everything runs through the treasury</b>: half of its earnings stay in and compound, 25% buys LEV on the chart (as many small buys as the money allows, spread through the whole day), 20% deepens the LEV pool (SOL paired with LEV, with a little extra SOL that buys first), and 5% is the owner's cut in USDC. The owner's tokens are never sold.</p>
+  <p>Every day, Levitate collects its trading fees and grows its treasury, which also pays holder rewards in USDC. <b>Everything runs through the treasury</b>: half of its earnings stay in and compound, 15% buys LEV on the chart (as many small buys as the money allows, spread through the whole day), 10% pays holder rewards in USDC, 20% deepens the LEV pool (SOL paired with LEV, with a little extra SOL that buys first), and 5% is the owner's cut in USDC. The owner's tokens are never sold.</p>
   <p><b>The core idea: the treasury is the engine.</b> Every source of value in Levitate (contributions, both pools' trading fees, the treasury's own earnings) flows into the treasury, and the treasury is what buys LEV, deepens the pool and compounds. The more value that reaches the treasury, the faster Levitate builds, and because half of everything stays in and compounds, it grows faster every day it runs.</p>
 </section>
 
@@ -320,17 +320,14 @@ section.pg-hide{display:none}
 </section>
 
 <section id="rewards">
-  <h2>Holder rewards: they grow with volume</h2>
-  <p>Every day the bot looks at the last 24 hours of trading and sets the holders' share of the tax, compared with the last 7 days: busier than usual pays holders more, quieter than usual builds the pool. Payouts go out once a day at the hour Solana's network fees are lowest (the bot learns which hours are cheapest), and only while the bot holds enough SOL to send them. This adjusts automatically, forever.</p>
-  <table>
-    <tr><th>24-hour volume</th><th>Share of the tax to holders</th><th>Kept to build the pool and treasury</th></tr>
-    <tr><td>Under $5,000</td><td>5%</td><td>95%</td></tr>
-    <tr><td>$5,000 – $25,000</td><td>10%</td><td>90%</td></tr>
-    <tr><td>$25,000 – $100,000</td><td>15%</td><td>85%</td></tr>
-    <tr><td>$100,000 – $500,000</td><td>20%</td><td>80%</td></tr>
-    <tr><td>Over $500,000</td><td>25%</td><td>75%</td></tr>
-  </table>
-  <p class="m">Safety rule: while the LEV pool is under 15% of market cap, the holders' share is capped at 10%, so rewards never drain a thin pool.</p>
+  <h2>Holder rewards: paid in USDC from the treasury</h2>
+  <p>Since December 23, 2026, holder rewards are paid in <b>USDC</b>, funded by <b>10% of the treasury's daily earnings</b>. No LEV is handed out as rewards anymore, so rewards never turn into LEV being sold on the chart. The holders' share of the token tax now stays with the project and goes into the LEV pool over time, paired with SOL.</p>
+  <ul>
+    <li><b>It builds up first.</b> The USDC goes into a rewards pile every day and is shared among qualifying holders once the 24-hour trading volume reaches the release level, the same rule as before.</li>
+    <li><b>Paid once it's worth sending.</b> Each holder's share is sent once it reaches the payout minimum, so network fees don't eat it. Smaller amounts keep adding up for later.</li>
+    <li><b>Small at first, bigger over time.</b> Rewards grow with the treasury. As the treasury compounds, 10% of its earnings becomes a bigger number every day.</li>
+    <li>Payouts go out only while the bot holds enough SOL to send them.</li>
+  </ul>
   <h3>Minimum holding to qualify (by market cap)</h3>
   <table id="tierTable">
     <tr><th>Stage</th><th>Market cap</th><th>Minimum you must hold</th></tr>
@@ -403,7 +400,8 @@ section.pg-hide{display:none}
   <h3>What it does with its earnings, every day</h3>
   <ul>
     <li><b>Half stays in</b> and compounds, so the treasury grows on its own every day.</li>
-    <li><b>25% buys LEV on the chart</b>: as many small buys as that day's money allows (each one big enough that network fees stay under 5%), spread evenly through the whole day. The bigger the treasury, the more buys.</li>
+    <li><b>10% pays holder rewards in USDC</b>: built up daily and shared among qualifying holders (see <a href="#rewards">rewards</a>).</li>
+    <li><b>15% buys LEV on the chart</b>: as many small buys as that day's money allows (each one big enough that network fees stay under 5%), spread evenly through the whole day. The bigger the treasury, the more buys.</li>
     <li><b>20% deepens the LEV pool</b>: SOL paired with LEV from the Ops wallet. The bot steers the pool toward 15–20% of market cap: under the target it adds SOL and LEV evenly for the most liquidity per dollar; once there, it adds a little extra SOL that buys LEV first, so every add also lifts the price. It never adds more LEV than SOL, so it never pushes the price down.</li>
     <li><b>5% is the owner's cut</b>, paid in USDC. This is the owner's only income from the project, disclosed openly. Nothing is sold on the chart to pay it.</li>
   </ul>
@@ -485,7 +483,7 @@ section.pg-hide{display:none}
     <div class="stat"><small>LEV price</small><b id="lvPrice">…</b><small id="lvMcap">Market cap …</small></div>
     <div class="stat"><small>LEV/SOL pool</small><b id="lvPool">…</b><small id="lvPoolAmt">…</small></div>
     <div class="stat"><small>Pool vs. market cap</small><b id="lvRatio">…</b><small>Target 15–20%</small></div>
-    <div class="stat"><small>Treasury (in Raydium's main SOL/USDC pool)</small><b id="lvTreas">…</b><small>50% compounds · 25% chart buys all day · 20% LEV pool · 5% owner</small></div>
+    <div class="stat"><small>Treasury (in Raydium's main SOL/USDC pool)</small><b id="lvTreas">…</b><small>50% compounds · 15% chart buys · 10% USDC rewards · 20% LEV pool · 5% owner</small></div>
   </div>
   <h3>Live volume: LEV + SOL</h3>
   <div id="moodTag"></div>
@@ -511,7 +509,7 @@ section.pg-hide{display:none}
 
 <section id="claim">
   <h2>Rewards go straight to your wallet</h2>
-  <p>There's nothing to claim and no button to press. Once a day, the bot sends LEV rewards straight to every qualifying wallet, whenever 24-hour volume is at $5,000 (or 2% of market cap) or more.</p>
+  <p>There's nothing to claim and no button to press. The bot sends USDC rewards straight to every qualifying wallet once their share is worth sending, after 24-hour volume reaches $5,000 (or 2% of market cap).</p>
   <p><b>Dump rule:</b> a wallet that sells 95% or more of its LEV within 24 hours (in one sell or several) loses its unpaid rewards (they go back into the rewards pile for everyone else) and any contributor bonus still owed to it. Holders who stay, get paid.</p>
   <div class="grid">
     <div class="stat"><small>Paid in</small><b>LEV</b><small>Shows up in your wallet</small></div>
@@ -1158,7 +1156,7 @@ li[data-bps].next{list-style:"⏳ "}li[data-bps].next::after{content:"  ← comi
     ['why tax high expensive change delay 4 days epoch', 'At a tiny market cap one big buy-and-dump can wreck the chart. The higher tax makes that unprofitable and builds the pool faster, then steps down as LEV grows. Changes are set by the bot hourly and take about 4 days to start: Solana delays every tax change by 2 epochs so buyers always see it coming. {TAX}', '#fees'],
     ['where fee go tax used split', 'Each day the tax is split: a holders\' share (kept as LEV, never sold, paid to holders when volume allows), and the rest builds the pool and treasury. Separately, the 4% pool fee on every trade: 95% stays in the LEV/SOL pool, 5% buys LEV for holder rewards.', '#fees'],
     ['4% pool fee raydium tier why expensive trading cost', 'The LEV/SOL pool is on Raydium\'s 4% fee tier on purpose: every trade adds 16× more to the pool than a normal 0.25% pool, a big sale leaves the pool deeper than before, and quick buy-and-dump bots lose money. Raydium sets it per pool; nobody can change it.', '#pool4'],
-    ['rewards holders earn paid how get rewards claim', 'Holders get LEV rewards sent straight to their wallet once a day (at the hour network fees are lowest), nothing to claim. Rewards are saved up and paid when 24-hour volume is at least $5,000 (or 2% of market cap). The holders\' share of the tax grows with volume, and pays more on days busier than the last week\'s average. Anyone asking you to "claim" on another site is a scam.', '#rewards'],
+    ['rewards holders earn paid how get rewards claim', 'Holders get USDC rewards sent straight to their wallet, nothing to claim. They come from 10% of the treasury\'s daily earnings, build up, and are shared when 24-hour volume is at least $5,000 (or 2% of market cap); each holder is paid once their share is worth sending. Small at first, growing as the treasury grows. Anyone asking you to "claim" on another site is a scam.', '#rewards'],
     ['minimum hold qualify eligible rewards how much hold', 'To qualify for rewards you hold at least: $10 of LEV under $100K market cap, $25 from $100K to $1M, $50 from $1M to $10M, and $100 above $10M. Payouts are sent once you reach $0.50; smaller amounts carry over.', '#rewards'],
     ['dump rule sell lose rewards', 'Dump rule: a wallet that sells 95% or more of its LEV within 24 hours loses its unpaid rewards (they go back to everyone else) and any contributor bonus still owed. Holders who stay get paid.', '#claim'],
     ['claim connect wallet sign scam', 'There\'s nothing to claim and you never connect your wallet or sign anything to get rewards: the bot sends them automatically. Anyone asking you to "claim" Levitate rewards on another site is a scam.', '#claim'],
@@ -1170,11 +1168,11 @@ li[data-bps].next{list-style:"⏳ "}li[data-bps].next::after{content:"  ← comi
     ['market cap mcap', 'Market cap right now: {MCAP}.', '#live'],
     ['liquidity pool size how big deep pool health target 15 20', 'The LEV/SOL pool right now: {POOL}, which is {RATIO} of the market cap. The target is 15–20%. {PH}', '#poolhealth'],
     ['price swing volatile move moves moving drop pump why chart jump crash', 'The price comes from the LEV/SOL pool, which is still small next to the market cap, so a $50 trade is a big piece of it and moves the price a lot. As the pool grows toward its 15–20% target, each trade moves the price less. Every contribution and every trade\'s 4% fee makes it deeper.', '#whymoves'],
-    ['treasury what is how much worth earn engine', 'The treasury is Levitate\'s engine. It sits in Raydium\'s main SOL/USDC pool and earns fees around the clock, whether LEV trades or not, plus every contribution and both release pools\' fees flow into it. Half of its earnings compound, 25% buys LEV on the chart all day, 20% deepens the LEV pool, 5% is the owner\'s cut in USDC. Right now it\'s worth {TREAS}.', '#treasury'],
+    ['treasury what is how much worth earn engine', 'The treasury is Levitate\'s engine. It sits in Raydium\'s main SOL/USDC pool and earns fees around the clock, whether LEV trades or not, plus every contribution and both release pools\' fees flow into it. Half of its earnings compound, 15% buys LEV on the chart all day, 10% pays holder rewards in USDC, 20% deepens the LEV pool, 5% is the owner\'s cut in USDC. Right now it\'s worth {TREAS}.', '#treasury'],
     ['halving release pool bitcoin supply 677 unlock schedule', '677M LEV sits in a second Raydium pool, only above the December 23 price, in halving steps: 338.5M at 2-4x, 169.3M at 4-8x, 84.6M at 8-16x, then 42.3M, 21.2M and 21.2M. LEV only leaves when buyers push the price into a step; their SOL stays in liquidity and the pool\'s fees go to the treasury. Nothing is dumped onto the chart. It is not a time-lock: the positions belong to the Ops wallet, and anyone can watch the pool on-chain.', '#halving'],
     ['owner income cut paid how make money', 'The owner\'s only income is 5% of the treasury\'s earnings, paid in USDC, disclosed openly. Nothing is sold on the chart to pay it, and the owner never sells LEV.', '#treasury'],
     ['buyback buy back after sale sells', 'After sales, the bot buys LEV back with the buyback fund (half of the treasury\'s earnings in USDC). How much of each sale is bought back depends on the fund versus the day\'s sales. Buybacks only ever buy LEV. The bot also learns the best moment to buy back after a sale.', '#loop'],
-    ['bot what does bot do daily run automatic', 'The Levitate bot runs every day: it collects the tax, sets holder rewards aside in LEV, grows the treasury, adds to the LEV/SOL pool, buys back after sales, makes the hourly buys for contributors and pays bonuses. It learns from results and adjusts to slow, fast and sideways markets.', '#smart'],
+    ['bot what does bot do daily run automatic', 'The Levitate bot runs every day: it collects the tax, grows the treasury, builds up USDC holder rewards, adds to the LEV/SOL pool, buys back after sales, makes the hourly buys for contributors and pays bonuses. It learns from results and adjusts to slow, fast and sideways markets.', '#smart'],
     ['learn learning smart ai adapt', 'The bot watches what happens after every move and adjusts: patient in slow markets, faster in busy ones, timing buys for dips in sideways markets, and choosing the best moment to buy back after a sale. What learning never changes: the promises on this site.', '#smart'],
     ['dexscreener listing fund enhanced info', 'Once buybacks cover all of a day\'s sales, extra money is saved for Levitate\'s DexScreener Enhanced Token Info ($299). Saved so far: {DS}.', '#dex'],
     ['stage levitate height lift off grounded orbit', 'The Levitate height rises with market cap: Grounded under $10K, Lift-off $10K+, Levitating $100K+, Soaring $1M+, Orbit $10M+. The glow grows with the pool and is "fully charged" at the 20% target.', '#height'],
