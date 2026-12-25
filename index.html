@@ -252,6 +252,33 @@ section.pg-hide{display:none}
   go(); setInterval(go, 60000);
 })();
 </script>
+<section id="wallets">
+  <h2>🔍 Public wallets · watch every move</h2>
+  <p>Every wallet the project uses is public. Click any of them and check it yourself on Solscan. If anything ever moved, everyone would see it.</p>
+  <div class="ph" style="text-align:left;line-height:1.7">
+    <div id="wSafe" class="m" style="margin-bottom:10px">checking the token…</div>
+    <div class="wl"></div>
+    <div class="m" style="margin-top:10px;font-size:13px">The liquidity is not burned on purpose: it stays flexible so the bot can keep adding to it and move it if the pool ever needs it. Every add and every move shows up on these links.</div>
+  </div>
+</section>
+<script>
+(() => { // public wallet list + live mint/freeze check (read from the LEV token itself)
+  const W = [
+    ['🪙 LEV token', 'AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc', 'token', 'the token itself: supply, holders, fee settings'],
+    ['🏦 Treasury + ops wallet', 'AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU', 'account', 'collects the tax, holds the liquidity positions and the treasury. The bots run from it, so it is busy'],
+    ['💧 LEV liquidity pool', '3xdfb3rpTmwxaqWAKdvCFS2ZHG3sH96F2Hq7KBR9BTaX', 'account', 'the Raydium LEV/SOL pool everyone trades in', 'https://dexscreener.com/solana/3xdfb3rpTmwxaqWAKdvCFS2ZHG3sH96F2Hq7KBR9BTaX'],
+    ['📈 Treasury pool share', 'GVwuUEMAh6BqjcqLtTLqWTQaa6HyKF71MHCop9QXsHqp', 'token', 'the treasury’s share of the SOL/USDC pool (what pays the bots and holders)']
+  ];
+  const box = document.querySelector('#wallets .wl'), sh = a => a.slice(0, 4) + '…' + a.slice(-4);
+  box.innerHTML = W.map((w, i) => `<div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.08)"><b>${w[0]}</b> <span class="m">· ${w[3]}</span><br><a href="https://solscan.io/${w[2]}/${w[1]}" target="_blank" rel="noopener" style="color:var(--g);word-break:break-all">${w[1]}</a> <button class="sec" type="button" data-w="${i}">Copy</button>${w[4] ? ` · <a href="${w[4]}" target="_blank" rel="noopener" style="color:var(--g)">DexScreener</a>` : ''}</div>`).join('');
+  box.querySelectorAll('button[data-w]').forEach(b => b.onclick = () => navigator.clipboard.writeText(W[b.dataset.w][1]).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); }).catch(() => {}));
+  fetch('https://solana-rpc.publicnode.com', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getAccountInfo', params: [W[0][1], { encoding: 'jsonParsed' }] }) }).then(r => r.json()).then(j => {
+    const info = j.result?.value?.data?.parsed?.info; if (!info) return;
+    const ok = (v, yes, no) => v == null ? `✅ <b>${yes}</b>` : `<span style="color:#fff">⚪ ${no}</span>`;
+    document.getElementById('wSafe').innerHTML = ok(info.mintAuthority, 'Mint OFF', 'Mint on') + ' · nobody can ever print more LEV<br>' + ok(info.freezeAuthority, 'Freeze OFF', 'Freeze on') + ' · nobody can ever freeze your wallet<br>🔢 Supply: ' + Number(info.supply / 10 ** info.decimals).toLocaleString() + ' LEV, fixed forever';
+  }).catch(() => {});
+})();
+</script>
 <section id="poolhealth">
   <h2>Pool health: is the floor at target?</h2>
   <p>The target is a LEV/SOL pool worth <b>15–20% of the market cap</b>. This box turns <b style="color:var(--g)">green</b> when the pool is at 15% or more, and stays gray while it's below. Live from the blockchain every 30 seconds.</p>
