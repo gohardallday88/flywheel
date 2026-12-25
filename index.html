@@ -223,6 +223,35 @@ section.pg-hide{display:none}
   <p class="m" style="font-size:14px">Height: market cap from $100 to $10M (each line is 10×). Glow: the pool's share of market cap, full at the 20% target. <b>Every dollar added to the liquidity pool lifts Levitate higher.</b></p>
 </section>
 
+<section id="road">
+  <h2>🛤️ Road to self-running</h2>
+  <p>The tax funds the liquidity and the treasury. As LEV grows, the bot lowers the tax <b>by itself</b>, step by step, until the project runs on its own treasury and the tax is <b>0% forever</b>. Live from the blockchain, nobody types these numbers.</p>
+  <div class="ph" id="roadBox" style="text-align:left">
+    <div class="big" id="roadTax">…</div>
+    <div class="m" id="roadNext">checking…</div>
+    <div id="roadSteps" style="margin-top:12px;line-height:1.9"></div>
+    <div class="m" style="margin-top:10px;font-size:13px">Every tax change takes ~4 days to take effect (Solana enforces this), so holders always get notice. Check it yourself: <a href="https://solscan.io/token/AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc#extensions" target="_blank" rel="noopener" style="color:var(--g)">token fee on Solscan</a> · <a href="https://dexscreener.com/solana/3xdfb3rpTmwxaqWAKdvCFS2ZHG3sH96F2Hq7KBR9BTaX" target="_blank" rel="noopener" style="color:var(--g)">pool on DexScreener</a> · <a href="https://solscan.io/account/AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU" target="_blank" rel="noopener" style="color:var(--g)">treasury on Solscan</a></div>
+  </div>
+</section>
+<script>
+(() => { // Road to self-running · tax read from the LEV token itself (Token-2022 transfer fee) · market cap + liquidity from DexScreener
+  const MINT9 = 'AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc', POOL9 = '3xdfb3rpTmwxaqWAKdvCFS2ZHG3sH96F2Hq7KBR9BTaX', RPC9 = 'https://solana-rpc.publicnode.com';
+  const STEPS = [['9.9%', 'while market cap is under $10K', m => true], ['5.9%', 'under $100K market cap', m => m.cap >= 1e4], ['2.9%', 'at $100K market cap or a pool worth 20% of it', m => m.cap >= 1e5 || m.liq >= 0.2 * m.cap], ['1%', 'at $500K market cap and $100K liquidity', m => m.cap >= 5e5 && m.liq >= 1e5], ['0% forever', 'at $1M market cap and $200K liquidity: the treasury runs the bots by itself', m => m.cap >= 1e6 && m.liq >= 2e5]];
+  const usd = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : v >= 1e3 ? '$' + (v / 1e3).toFixed(1) + 'K' : '$' + v.toFixed(0);
+  const bar = (v, t) => `<span style="display:inline-block;width:110px;height:8px;border-radius:4px;background:rgba(255,255,255,.12);vertical-align:middle;margin:0 6px"><span style="display:block;height:8px;border-radius:4px;width:${Math.min(100, 100 * v / t).toFixed(0)}%;background:var(--g,#39ff88)"></span></span>`;
+  async function go() { try {
+    const [ds, ai] = await Promise.all([fetch('https://api.dexscreener.com/latest/dex/pairs/solana/' + POOL9).then(r => r.json()), fetch(RPC9, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getAccountInfo', params: [MINT9, { encoding: 'jsonParsed' }] }) }).then(r => r.json())]);
+    const p = (ds.pairs || [ds.pair])[0] || {}, m = { cap: p.marketCap || p.fdv || 0, liq: p.liquidity?.usd || 0 };
+    const ext = (ai.result?.value?.data?.parsed?.info?.extensions || []).find(e => e.extension === 'transferFeeConfig')?.state || {}, bps = ext.newerTransferFee?.transferFeeBasisPoints, old = ext.olderTransferFee?.transferFeeBasisPoints;
+    document.getElementById('roadTax').textContent = bps != null ? `Tax now: ${(bps / 100).toFixed(1)}%` + (old != null && old !== bps ? ` (changing from ${(old / 100).toFixed(1)}%)` : '') : 'Tax now: …';
+    let cur = 0; STEPS.forEach((s, i) => { if (s[2](m)) cur = i; });
+    const nx = STEPS[cur + 1];
+    document.getElementById('roadNext').innerHTML = nx ? `Next: <b>${nx[0]}</b> ${nx[1]}<br>Market cap ${usd(m.cap)} ${bar(m.cap, cur + 1 >= 3 ? (cur + 1 === 3 ? 5e5 : 1e6) : 1e5)} · Liquidity ${usd(m.liq)} ${bar(m.liq, cur + 1 === 3 ? 1e5 : cur + 1 === 4 ? 2e5 : 0.2 * Math.max(m.cap, 1))}` : '🏁 Self-running: tax 0% forever';
+    document.getElementById('roadSteps').innerHTML = STEPS.map((s, i) => `${i < cur ? '✅' : i === cur ? '👉' : '⬜'} <b>${s[0]}</b> · ${s[1]}`).join('<br>');
+  } catch (e) {} }
+  go(); setInterval(go, 60000);
+})();
+</script>
 <section id="poolhealth">
   <h2>Pool health: is the floor at target?</h2>
   <p>The target is a LEV/SOL pool worth <b>15–20% of the market cap</b>. This box turns <b style="color:var(--g)">green</b> when the pool is at 15% or more, and stays gray while it's below. Live from the blockchain every 30 seconds.</p>
