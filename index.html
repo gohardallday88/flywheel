@@ -184,7 +184,7 @@ section.pg-hide{display:none}
     <a href="https://x.com/HiighMr" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:#fff;margin:4px;background:#000;border:1px solid #444">𝕏 Follow on X</a>
   </div>
   <div class="tag"><b>Every dollar added to the treasury lifts Levitate higher.</b></div>
-  <div class="m" style="font-size:18px;margin:-12px 0 20px">Quiet day on the chart? The treasury keeps earning and buying LEV every day, slow and steady. <span id="pulse" title="Live: the bars are trading volume (green = more buys, red = more sells) for the last 5 min, 1 hour, 6 hours and 24 hours · the figure glows with the buys and the liquidity pool"><svg class="pfig" viewBox="200 70 624 900" aria-hidden="true"><use href="#lvFig"/></svg><span class="pbars"><i></i><i></i><i></i><i></i></span></span></div>
+  <div class="m" style="font-size:18px;margin:-12px 0 20px">Quiet day on the chart? The treasury keeps earning and buying LEV every day, slow and steady. <span id="pulse" title="Live: the bars are trading volume (white = flat, green = price up, red = price down) for the last 5 min, 1 hour, 6 hours and 24 hours · the figure glows with the buys and the liquidity pool"><svg class="pfig" viewBox="200 70 624 900" aria-hidden="true"><use href="#lvFig"/></svg><span class="pbars"><i></i><i></i><i></i><i></i></span></span></div>
   <div style="text-align:left;max-width:640px;margin:0 auto 18px">
     <p style="margin:6px 0"><b>1. To BUY LEV on the chart</b>: paste this token contract into your wallet or exchange and press Buy. Never send SOL to it.</p>
     <div class="ca"><span>Main Contract:&nbsp;</span><span id="caText">(set after launch)</span><button class="sec" id="copyCa" type="button">Copy</button></div>
@@ -704,7 +704,7 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
       [...box.querySelectorAll('.pbars i')].forEach((el, i) => {
         const b = p.txns?.[W[i]]?.buys || 0, s = p.txns?.[W[i]]?.sells || 0;
         el.style.height = (3 + 23 * Math.sqrt(rate[i] / top)) + 'px';
-        el.style.background = b + s === 0 ? 'rgba(255,255,255,.25)' : b >= s ? '#4CC25A' : '#e0524a';
+        const pc9 = +(p.priceChange?.[W[i]] ?? 0); el.style.background = Math.abs(pc9) < 0.5 ? 'rgba(255,255,255,.55)' : pc9 > 0 ? '#4CC25A' : '#e0524a'; // owner Dec 25: white = flat · green = price up · red = price down
       });
       const b1 = p.txns?.h1?.buys || 0, s1 = p.txns?.h1?.sells || 0, net = b1 + s1 ? (b1 - s1) / (b1 + s1) : 0;
       const pool = (p.liquidity?.usd || 0) / Math.max(p.marketCap || p.fdv || 1, 1), full = Math.min(1, pool / 0.2);
@@ -823,15 +823,16 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
       // the figure's glow (owner Dec 21, night): green while buys lead, red while sells lead, soft white when even · brighter the more volume against the pool · gold for an hour after a new market-cap high
       const glow = (c, a) => { const r = document.documentElement.style, w = c.map(v => Math.round(v + (255 - v) * 0.65)); r.setProperty('--lg', `rgb(${c})`); r.setProperty('--lt', `rgb(${w})`); r.setProperty('--lgs', `rgba(${c},${a.toFixed(2)})`); };
       let hi = 0; try { hi = JSON.parse(localStorage.getItem('levLive') || '{}').newHighAt || 0; } catch {}
-      if (Date.now() - hi < 3600e3) glow([255, 200, 60], 0.75); else if (b + s === 0 || b === s) glow([200, 225, 235], 0.35);
-      if (b + s === 0 || b === s) { el.style.opacity = 0; try { BG.speed = 1; } catch {} return; }
-      const buy = b > s, lead = Math.abs(b - s) / (b + s);
+      const ch1 = +(p.priceChange?.h1 ?? 0); // owner Dec 25, 7:27 AM: the figure is WHITE while live · GREEN only when LEV is actually UP · RED only when it's actually DOWN (was: red whenever there were more sell trades than buy trades, even with the price going up)
+      if (Date.now() - hi < 3600e3) glow([255, 200, 60], 0.75); else if (Math.abs(ch1) < 0.5) glow([235, 240, 245], 0.35);
+      if (Math.abs(ch1) < 0.5) { el.style.opacity = 0; try { BG.speed = 1; } catch {} return; }
+      const buy = ch1 > 0, lead = Math.min(1, Math.abs(ch1) / 10);
       const k = Math.max(0, Math.min(1, 0.15 + 0.85 * Math.min(1, vol / (liq * 0.3)) * (0.4 + 0.6 * lead)));
       const c = buy ? mix([150, 235, 160], [6, 95, 30], k) : mix([245, 150, 150], [120, 8, 8], k);
       el.style.background = `radial-gradient(ellipse at 50% 100%, rgba(${c},${(0.22 + 0.4 * k).toFixed(2)}) 0%, rgba(${c},${(0.08 + 0.25 * k).toFixed(2)}) 45%, rgba(${c},0) 85%)`;
       el.style.opacity = 1;
       window.LEVMOOD = { buy, k };
-      if (Date.now() - hi >= 3600e3) glow(buy ? mix([215, 230, 238], [255, 255, 255], k) : mix([240, 140, 140], [255, 30, 30], k), 0.35 + 0.5 * k); // owner Dec 23, 3:00 AM: lights up WHITE when buys lead (was green)
+      if (Date.now() - hi >= 3600e3) glow(buy ? mix([150, 235, 160], [40, 230, 90], k) : mix([240, 140, 140], [255, 30, 30], k), 0.35 + 0.5 * k); // owner Dec 25: green when up, red when down, white in between
       try { BG.speed = buy ? 1 + 1.5 * k : Math.max(0.3, 1 - 0.6 * k); } catch {} // the levitating coins rise faster while buys lead, slower while sells lead
     } catch {}
   }
