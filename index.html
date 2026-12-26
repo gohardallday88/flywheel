@@ -200,7 +200,7 @@ section.pg-hide{display:none}
     <div id="qaList" style="margin-top:10px"></div>
   </div>
   <nav>
-    <a href="#height">Levitate height</a><a href="#poolhealth">Pool health</a><a href="#whymoves">Why the price swings</a><a href="#what">What it is</a><a href="#loop">How it works</a><a href="#fees">Fees</a><a href="#rewards">Rewards</a>
+    <a href="#height">Levitate height</a><a href="#burn">The burn</a><a href="#poolhealth">Pool health</a><a href="#whymoves">Why the price swings</a><a href="#what">What it is</a><a href="#loop">How it works</a><a href="#fees">Fees</a><a href="#rewards">Rewards</a>
     <a href="#supply">Supply</a><a href="#locked">What's locked</a><a href="#pool4">Why a 4% pool</a><a href="#treasury">Treasury</a><a href="#fund">Add to the treasury</a><a href="#live">Live</a><a href="#dex">DexScreener fund</a><a href="#claim">Payouts</a>
   </nav>
 </header>
@@ -221,6 +221,70 @@ section.pg-hide{display:none}
   </div>
   <p class="m" style="font-size:14px">Each stage changes the bot: lift-off brings a coin orbit, levitating adds a pulsing aura, soaring and orbit grow it brighter, and the whole page reacts. When the pool reaches the 20% target, the bot is <b>fully charged</b> and its glow turns bright.</p>
   <p class="m" style="font-size:14px">Height: market cap from $100 to $10M (each line is 10×). Glow: the pool's share of market cap, full at the 20% target. <b>Every dollar added to the liquidity pool lifts Levitate higher.</b></p>
+</section>
+
+<section id="burn"><!-- owner Dec 26, 5:48 AM: blue guards around the fire · teleporting, levitating, water on the flame · nothing gets back out -->
+<style>
+#burnStage{position:relative;isolation:isolate;height:430px;margin-top:14px;border-radius:12px;overflow:hidden;border:1px solid #1d3a4c;background:radial-gradient(ellipse 60% 55% at 50% 92%,rgba(255,120,30,.26),transparent 70%),linear-gradient(180deg,#050a10 0%,#081521 62%,#0c1a22 100%)}
+#burnStage canvas{position:absolute;inset:0;width:100%;height:100%}
+#burnStage .bg1{position:absolute;width:104px;height:150px;margin:-75px 0 0 -52px;overflow:visible;filter:drop-shadow(0 0 16px rgba(70,180,255,.75));transition:opacity .45s ease;will-change:left,top}
+#burnStage .bg1.far{width:74px;height:107px;margin:-53px 0 0 -37px}
+@media (max-width:560px){#burnStage .bg1{width:70px;height:101px;margin:-50px 0 0 -35px}#burnStage .bg1.far{width:54px;height:78px;margin:-39px 0 0 -27px}}
+#burnNum{position:absolute;left:0;right:0;top:16px;text-align:center;pointer-events:none;padding:0 14px}
+#burnNum b{display:block;font-size:clamp(24px,5.4vw,38px);line-height:1.15;color:#ffd9a8;text-shadow:0 0 22px rgba(255,130,40,.55);font-variant-numeric:tabular-nums}
+#burnNum span{font-size:14px;color:#a9c6d8}
+</style>
+  <h2>The burn</h2>
+  <p id="burnText">LEV sent into the fire is destroyed for good. The guards keep watch so nothing ever comes back out.</p>
+  <div id="burnStage" role="img" aria-label="Blue hooded guards levitate around a fire and throw water on it"><canvas id="burnFx"></canvas><div id="burnNum"><b id="burnBig">reading the supply…</b><span id="burnSub"></span></div></div>
+  <p class="m" style="font-size:14px">This number comes from the token itself: 1,000,000,000 LEV were made, no more can ever be made, and whatever is missing from the supply was burned. <a href="https://solscan.io/token/AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc" target="_blank" rel="noopener">Check the supply on Solscan</a></p>
+<script>
+(() => {
+  const stage = document.getElementById('burnStage'), cv = document.getElementById('burnFx'), x = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // the page's own figure, copied once in blue (his colors live in shared gradients, so the copy gets its own)
+  const defs = document.getElementById('lvFig').parentNode, blue = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); blue.setAttribute('width', 0); blue.setAttribute('height', 0); blue.style.position = 'absolute'; blue.setAttribute('aria-hidden', 'true');
+  blue.innerHTML = defs.innerHTML.replace(/var\(--lg,\s*#39ff88\)|var\(--lg\)/g, '#3aa8ff').replace(/var\(--lt,\s*#c8ffe0\)|var\(--lt\)/g, '#d2efff').replace(/id="lv/g, 'id="bw').replace(/#lv(?=[a-zA-Z0-9]+[)"'])/g, '#bw'); document.body.appendChild(blue);
+  let W = 0, H = 0, on = true, amount = 0; const D = Math.min(2, devicePixelRatio || 1), size = () => { W = stage.clientWidth; H = stage.clientHeight; cv.width = W * D; cv.height = H * D; }; size(); addEventListener('resize', size);
+  const n = innerWidth < 560 ? 3 : 4, G = []; for (let i = 0; i < n; i++) { const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); e.setAttribute('viewBox', '200 70 624 900'); e.setAttribute('class', 'bg1'); e.innerHTML = '<use href="#bwFig"/>'; for (const q of ['pray', 'up', 'open', 'wave']) e.style.setProperty('--pose-' + q, q === 'open' ? 'inline' : 'none'); e.style.setProperty('--eye', '#d2efff'); e.style.setProperty('--eyeo', '1'); stage.appendChild(e); G.push({ e, a: [0.4, 3.0, 4.1, 5.3][i], off: i * 1.7, next: 2500 + i * 1900, hide: 0, pour: i % 2 === 0 }); }
+  const fx = () => W / 2, fy = () => H - 74, F = [], Wt = [], S = [], R = [];
+  const place = (g, t) => { const rx = Math.min(W * 0.37, 300), c = Math.cos(g.a), s = Math.sin(g.a); g.x = fx() + c * rx; g.y = H * 0.56 + s * 46 + Math.sin(t / 900 + g.off) * 9; g.far = s < -0.25; g.e.style.left = g.x + 'px'; g.e.style.top = g.y + 'px'; g.e.classList.toggle('far', g.far); g.e.style.zIndex = g.far ? -1 : 2; };
+  const front = g => Math.sin(g.a) > 0 && Math.abs(Math.cos(g.a)) < 0.62; // never stands in front of the fire: he teleports to the other side instead
+  function draw(t) {
+    x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H); const X = fx(), Y = fy();
+    let g = x.createRadialGradient(X, Y - 40, 10, X, Y - 40, 190); g.addColorStop(0, `rgba(255,150,50,${0.30 + 0.05 * Math.sin(t / 130)})`); g.addColorStop(1, 'rgba(255,90,20,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.globalCompositeOperation = 'lighter';
+    for (const p of F) { const k = p.l / p.m, r = p.r * (0.35 + 0.65 * k), c = k > 0.66 ? '255,226,150' : k > 0.33 ? '255,140,40' : '214,58,20'; const q = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, r); q.addColorStop(0, `rgba(${c},${(0.5 * k).toFixed(3)})`); q.addColorStop(1, `rgba(${c},0)`); x.fillStyle = q; x.beginPath(); x.arc(p.x, p.y, r, 0, 6.283); x.fill(); }
+    x.globalCompositeOperation = 'source-over';
+    for (const p of S) { x.fillStyle = `rgba(205,228,240,${(0.13 * p.l).toFixed(3)})`; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill(); }
+    x.lineCap = 'round'; for (const p of Wt) { x.strokeStyle = `rgba(120,205,255,${(0.85 * Math.min(1, p.l * 2)).toFixed(2)})`; x.lineWidth = p.w; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(p.x - p.vx * 2.4, p.y - p.vy * 2.4); x.stroke(); }
+    for (const p of R) { x.strokeStyle = `rgba(110,200,255,${p.l.toFixed(2)})`; x.lineWidth = 2; x.beginPath(); x.ellipse(p.x, p.y, p.r, p.r * 1.25, 0, 0, 6.283); x.stroke(); }
+    // the stone bowl
+    x.fillStyle = '#161d22'; x.beginPath(); x.moveTo(X - 96, Y + 4); x.quadraticCurveTo(X - 74, Y + 56, X - 30, Y + 62); x.lineTo(X + 30, Y + 62); x.quadraticCurveTo(X + 74, Y + 56, X + 96, Y + 4); x.closePath(); x.fill(); x.strokeStyle = 'rgba(255,150,60,.55)'; x.lineWidth = 3; x.beginPath(); x.ellipse(X, Y + 4, 96, 13, 0, 0, 6.283); x.fillStyle = '#2b1409'; x.fill(); x.stroke();
+  }
+  function tick(t, dt) {
+    const X = fx(), Y = fy(), k = dt / 16.7;
+    for (let i = 0; i < 4 * k; i++) if (F.length < 170) { const m = 34 + Math.random() * 34; F.push({ x: X + (Math.random() - 0.5) * 118, y: Y + 4, vx: (Math.random() - 0.5) * 0.5, vy: -1.9 - Math.random() * 2.1, r: 17 + Math.random() * 20, l: m, m }); }
+    for (const p of F) { p.vx += (X - p.x) * 0.0016 * k; p.x += p.vx * k + Math.sin(t / 170 + p.y * 0.05) * 0.5; p.y += p.vy * k; p.l -= k; } for (let i = F.length; i--;) if (F[i].l <= 0) F.splice(i, 1);
+    for (const g of G) {
+      g.a += 0.0032 * k; place(g, t);
+      if ((t > g.next || front(g)) && !g.hide) { g.hide = t; g.e.style.opacity = 0; R.push({ x: g.x, y: g.y, r: 8, l: 0.9 }); }
+      if (g.hide && t - g.hide > 620) { { let best = -1, at = g.a; for (let q = 0; q < 30; q++) { const c = { a: Math.random() * 6.283 }; if (front(c)) continue; let d = 9; for (const o of G) if (o !== g) d = Math.min(d, Math.hypot(Math.cos(o.a) - Math.cos(c.a), 0.35 * (Math.sin(o.a) - Math.sin(c.a)))); d = Math.min(d, 0.75) + Math.random() * 0.1; if (d > best) { best = d; at = c.a; } } g.a = at; } place(g, t); g.e.style.opacity = 1; R.push({ x: g.x, y: g.y, r: 8, l: 0.9 }); g.hide = 0; g.next = t + 4200 + Math.random() * 5200; g.pour = Math.random() < 0.7; }
+      if (!g.hide && g.pour && Math.random() < 0.55 * k) { const sx = g.x + (X > g.x ? 26 : -26) * (g.far ? 0.7 : 1), sy = g.y - 14, f = 34 + Math.random() * 7, tx = X + (Math.random() - 0.5) * 66, ty = Y - 34 - Math.random() * 40; Wt.push({ x: sx, y: sy, vx: (tx - sx) / f, vy: (ty - sy) / f - 0.5 * 0.16 * f, l: 1, f, w: 1.6 + Math.random() * 1.8 }); }
+    }
+    for (const p of Wt) { p.x += p.vx * k; p.y += p.vy * k; p.vy += 0.16 * k; p.f -= k; if (p.f <= 0) { p.l = 0; if (S.length < 60) S.push({ x: p.x, y: p.y, r: 6 + Math.random() * 8, l: 1, v: 0.8 + Math.random() * 0.8 }); } } for (let i = Wt.length; i--;) if (Wt[i].l <= 0) Wt.splice(i, 1);
+    for (const p of S) { p.y -= p.v * k; p.r += 0.3 * k; p.l -= 0.013 * k; } for (let i = S.length; i--;) if (S[i].l <= 0) S.splice(i, 1);
+    for (const p of R) { p.r += 2.6 * k; p.l -= 0.03 * k; } for (let i = R.length; i--;) if (R[i].l <= 0) R.splice(i, 1);
+  }
+  let last = 0; const loop = t => { if (on && W) { const dt = Math.min(50, t - (last || t)); tick(t, dt); draw(t); } last = t; requestAnimationFrame(loop); };
+  if (still) { for (let i = 0; i < 70; i++) tick(i * 16.7, 16.7); G.forEach(g => { g.e.style.opacity = 1; }); draw(1200); } else { new IntersectionObserver(e => { on = e[0].isIntersecting; if (on) size(); }).observe(stage); requestAnimationFrame(loop); }
+  // burned = 1 billion minus what the token says exists · nothing is typed in by hand
+  const M = v => v >= 1e6 ? (v / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' million' : Math.round(v).toLocaleString('en-US');
+  const show = sup => { if (!(sup > 0)) return; amount = Math.max(0, 1e9 - sup); const lit = amount >= 1e6;
+    document.getElementById('burnBig').textContent = lit ? M(amount) + ' LEV burned forever' : 'The fire is ready'; document.getElementById('burnSub').textContent = lit ? `${(amount / 1e7).toFixed(1)}% of all LEV is gone` : 'The big burn has not happened yet. This changes by itself when it does.'; };
+  const read = () => fetch('https://solana-rpc.publicnode.com', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getTokenSupply', params: ['AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc'] }) }).then(r => r.json()).then(j => show(+j.result.value.uiAmountString)).catch(() => { if (!amount) document.getElementById('burnBig').textContent = 'The guards are watching'; });
+  read(); setInterval(read, 60000);
+})();
+</script>
 </section>
 
 <section id="road">
@@ -329,14 +393,14 @@ section.pg-hide{display:none}
   <div class="grid">
     <div class="stat"><small>Total supply</small><b>1,000,000,000</b><small>No new tokens can ever be made</small></div>
     <div class="stat"><small>Trade fee</small><b>2.9%–9.9%</b><small>On every transfer; higher while the pool is shallow</small></div>
-    <div class="stat"><small>Rewards paid in</small><b>LEV</b><small>Sent to your wallet automatically</small></div>
+    <div class="stat"><small>Rewards paid in</small><b>USDC</b><small>Sent to your wallet automatically</small></div>
     <div class="stat"><small>Main pool</small><b>Raydium</b><small>LEV / SOL</small></div>
   </div>
 </section>
 
 <section id="loop">
   <h2>How it works</h2>
-  <p>Every day, Levitate collects its trading fees, sets holder rewards aside in LEV (nothing is ever sold for them), and grows its treasury. <b>Everything runs through the treasury</b>: half of its earnings stay in and compound, 25% buys LEV on the chart (spread through the day at the cheapest network-fee hours), 20% deepens the LEV pool (paired with LEV, nothing sold), and 5% is the owner's cut in USDC. The owner's tokens are never sold.</p>
+  <p>Every day, Levitate collects its trading fees, sets holder rewards aside in USDC from the treasury's earnings, and grows its treasury. <b>Everything runs through the treasury</b>: half of its earnings stay in and compound, 25% buys LEV on the chart (spread through the day at the cheapest network-fee hours), 20% deepens the LEV pool (paired with LEV, nothing sold), and 5% is the owner's cut in USDC. The owner's tokens are never sold.</p>
 </section>
 
 <section id="smart">
@@ -366,25 +430,24 @@ section.pg-hide{display:none}
   <h2>Where the fee goes</h2>
   <p>Every LEV transfer, including buys and sells, sends the current tax (see the ladder above) to the token's fee collector. Each day the fees are split:</p>
   <ul>
-    <li><b>Holder rewards share</b>: kept as LEV (never sold) and split among eligible holders, together with LEV bought with SOL from the pool's own trading fees. Rewards are saved up and paid out once 24-hour volume reaches $5,000 (or 2% of market cap, whichever is higher). The share depends on 24-hour trading volume (below).</li>
-    <li><b>Pool trading fees (4% of every trade, see <a href="#pool4">why 4%</a>)</b>: of the part that goes to the pool, 95% stays inside the LEV/SOL pool and keeps deepening it; 5% buy LEV for holder rewards. Once 24-hour volume reaches $50,000, the rewards part goes up to 10% (90% stays in the pool).<br>Why this split: the pool is the floor under the price, so almost all of the fees stay there to build it as fast as possible. The rewards part looks small at first because volume is small, but it grows with every trade: the more LEV trades, the more holders get.</li>
+    <li><b>Holder rewards</b>: paid in USDC from the treasury's earnings, not from the tax. The share depends on trading volume (<a href="#rewards">see below</a>).</li>
+    <li><b>Pool trading fees (4% of every trade, see <a href="#pool4">why 4%</a>)</b>: of the part that goes to the pool, 95% stays inside the LEV/SOL pool and keeps deepening it.<br>Why this split: the pool is the floor under the price, so almost all of the fees stay there to build it as fast as possible.</li>
     <li><b>The rest is the owner's fee share.</b> A slice grows the treasury; the rest is kept as LEV and never sold. It is not paid out to the owner. Anything the owner takes from the treasury is paid in USDC (5% of its earnings), never in LEV, and the owner never sells.</li>
   </ul>
-  <div class="note">Plainly: while volume is low, most of the tax builds the pool and treasury, not holder rewards. The holder share grows as trading volume grows.</div>
+  <div class="note">Plainly: the tax builds the pool and the treasury. Holder rewards come from what the treasury earns, once there is enough volume.</div>
 </section>
 
 <section id="rewards">
-  <h2>Holder rewards: they grow with volume</h2>
-  <p>Every day the bot looks at the last 24 hours of trading and sets the holders' share of the tax, compared with the last 7 days: busier than usual pays holders more, quieter than usual builds the pool. Payouts go out once a day at the hour Solana's network fees are lowest (the bot learns which hours are cheapest), and only while the bot holds enough SOL to send them. This adjusts automatically, forever.</p>
+  <h2>Holder rewards are paid in USDC</h2>
+  <p>Rewards are now paid in <b>USDC</b> to every qualifying holder. They come from what the treasury earns, and the share goes by trading volume (3-day average):</p>
   <table>
-    <tr><th>24-hour volume</th><th>Share of the tax to holders</th><th>Kept to build the pool and treasury</th></tr>
-    <tr><td>Under $5,000</td><td>5%</td><td>95%</td></tr>
-    <tr><td>$5,000 – $25,000</td><td>10%</td><td>90%</td></tr>
-    <tr><td>$25,000 – $100,000</td><td>15%</td><td>85%</td></tr>
-    <tr><td>$100,000 – $500,000</td><td>20%</td><td>80%</td></tr>
-    <tr><td>Over $500,000</td><td>25%</td><td>75%</td></tr>
+    <tr><th>Daily volume (3-day average)</th><th>Share of the treasury's earnings to holders</th></tr>
+    <tr><td>Under $1,000</td><td>0%</td></tr>
+    <tr><td>$1,000 – $2,500</td><td>2%</td></tr>
+    <tr><td>$2,500 – $5,000</td><td>5%</td></tr>
+    <tr><td>$5,000 and up</td><td>10% (the most it goes)</td></tr>
   </table>
-  <p class="m">Safety rule: while the LEV pool is under 15% of market cap, the holders' share is capped at 10%, so rewards never drain a thin pool.</p>
+  <p class="m">Under $1,000 there are no rewards: everything goes back into the project.</p>
   <h3>Minimum holding to qualify (by market cap)</h3>
   <table id="tierTable">
     <tr><th>Stage</th><th>Market cap</th><th>Minimum you must hold</th></tr>
@@ -407,7 +470,7 @@ section.pg-hide{display:none}
   <h3>What happens to the owner's tokens over time</h3>
   <ul>
     <li>They are <b>never sold</b>. There are no sales from the owner on the chart.</li>
-    <li>They are only ever <b>sent to contributors</b> (their LEV and bonus) or paid out as holder rewards, never sold.</li>
+    <li>They are only ever <b>sent to contributors</b> (their LEV and bonus), never sold.</li>
     <li>Buybacks and steady small buys only ever buy LEV.</li>
   </ul>
 </section>
@@ -521,12 +584,12 @@ section.pg-hide{display:none}
 
 <section id="claim">
   <h2>Rewards go straight to your wallet</h2>
-  <p>There's nothing to claim and no button to press. Once a day, the bot sends LEV rewards straight to every qualifying wallet, whenever 24-hour volume is at $5,000 (or 2% of market cap) or more.</p>
+  <p>There's nothing to claim and no button to press. Once a day, the bot sends USDC rewards straight to every qualifying wallet, whenever volume averages $1,000 a day or more over 3 days.</p>
   <p><b>Dump rule:</b> a wallet that sells 95% or more of its LEV within 24 hours (in one sell or several) loses its unpaid rewards (they go back into the rewards pile for everyone else) and any contributor bonus still owed to it. Holders who stay, get paid.</p>
   <div class="grid">
-    <div class="stat"><small>Paid in</small><b>LEV</b><small>Shows up in your wallet</small></div>
+    <div class="stat"><small>Paid in</small><b>USDC</b><small>Shows up in your wallet</small></div>
     <div class="stat"><small>Sent when you reach</small><b>$0.50</b><small>Smaller amounts carry over to the next day</small></div>
-    <div class="stat"><small>Network fees</small><b>Paid for you</b><small>Including opening your LEV account</small></div>
+    <div class="stat"><small>Network fees</small><b>Paid for you</b><small>Including opening your USDC account</small></div>
   </div>
   <p class="m">You never need to connect your wallet or sign anything to get rewards. Anyone asking you to "claim" Levitate rewards on another site is a scam.</p>
 </section>
@@ -696,7 +759,7 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
 // PAGES (owner Dec 21, 8:09 AM): the site reads as pages (tabs at the top + Back / Next) instead of one long scroll
 (function () {
   const PAGES = [
-    ['Home', ['height', 'what', 'loop', 'smart']],
+    ['Home', ['height', 'burn', 'what', 'loop', 'smart']],
     ['Liquidity pool', ['poolhealth', 'whymoves', 'pool4', 'fund']],
     ['Fees & rewards', ['fees', 'rewards', 'claim']],
     ['Treasury & buybacks', ['treasury', 'dex']],
@@ -1167,9 +1230,9 @@ li[data-bps].next{list-style:"⏳ "}li[data-bps].next::after{content:"  ← comi
     ['minimum smallest amount least deposit', 'The minimum to add to the treasury is $5 (in SOL, USDC or USDT on Solana). Smaller amounts are treated as a plain deposit.', '#fund'],
     ['tax fee rate now current percent ladder', '{TAX} The ladder: 9.9% under $10,000 market cap, 5.9% from $10,000 to $100,000, and 2.9% over $100,000 or whenever the pool is at 20% of market cap. Adding to the pool, you only ever pay the base 2.9%.', '#fees'],
     ['why tax high expensive change delay 4 days epoch', 'At a tiny market cap one big buy-and-dump can wreck the chart. The higher tax makes that unprofitable and builds the pool faster, then steps down as LEV grows. Changes are set by the bot hourly and take about 4 days to start: Solana delays every tax change by 2 epochs so buyers always see it coming. {TAX}', '#fees'],
-    ['where fee go tax used split', 'Each day the tax is split: a holders\' share (kept as LEV, never sold, paid to holders when volume allows), and the rest builds the pool and treasury. Separately, the 4% pool fee on every trade: 95% stays in the LEV/SOL pool, 5% buys LEV for holder rewards.', '#fees'],
+    ['where fee go tax used split', 'Each day the tax is put to work: it builds the pool and the treasury. Holder rewards are paid in USDC from the treasury\'s earnings. Separately, the 4% pool fee on every trade: 95% stays in the LEV/SOL pool.', '#fees'],
     ['4% pool fee raydium tier why expensive trading cost', 'The LEV/SOL pool is on Raydium\'s 4% fee tier on purpose: every trade adds 16× more to the pool than a normal 0.25% pool, a big sale leaves the pool deeper than before, and quick buy-and-dump bots lose money. Raydium sets it per pool; nobody can change it.', '#pool4'],
-    ['rewards holders earn paid how get rewards claim', 'Holders get LEV rewards sent straight to their wallet once a day (at the hour network fees are lowest), nothing to claim. Rewards are saved up and paid when 24-hour volume is at least $5,000 (or 2% of market cap). The holders\' share of the tax grows with volume, and pays more on days busier than the last week\'s average. Anyone asking you to "claim" on another site is a scam.', '#rewards'],
+    ['rewards holders earn paid how get rewards claim', 'Holder rewards are paid in USDC, sent straight to your wallet once a day, nothing to claim. They come from the treasury\'s earnings and go by 3-day average volume: 0% under $1,000 a day, 2% from $1,000, 5% from $2,500 and 10% from $5,000 up. Anyone asking you to "claim" on another site is a scam.', '#rewards'],
     ['minimum hold qualify eligible rewards how much hold', 'To qualify for rewards you hold at least: $10 of LEV under $100K market cap, $25 from $100K to $1M, $50 from $1M to $10M, and $100 above $10M. Payouts are sent once you reach $0.50; smaller amounts carry over.', '#rewards'],
     ['dump rule sell lose rewards', 'Dump rule: a wallet that sells 95% or more of its LEV within 24 hours loses its unpaid rewards (they go back to everyone else) and any contributor bonus still owed. Holders who stay get paid.', '#claim'],
     ['claim connect wallet sign scam', 'There\'s nothing to claim and you never connect your wallet or sign anything to get rewards: the bot sends them automatically. Anyone asking you to "claim" Levitate rewards on another site is a scam.', '#claim'],
@@ -1184,7 +1247,7 @@ li[data-bps].next{list-style:"⏳ "}li[data-bps].next::after{content:"  ← comi
     ['treasury what is how much worth earn', 'The treasury sits in Raydium\'s main SOL/USDC pool and earns fees around the clock, whether LEV trades or not. 85% of its earnings compound, 10% goes to LEV (pool or buying), 5% is the owner\'s cut in USDC. Right now it\'s worth {TREAS}.', '#treasury'],
     ['owner income cut paid how make money', 'The owner\'s only income is 5% of the treasury\'s earnings, paid in USDC, disclosed openly. Nothing is sold on the chart to pay it, and the owner never sells LEV.', '#treasury'],
     ['buyback buy back after sale sells', 'After sales, the bot buys LEV back with the buyback fund (half of the treasury\'s earnings in USDC). How much of each sale is bought back depends on the fund versus the day\'s sales. Buybacks only ever buy LEV. The bot also learns the best moment to buy back after a sale.', '#loop'],
-    ['bot what does bot do daily run automatic', 'The Levitate bot runs every day: it collects the tax, sets holder rewards aside in LEV, grows the treasury, adds to the LEV/SOL pool, buys back after sales, makes the hourly buys for contributors and pays bonuses. It learns from results and adjusts to slow, fast and sideways markets.', '#smart'],
+    ['bot what does bot do daily run automatic', 'The Levitate bot runs every day: it collects the tax, sets holder rewards aside in USDC when volume allows, grows the treasury, adds to the LEV/SOL pool, buys back after sales, makes the hourly buys for contributors and pays bonuses. It learns from results and adjusts to slow, fast and sideways markets.', '#smart'],
     ['learn learning smart ai adapt', 'The bot watches what happens after every move and adjusts: patient in slow markets, faster in busy ones, timing buys for dips in sideways markets, and choosing the best moment to buy back after a sale. What learning never changes: the promises on this site.', '#smart'],
     ['dexscreener listing fund enhanced info', 'Once buybacks cover all of a day\'s sales, extra money is saved for Levitate\'s DexScreener Enhanced Token Info ($299). Saved so far: {DS}.', '#dex'],
     ['stage levitate height lift off grounded orbit', 'The Levitate height rises with market cap: Grounded under $10K, Lift-off $10K+, Levitating $100K+, Soaring $1M+, Orbit $10M+. The glow grows with the pool and is "fully charged" at the 20% target.', '#height'],
