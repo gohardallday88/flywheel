@@ -281,7 +281,7 @@ section.pg-hide{display:none}
   const M = v => v >= 1e6 ? (v / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' million' : Math.round(v).toLocaleString('en-US');
   const show = sup => { if (!(sup > 0)) return; amount = Math.max(0, 1e9 - sup); const lit = amount >= 1e6;
     document.getElementById('burnBig').textContent = lit ? M(amount) + ' LEV burned forever' : 'The fire is ready'; document.getElementById('burnSub').textContent = lit ? `${(amount / 1e7).toFixed(1)}% of all LEV is gone` : 'The big burn has not happened yet. This changes by itself when it does.'; };
-  const read = () => fetch('https://solana-rpc.publicnode.com', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getTokenSupply', params: ['AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc'] }) }).then(r => r.json()).then(j => show(+j.result.value.uiAmountString)).catch(() => { if (!amount) document.getElementById('burnBig').textContent = 'The guards are watching'; });
+  const read = () => fetch('https://solana-rpc.publicnode.com', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getAccountInfo', params: ['AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc', { encoding: 'jsonParsed' }] }) }).then(r => r.json()).then(j => { const i = j.result.value.data.parsed.info; show(+i.supply / 10 ** i.decimals); }).catch(() => { if (!amount) document.getElementById('burnBig').textContent = 'The guards are watching'; });
   read(); setInterval(read, 60000);
 })();
 </script>
