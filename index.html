@@ -223,60 +223,88 @@ section.pg-hide{display:none}
   <p class="m" style="font-size:14px">Height: market cap from $100 to $10M (each line is 10×). Glow: the pool's share of market cap, full at the 20% target. <b>Every dollar added to the liquidity pool lifts Levitate higher.</b></p>
 </section>
 
-<section id="burn"><!-- owner Dec 26, 5:48 AM: blue guards around the fire · teleporting, levitating, water on the flame · nothing gets back out -->
+<section id="burn"><!-- owner Dec 26, 5:48 AM + 6:14 AM: LEV tokens burn in the fire · red guards levitate and teleport around it, watching the tokens · when the flame dies down they glow redder and brighter and light it back up -->
 <style>
-#burnStage{position:relative;isolation:isolate;height:430px;margin-top:14px;border-radius:12px;overflow:hidden;border:1px solid #1d3a4c;background:radial-gradient(ellipse 60% 55% at 50% 92%,rgba(255,120,30,.26),transparent 70%),linear-gradient(180deg,#050a10 0%,#081521 62%,#0c1a22 100%)}
+#burnStage{position:relative;isolation:isolate;height:430px;margin-top:14px;border-radius:12px;overflow:hidden;border:1px solid #4a1d18;background:radial-gradient(ellipse 62% 58% at 50% 92%,rgba(255,90,20,.24),transparent 70%),linear-gradient(180deg,#0a0506 0%,#170a0a 62%,#1f0e0b 100%)}
 #burnStage canvas{position:absolute;inset:0;width:100%;height:100%}
-#burnStage .bg1{position:absolute;width:104px;height:150px;margin:-75px 0 0 -52px;overflow:visible;filter:drop-shadow(0 0 16px rgba(70,180,255,.75));transition:opacity .45s ease;will-change:left,top}
+#burnStage .bg1{position:absolute;width:104px;height:150px;margin:-75px 0 0 -52px;overflow:visible;transition:opacity .45s ease;will-change:left,top}
 #burnStage .bg1.far{width:74px;height:107px;margin:-53px 0 0 -37px}
 @media (max-width:560px){#burnStage .bg1{width:70px;height:101px;margin:-50px 0 0 -35px}#burnStage .bg1.far{width:54px;height:78px;margin:-39px 0 0 -27px}}
-#burnNum{position:absolute;left:0;right:0;top:16px;text-align:center;pointer-events:none;padding:0 14px}
+#burnNum{position:absolute;left:0;right:0;top:16px;text-align:center;pointer-events:none;padding:0 14px;z-index:3}
 #burnNum b{display:block;font-size:clamp(24px,5.4vw,38px);line-height:1.15;color:#ffd9a8;text-shadow:0 0 22px rgba(255,130,40,.55);font-variant-numeric:tabular-nums}
-#burnNum span{font-size:14px;color:#a9c6d8}
+#burnNum span{font-size:14px;color:#dcb9ae}
 </style>
   <h2>The burn</h2>
-  <p id="burnText">LEV sent into the fire is destroyed for good. The guards keep watch so nothing ever comes back out.</p>
-  <div id="burnStage" role="img" aria-label="Blue hooded guards levitate around a fire and throw water on it"><canvas id="burnFx"></canvas><div id="burnNum"><b id="burnBig">reading the supply…</b><span id="burnSub"></span></div></div>
+  <p id="burnText"><b>The tokens in this fire are burned LEV, and burned means gone forever.</b> Nobody can get them back, sell them or use them again, and no new LEV can ever be made. Every burn leaves less LEV in the world.</p>
+  <p>The guards make sure they never come back. They watch the tokens burn, and when the flame starts to die, they glow brighter and light it back up.</p>
+  <div id="burnStage" role="img" aria-label="Hooded guards glowing red levitate around a fire where LEV tokens burn. When the flame dies down they glow brighter and light it back up."><canvas id="burnFx"></canvas><div id="burnNum"><b id="burnBig">reading the supply…</b><span id="burnSub"></span></div></div>
   <p class="m" style="font-size:14px">This number comes from the token itself: 1,000,000,000 LEV were made, no more can ever be made, and whatever is missing from the supply was burned. <a href="https://solscan.io/token/AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc" target="_blank" rel="noopener">Check the supply on Solscan</a></p>
 <script>
 (() => {
   const stage = document.getElementById('burnStage'), cv = document.getElementById('burnFx'), x = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // the page's own figure, copied once in blue (his colors live in shared gradients, so the copy gets its own)
-  const defs = document.getElementById('lvFig').parentNode, blue = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); blue.setAttribute('width', 0); blue.setAttribute('height', 0); blue.style.position = 'absolute'; blue.setAttribute('aria-hidden', 'true');
-  blue.innerHTML = defs.innerHTML.replace(/var\(--lg,\s*#39ff88\)|var\(--lg\)/g, '#3aa8ff').replace(/var\(--lt,\s*#c8ffe0\)|var\(--lt\)/g, '#d2efff').replace(/id="lv/g, 'id="bw').replace(/#lv(?=[a-zA-Z0-9]+[)"'])/g, '#bw'); document.body.appendChild(blue);
+  // the page's own figure, copied once in red (his colors live in shared gradients, so the copy gets its own)
+  const defs = document.getElementById('lvFig').parentNode, red = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); red.setAttribute('width', 0); red.setAttribute('height', 0); red.style.position = 'absolute'; red.setAttribute('aria-hidden', 'true');
+  red.innerHTML = defs.innerHTML.replace(/var\(--lg,\s*#39ff88\)|var\(--lg\)/g, 'var(--rg,#e23020)').replace(/var\(--lt,\s*#c8ffe0\)|var\(--lt\)/g, 'var(--rt,#ff9c86)').replace(/id="lv/g, 'id="bw').replace(/#lv(?=[a-zA-Z0-9]+[)"'])/g, '#bw'); document.body.appendChild(red);
   let W = 0, H = 0, on = true, amount = 0; const D = Math.min(2, devicePixelRatio || 1), size = () => { W = stage.clientWidth; H = stage.clientHeight; cv.width = W * D; cv.height = H * D; }; size(); addEventListener('resize', size);
-  const n = innerWidth < 560 ? 3 : 4, G = []; for (let i = 0; i < n; i++) { const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); e.setAttribute('viewBox', '200 70 624 900'); e.setAttribute('class', 'bg1'); e.innerHTML = '<use href="#bwFig"/>'; for (const q of ['pray', 'up', 'open', 'wave']) e.style.setProperty('--pose-' + q, q === 'open' ? 'inline' : 'none'); e.style.setProperty('--eye', '#d2efff'); e.style.setProperty('--eyeo', '1'); stage.appendChild(e); G.push({ e, a: [0.4, 3.0, 4.1, 5.3][i], off: i * 1.7, next: 2500 + i * 1900, hide: 0, pour: i % 2 === 0 }); }
-  const fx = () => W / 2, fy = () => H - 74, F = [], Wt = [], S = [], R = [];
-  const place = (g, t) => { const rx = Math.min(W * 0.37, 300), c = Math.cos(g.a), s = Math.sin(g.a); g.x = fx() + c * rx; g.y = H * 0.56 + s * 46 + Math.sin(t / 900 + g.off) * 9; g.far = s < -0.25; g.e.style.left = g.x + 'px'; g.e.style.top = g.y + 'px'; g.e.classList.toggle('far', g.far); g.e.style.zIndex = g.far ? -1 : 2; };
+  const n = innerWidth < 560 ? 3 : 4, G = []; for (let i = 0; i < n; i++) { const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); e.setAttribute('viewBox', '200 70 624 900'); e.setAttribute('class', 'bg1'); e.innerHTML = '<use href="#bwFig"/>'; e.style.setProperty('--eyeo', '1'); stage.appendChild(e); G.push({ e, a: [0.4, 3.0, 4.1, 5.3][i], off: i * 1.7, next: 2500 + i * 1900, hide: 0 }); }
+  const fx = () => W / 2, fy = () => H - 74, F = [], S = [], R = [], E = [], C = [];
+  // flame: 1 = full, 0 = nearly out · heat: how hard the guards glow
+  let flame = 1, heat = 0, mode = 'burn', until = 5200, shown = -1;
+  const mix = (a, b, k) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * k)) + ')';
+  function mood() { const q = Math.round(heat * 6) / 6; if (q === shown) return; shown = q; const g = mix([205, 38, 26], [255, 52, 22], q), t = mix([255, 140, 118], [255, 236, 214], q);
+    for (const el of [red, ...G.map(o => o.e)]) { el.style.setProperty('--rg', g); el.style.setProperty('--rt', t); }
+    for (const o of G) { o.e.style.setProperty('--eye', mix([255, 70, 45], [255, 250, 235], q)); o.e.style.setProperty('--eyef', `drop-shadow(0 0 ${(6 + 16 * q).toFixed(0)}px #ff2a10)`); o.e.style.filter = `drop-shadow(0 0 ${(9 + 17 * q).toFixed(0)}px rgba(255,${(40 + 25 * q).toFixed(0)},20,${(0.5 + 0.5 * q).toFixed(2)})) brightness(${(1 + 0.45 * q).toFixed(2)})`; for (const k of ['pray', 'up', 'open', 'wave']) o.e.style.setProperty('--pose-' + k, k === (q > 0.45 ? 'up' : 'open') ? 'inline' : 'none'); } }
+  const place = (g, t) => { const rx = Math.min(W * (W < 420 ? 0.34 : 0.37), 300), c = Math.cos(g.a), s = Math.sin(g.a); g.x = fx() + c * rx; g.y = H * 0.56 + s * 46 + Math.sin(t / 900 + g.off) * 9; g.far = s < -0.25; g.e.style.left = g.x + 'px'; g.e.style.top = g.y + 'px'; g.e.classList.toggle('far', g.far); g.e.style.zIndex = g.far ? -1 : 2; };
   const front = g => Math.sin(g.a) > 0 && Math.abs(Math.cos(g.a)) < 0.62; // never stands in front of the fire: he teleports to the other side instead
+  // a LEV coin · burn 0 = whole, 1 = black with glowing edges
+  function coin(cx, cy, r, sq, rot, burn, al) {
+    x.save(); x.globalAlpha = al; x.translate(cx, cy); x.rotate(rot); x.scale(1, sq);
+    const f = x.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r), c = (a, b) => mix(a, b, burn); f.addColorStop(0, c([190, 255, 205], [120, 52, 22])); f.addColorStop(0.7, c([76, 194, 90], [52, 20, 12])); f.addColorStop(1, c([32, 110, 48], [24, 10, 8]));
+    x.fillStyle = f; x.beginPath(); x.arc(0, 0, r, 0, 6.283); x.fill(); x.lineWidth = Math.max(1.2, r * 0.13); x.strokeStyle = burn > 0.15 ? `rgba(255,${Math.round(190 - 100 * burn)},60,.95)` : '#c8ffd4'; x.stroke();
+    x.strokeStyle = burn > 0.5 ? '#ff8a3c' : '#0a1a0e'; x.lineWidth = r * 0.17; x.beginPath(); for (let i = 0; i <= 28; i++) { const a = i / 28 * 6.283, d = 1 + Math.sin(a) ** 2, px = r * 0.62 * Math.cos(a) / d, py = r * 0.72 * Math.sin(a) * Math.cos(a) / d; i ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke(); x.restore();
+  }
+  const PILE = []; { let q = 7; const rn = () => (q = (q * 16807) % 2147483647) / 2147483647; for (let row = 0; row < 3; row++) for (let i = 0; i < 7 - row * 2; i++) PILE.push({ x: (i - (6 - row * 2) / 2) * 23 + (rn() - 0.5) * 7, y: -2 - row * 11 + (rn() - 0.5) * 4, r: 13 + rn() * 2, sq: 0.55 + rn() * 0.3, rot: (rn() - 0.5) * 0.9, b: 0.35 + rn() * 0.5, o: rn() * 6 }); }
   function draw(t) {
-    x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H); const X = fx(), Y = fy();
-    let g = x.createRadialGradient(X, Y - 40, 10, X, Y - 40, 190); g.addColorStop(0, `rgba(255,150,50,${0.30 + 0.05 * Math.sin(t / 130)})`); g.addColorStop(1, 'rgba(255,90,20,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H); const X = fx(), Y = fy(), lit = 0.25 + 0.75 * flame;
+    let g = x.createRadialGradient(X, Y - 40, 10, X, Y - 40, 200); g.addColorStop(0, `rgba(255,120,40,${(0.32 * lit + 0.04 * Math.sin(t / 130)).toFixed(3)})`); g.addColorStop(1, 'rgba(255,70,20,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    // the guards' red light: soft while they watch, strong while they light the fire again
+    for (const o of G) { if (o.hide) continue; const r = (o.far ? 62 : 88) * (1 + 0.55 * heat) * (W < 420 ? 0.7 : 1); g = x.createRadialGradient(o.x, o.y, 4, o.x, o.y, r); g.addColorStop(0, `rgba(255,40,20,${(0.2 + 0.42 * heat).toFixed(2)})`); g.addColorStop(1, 'rgba(255,20,10,0)'); x.fillStyle = g; x.beginPath(); x.arc(o.x, o.y, r, 0, 6.283); x.fill();
+      if (heat > 0.08) { const hy = o.y - (o.far ? 26 : 38) * (W < 420 ? 0.7 : 1), ty = Y - 14, dx = X - o.x, dy = ty - hy, L = Math.hypot(dx, dy) || 1, nx = -dy / L * 24, ny = dx / L * 24; g = x.createLinearGradient(o.x, hy, X, ty); g.addColorStop(0, `rgba(255,60,30,${(0.5 * heat).toFixed(2)})`); g.addColorStop(1, `rgba(255,120,40,${(0.16 * heat).toFixed(2)})`); x.fillStyle = g; x.beginPath(); x.moveTo(o.x, hy); x.lineTo(X + nx, ty + ny); x.lineTo(X - nx, ty - ny); x.closePath(); x.fill(); } }
+    // the bowl (back), the tokens, the fire over them, the bowl (front)
+    x.fillStyle = '#2b1409'; x.beginPath(); x.ellipse(X, Y + 4, 96, 13, 0, 0, 6.283); x.fill();
+    for (const c of PILE) coin(X + c.x, Y + c.y, c.r, c.sq, c.rot, Math.min(1, c.b + 0.12 * Math.sin(t / 420 + c.o)), 1);
+    for (const c of C) coin(c.x, c.y, c.r * (1 - 0.45 * c.b), Math.max(0.18, Math.abs(Math.cos(c.sp))), c.rot, c.b, Math.min(1, (1 - c.b) * 3));
     x.globalCompositeOperation = 'lighter';
-    for (const p of F) { const k = p.l / p.m, r = p.r * (0.35 + 0.65 * k), c = k > 0.66 ? '255,226,150' : k > 0.33 ? '255,140,40' : '214,58,20'; const q = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, r); q.addColorStop(0, `rgba(${c},${(0.5 * k).toFixed(3)})`); q.addColorStop(1, `rgba(${c},0)`); x.fillStyle = q; x.beginPath(); x.arc(p.x, p.y, r, 0, 6.283); x.fill(); }
+    for (const p of F) { const k = p.l / p.m, r = p.r * (0.35 + 0.65 * k), c = k > 0.66 ? '255,214,120' : k > 0.33 ? '255,120,30' : '214,44,16'; const q = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, r); q.addColorStop(0, `rgba(${c},${(0.3 * k).toFixed(3)})`); q.addColorStop(1, `rgba(${c},0)`); x.fillStyle = q; x.beginPath(); x.arc(p.x, p.y, r, 0, 6.283); x.fill(); }
+    for (const p of E) { x.fillStyle = `rgba(255,${p.g},50,${Math.min(1, p.l * 1.5).toFixed(2)})`; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill(); }
     x.globalCompositeOperation = 'source-over';
-    for (const p of S) { x.fillStyle = `rgba(205,228,240,${(0.13 * p.l).toFixed(3)})`; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill(); }
-    x.lineCap = 'round'; for (const p of Wt) { x.strokeStyle = `rgba(120,205,255,${(0.85 * Math.min(1, p.l * 2)).toFixed(2)})`; x.lineWidth = p.w; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(p.x - p.vx * 2.4, p.y - p.vy * 2.4); x.stroke(); }
-    for (const p of R) { x.strokeStyle = `rgba(110,200,255,${p.l.toFixed(2)})`; x.lineWidth = 2; x.beginPath(); x.ellipse(p.x, p.y, p.r, p.r * 1.25, 0, 0, 6.283); x.stroke(); }
-    // the stone bowl
-    x.fillStyle = '#161d22'; x.beginPath(); x.moveTo(X - 96, Y + 4); x.quadraticCurveTo(X - 74, Y + 56, X - 30, Y + 62); x.lineTo(X + 30, Y + 62); x.quadraticCurveTo(X + 74, Y + 56, X + 96, Y + 4); x.closePath(); x.fill(); x.strokeStyle = 'rgba(255,150,60,.55)'; x.lineWidth = 3; x.beginPath(); x.ellipse(X, Y + 4, 96, 13, 0, 0, 6.283); x.fillStyle = '#2b1409'; x.fill(); x.stroke();
+    for (const p of S) { x.fillStyle = `rgba(150,130,125,${(0.12 * p.l).toFixed(3)})`; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill(); }
+    for (const p of R) { x.strokeStyle = `rgba(255,70,40,${Math.max(0, p.l).toFixed(2)})`; x.lineWidth = 2; x.beginPath(); x.ellipse(p.x, p.y, p.r, p.r * 1.25, 0, 0, 6.283); x.stroke(); }
+    x.fillStyle = '#1c1414'; x.beginPath(); x.moveTo(X - 96, Y + 4); x.quadraticCurveTo(X, Y + 30, X + 96, Y + 4); x.quadraticCurveTo(X + 74, Y + 56, X + 30, Y + 62); x.lineTo(X - 30, Y + 62); x.quadraticCurveTo(X - 74, Y + 56, X - 96, Y + 4); x.closePath(); x.fill(); x.strokeStyle = `rgba(255,120,50,${(0.35 + 0.4 * flame).toFixed(2)})`; x.lineWidth = 3; x.beginPath(); x.moveTo(X - 96, Y + 4); x.quadraticCurveTo(X, Y + 30, X + 96, Y + 4); x.stroke();
   }
   function tick(t, dt) {
-    const X = fx(), Y = fy(), k = dt / 16.7;
-    for (let i = 0; i < 4 * k; i++) if (F.length < 170) { const m = 34 + Math.random() * 34; F.push({ x: X + (Math.random() - 0.5) * 118, y: Y + 4, vx: (Math.random() - 0.5) * 0.5, vy: -1.9 - Math.random() * 2.1, r: 17 + Math.random() * 20, l: m, m }); }
+    const X = fx(), Y = fy(), k = dt / 16.7, go = (v, to, s) => v + (to - v) * Math.min(1, s * k);
+    // burn -> the flame sinks -> the guards glow and light it back up -> burn
+    if (t > until) { if (mode === 'burn') { mode = 'sink'; until = t + 3000; } else if (mode === 'sink') { mode = 'light'; until = t + 2600; } else { mode = 'burn'; until = t + 5000 + Math.random() * 3500; } }
+    flame = mode === 'sink' ? go(flame, 0.06, 0.02) : mode === 'light' ? go(flame, until - t < 1700 ? 1.25 : 0.1, 0.05) : go(flame, 1, 0.03);
+    heat = mode === 'light' ? go(heat, 1, 0.06) : mode === 'sink' ? go(heat, 0.45, 0.012) : go(heat, 0.1, 0.025); mood();
+    for (let i = 0; i < 5 * k; i++) if (F.length < 190 && Math.random() < 0.12 + 0.88 * flame) { const m = (22 + Math.random() * 38) * (0.45 + 0.55 * flame); F.push({ x: X + (Math.random() - 0.5) * 128, y: Y - 2 - Math.random() * 14, vx: (Math.random() - 0.5) * 0.5, vy: (-1.7 - Math.random() * 2.1) * (0.4 + 0.6 * flame), r: (15 + Math.random() * 19) * (0.5 + 0.5 * flame), l: m, m }); }
     for (const p of F) { p.vx += (X - p.x) * 0.0016 * k; p.x += p.vx * k + Math.sin(t / 170 + p.y * 0.05) * 0.5; p.y += p.vy * k; p.l -= k; } for (let i = F.length; i--;) if (F[i].l <= 0) F.splice(i, 1);
+    // tokens lift off the pile, char and turn to embers inside the flame: none of them ever gets out
+    if (C.length < 5 && Math.random() < 0.03 * k * flame) C.push({ x: X + (Math.random() - 0.5) * 90, y: Y - 22, vy: -0.5 - Math.random() * 0.5, r: 11 + Math.random() * 4, sp: Math.random() * 6, rot: Math.random() * 1.2 - 0.6, b: 0.05, v: 0.007 + Math.random() * 0.005 });
+    for (const c of C) { c.y += c.vy * k; c.x += (X - c.x) * 0.006 * k; c.sp += 0.05 * k; c.b += c.v * k; if (Math.random() < c.b * 0.5) E.push({ x: c.x + (Math.random() - 0.5) * c.r, y: c.y, vx: (Math.random() - 0.5) * 0.9, vy: -0.5 - Math.random(), r: 0.8 + Math.random() * 1.6, l: 0.8, g: 90 + Math.random() * 110 | 0 }); } for (let i = C.length; i--;) if (C[i].b >= 1) C.splice(i, 1);
+    if (Math.random() < 0.25 * k * flame) E.push({ x: X + (Math.random() - 0.5) * 100, y: Y - 30, vx: (Math.random() - 0.5) * 0.8, vy: -1 - Math.random() * 1.6, r: 0.8 + Math.random() * 1.4, l: 1, g: 110 + Math.random() * 100 | 0 });
+    for (const p of E) { p.x += p.vx * k; p.y += p.vy * k; p.l -= 0.016 * k; } for (let i = E.length; i--;) if (E[i].l <= 0) E.splice(i, 1);
+    if (flame < 0.5 && Math.random() < 0.2 * k) S.push({ x: X + (Math.random() - 0.5) * 60, y: Y - 26, r: 6 + Math.random() * 8, l: 1, v: 0.7 + Math.random() * 0.6 }); for (const p of S) { p.y -= p.v * k; p.r += 0.25 * k; p.l -= 0.011 * k; } for (let i = S.length; i--;) if (S[i].l <= 0) S.splice(i, 1);
     for (const g of G) {
       g.a += 0.0032 * k; place(g, t);
-      if ((t > g.next || front(g)) && !g.hide) { g.hide = t; g.e.style.opacity = 0; R.push({ x: g.x, y: g.y, r: 8, l: 0.9 }); }
-      if (g.hide && t - g.hide > 620) { { let best = -1, at = g.a; for (let q = 0; q < 30; q++) { const c = { a: Math.random() * 6.283 }; if (front(c)) continue; let d = 9; for (const o of G) if (o !== g) d = Math.min(d, Math.hypot(Math.cos(o.a) - Math.cos(c.a), 0.35 * (Math.sin(o.a) - Math.sin(c.a)))); d = Math.min(d, 0.75) + Math.random() * 0.1; if (d > best) { best = d; at = c.a; } } g.a = at; } place(g, t); g.e.style.opacity = 1; R.push({ x: g.x, y: g.y, r: 8, l: 0.9 }); g.hide = 0; g.next = t + 4200 + Math.random() * 5200; g.pour = Math.random() < 0.7; }
-      if (!g.hide && g.pour && Math.random() < 0.55 * k) { const sx = g.x + (X > g.x ? 26 : -26) * (g.far ? 0.7 : 1), sy = g.y - 14, f = 34 + Math.random() * 7, tx = X + (Math.random() - 0.5) * 66, ty = Y - 34 - Math.random() * 40; Wt.push({ x: sx, y: sy, vx: (tx - sx) / f, vy: (ty - sy) / f - 0.5 * 0.16 * f, l: 1, f, w: 1.6 + Math.random() * 1.8 }); }
+      if (((t > g.next && mode === 'burn') || front(g)) && !g.hide) { g.hide = t; g.e.style.opacity = 0; R.push({ x: g.x, y: g.y, r: 8, l: 0.9 }); }
+      if (g.hide && t - g.hide > 620) { let best = -1, at = g.a; for (let q = 0; q < 30; q++) { const c = { a: Math.random() * 6.283 }; if (front(c)) continue; let d = 9; for (const o of G) if (o !== g) d = Math.min(d, Math.hypot(Math.cos(o.a) - Math.cos(c.a), 0.35 * (Math.sin(o.a) - Math.sin(c.a)))); d = Math.min(d, 0.75) + Math.random() * 0.1; if (d > best) { best = d; at = c.a; } } g.a = at; place(g, t); g.e.style.opacity = 1; R.push({ x: g.x, y: g.y, r: 8, l: 0.9 }); g.hide = 0; g.next = t + 4200 + Math.random() * 5200; }
     }
-    for (const p of Wt) { p.x += p.vx * k; p.y += p.vy * k; p.vy += 0.16 * k; p.f -= k; if (p.f <= 0) { p.l = 0; if (S.length < 60) S.push({ x: p.x, y: p.y, r: 6 + Math.random() * 8, l: 1, v: 0.8 + Math.random() * 0.8 }); } } for (let i = Wt.length; i--;) if (Wt[i].l <= 0) Wt.splice(i, 1);
-    for (const p of S) { p.y -= p.v * k; p.r += 0.3 * k; p.l -= 0.013 * k; } for (let i = S.length; i--;) if (S[i].l <= 0) S.splice(i, 1);
     for (const p of R) { p.r += 2.6 * k; p.l -= 0.03 * k; } for (let i = R.length; i--;) if (R[i].l <= 0) R.splice(i, 1);
   }
-  let last = 0; const loop = t => { if (on && W) { const dt = Math.min(50, t - (last || t)); tick(t, dt); draw(t); } last = t; requestAnimationFrame(loop); };
-  if (still) { for (let i = 0; i < 70; i++) tick(i * 16.7, 16.7); G.forEach(g => { g.e.style.opacity = 1; }); draw(1200); } else { new IntersectionObserver(e => { on = e[0].isIntersecting; if (on) size(); }).observe(stage); requestAnimationFrame(loop); }
+  let clock = 0, last = 0; const loop = t => { const dt = Math.min(50, t - (last || t)); last = t; if (on && W) { clock += dt; tick(clock, dt); draw(clock); } requestAnimationFrame(loop); };
+  if (still) { for (let i = 0; i < 90; i++) tick(i * 16.7, 16.7); G.forEach(g => { g.e.style.opacity = 1; g.hide = 0; }); draw(1500); } else { new IntersectionObserver(e => { on = e[0].isIntersecting; if (on) size(); }).observe(stage); requestAnimationFrame(loop); }
   // burned = 1 billion minus what the token says exists · nothing is typed in by hand
   const M = v => v >= 1e6 ? (v / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' million' : Math.round(v).toLocaleString('en-US');
   const show = sup => { if (!(sup > 0)) return; amount = Math.max(0, 1e9 - sup); const lit = amount >= 1e6;
