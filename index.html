@@ -183,25 +183,25 @@ section.pg-hide{display:none}
     <a href="https://t.me/Levitate_Chat" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:#fff;margin:4px;background:#1b7fb0">💬 Telegram chat</a>
     <a href="https://x.com/HiighMr" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:#fff;margin:4px;background:#000;border:1px solid #444">𝕏 Follow on X</a>
   </div>
-  <div class="tag"><b>Every dollar added to the treasury lifts Levitate higher.</b></div>
+  <div class="tag"><b>Buy through the treasury: 2.9% tax instead of up to 9%.</b></div>
   <div class="m" style="font-size:18px;margin:-12px 0 20px">Quiet day on the chart? The treasury keeps earning and buying LEV every day, slow and steady. <span id="pulse" title="Live: the bars are trading volume (white = flat, green = price up, red = price down) for the last 5 min, 1 hour, 6 hours and 24 hours · the figure glows with the buys and the liquidity pool"><svg class="pfig" viewBox="200 70 624 900" aria-hidden="true"><use href="#lvFig"/></svg><span class="pbars"><i></i><i></i><i></i><i></i></span></span></div>
   <div style="text-align:left;max-width:640px;margin:0 auto 18px">
-    <p style="margin:6px 0"><b>1. To BUY LEV on the chart</b>: paste this token contract into your wallet or exchange and press Buy. Never send SOL to it.</p>
-    <div class="ca"><span>Main Contract:&nbsp;</span><span id="caText">(set after launch)</span><button class="sec" id="copyCa" type="button">Copy</button></div>
-    <p style="margin:14px 0 6px"><b>2. To ADD TO THE TREASURY</b> (the better way in): send SOL, USDC or USDT ($5 or more, from your own wallet) to this Treasury Wallet. You still get LEV for it, <b>with cheaper taxes</b> (only the base 2.9%, while a chart buy pays the full tax), and <b>all of your money grows the treasury</b>, the engine that runs Levitate: it earns every day and turns those earnings into LEV buys on the chart. Your LEV is sent to you in steady parts over 24 hours.</p>
+    <p style="margin:6px 0"><b>1. Buy through the treasury (lower tax)</b>: send SOL, USDC or USDT ($5 or more, from your own wallet) to the Treasury Wallet. The bot buys LEV on the chart with all of it over about 24 hours and the LEV goes straight to your wallet. <b>You never pay more than 2.9% token tax</b>, even while the chart tax is 9%.</p>
     <div class="ca"><span>Treasury Wallet: AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU</span><button class="sec" id="copyOpsTop" type="button">Copy</button></div>
-    <p class="m" style="margin:8px 0 0">Two different addresses, two different routes in. Buying on the chart: all your LEV right away, at the current tax. Adding to the treasury: LEV every hour for 24 hours, a 60-day bonus, and only the base 2.9% tax.</p>
+    <p style="margin:14px 0 6px"><b>2. Buy on the chart (right away, full tax)</b>: paste this token contract into your wallet or exchange and press Buy. Never send SOL to it.</p>
+    <div class="ca"><span>Main Contract:&nbsp;</span><span id="caText">(set after launch)</span><button class="sec" id="copyCa" type="button">Copy</button></div>
+    <p class="m" style="margin:8px 0 0">Two different addresses, two ways in. Through the treasury: your LEV over about 24 hours, never more than 2.9% tax. On the chart: all your LEV right away, at the current tax. Both pay the 10% pool fee. <a href="#fund">Compare the two</a></p>
   </div>
   <div id="askBox" style="text-align:left;max-width:640px;margin:0 auto 22px;border:1px solid var(--g);border-radius:14px;padding:14px 16px;background:rgba(16,48,26,.55)">
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-      <div style="flex:1 1 260px"><b style="font-size:18px">💬 Have a question? Ask the Levitate bot</b><div class="m" style="font-size:14px">Answers in seconds about how Levitate works, the tax, adding to the treasury, rewards and the live numbers.</div></div>
+      <div style="flex:1 1 260px"><b style="font-size:18px">💬 Have a question? Ask the Levitate bot</b><div class="m" style="font-size:14px">Answers in seconds about how Levitate works, the tax, buying through the treasury, rewards and the live numbers.</div></div>
       <a id="askBtn" class="btn" href="#" target="_blank" rel="noopener" style="background:var(--g);color:#0A0E0B;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none">Ask now</a>
     </div>
     <div id="qaList" style="margin-top:10px"></div>
   </div>
   <nav>
     <a href="#height">Levitate height</a><a href="#burn">The burn</a><a href="#poolhealth">Pool health</a><a href="#whymoves">Why the price swings</a><a href="#what">What it is</a><a href="#loop">How it works</a><a href="#fees">Fees</a><a href="#rewards">Rewards</a>
-    <a href="#supply">Supply</a><a href="#locked">What's locked</a><a href="#pool4">Why a 10% pool fee</a><a href="#treasury">Treasury</a><a href="#fund">Add to the treasury</a><a href="#live">Live</a><a href="#dex">DexScreener fund</a><a href="#claim">Payouts</a>
+    <a href="#supply">Supply</a><a href="#locked">What's locked</a><a href="#pool4">Why a 10% pool fee</a><a href="#treasury">Treasury</a><a href="#fund">Lower-tax buys</a><a href="#live">Live</a><a href="#dex">DexScreener fund</a><a href="#claim">Payouts</a>
   </nav>
 </header>
 
@@ -386,7 +386,7 @@ section.pg-hide{display:none}
   </div>
   <!-- owner Dec 23, 1:48 PM: the treasury goal · at ~$2,500 the treasury's own earnings pay for at least one LEV buy every day -->
   <h3 style="margin-top:26px">Goal: a buy on the chart every day, no matter what</h3>
-  <p>The treasury sits in dollars, in Raydium's USDC/USDT pool, so it earns fees even on days nobody trades LEV, and SOL going up or down doesn't touch it. Once the treasury reaches <b>$2,500</b>, those earnings alone can pay for <b>a LEV buy on the chart every single day</b>. Everything added to the treasury gets it there faster.</p>
+  <p>The treasury sits in dollars, in Raydium's USDC/USDT pool, so it earns fees even on days nobody trades LEV, and SOL going up or down doesn't touch it. Once the treasury reaches <b>$2,500</b>, those earnings alone can pay for <b>a LEV buy on the chart every single day</b>.</p>
   <div class="ph" id="goalBox">
     <div class="big" id="goalPct">…</div>
     <div class="m" id="goalState">checking…</div>
@@ -398,7 +398,7 @@ section.pg-hide{display:none}
 <section id="whymoves">
   <h2>Why buys and sells move the price so much right now</h2>
   <p>LEV's price comes from the LEV/USDC pool: the ratio of USDC to LEV inside it. Every buy puts USDC in and takes LEV out; every sell does the opposite. <b>How far one trade moves the price depends on how big the trade is compared to the pool.</b></p>
-  <p>Right now the pool is still small next to the market cap (see the Pool health page). So a $50 trade is a big piece of the pool, and the price jumps up or drops down a lot. That's why the chart swings hard on fairly small buys and sells.</p>
+  <p>The pool is healthy next to the market cap now, but LEV is still a small token. A $50 trade is a real piece of the pool, so it moves the price more than it would on a big coin.</p>
   <h3>What a trade does today vs. when the pool is built</h3>
   <table id="wmTable">
     <tr><th>Trade</th><th>Pool today</th><th>Pool at 15% target</th><th>Pool at 20% target</th></tr>
@@ -411,7 +411,7 @@ section.pg-hide{display:none}
     <li><b>The hourly buys happen in it:</b> the money spent on them goes right back into the pool.</li>
     <li><b>So over time, each trade moves the price less.</b> Big sells stop crashing the chart, and the floor under the price gets stronger.</li>
   </ul>
-  <div class="note">On its own the pool fills slowly, from trading fees. <b>The treasury is what speeds everything up</b>: every contribution goes into the treasury, which earns around the clock and keeps buying LEV on the chart. The bigger the treasury, the bigger those buys, every day.</div>
+  <div class="note">On its own the pool fills slowly, from trading fees. <b>Trading volume is what speeds it up</b>: every trade pays 10%, and four fifths of that stays in the pool. The hourly buys get bigger with volume too.</div>
 </section>
 
 <section id="what">
@@ -440,7 +440,7 @@ section.pg-hide{display:none}
     <li><b>After a sale.</b> It learns the best moment to buy back: right away, or after the selling has settled, depending on what held the price up better before.</li>
   </ul>
   <p>It checks its own results all the time: what worked gets used more, what didn't gets used less. The longer it runs, the better it fits the market Levitate is actually in.</p>
-  <p class="m"><b>What learning never changes:</b> the promises on this site. The base tax for contributors, the pool target, the 24-hour spread of contributor buys, the 60-day bonus, the owner's cap and the rule that the Treasury Wallet never sells all stay exactly as written. The learning only makes the bot better at carrying them out.</p>
+  <p class="m"><b>What learning never changes:</b> the promises on this site. The 2.9% most you pay through the treasury, the pool target, the 24-hour spread of buys through the treasury, the owner's cap and the rule that the Treasury Wallet never sells all stay exactly as written. The learning only makes the bot better at carrying them out.</p>
 </section>
 
 <section id="fees">
@@ -455,8 +455,11 @@ section.pg-hide{display:none}
     <li data-bps="0"><b>From $10,000 a day:</b> 0%, no tax</li>
   </ul>
   <div class="note" id="taxNow">Reading the tax from the token…</div>
-  <p><b>Why:</b> when little is trading, one big buy-and-dump can wreck the chart for everyone, and a higher tax makes that a losing trade. When a lot is trading, the pool's own fees carry the project and the tax isn't needed. If volume drops again, the tax goes back up. The bot checks every hour; each change takes about 4 days to take effect on Solana, so everybody can see it coming.</p>
-  <p><b>Two ways in:</b> if you want all your LEV up front, buy it on the chart and pay the current tax. Or <a href="#fund">add to the treasury</a>: you only ever pay the base 2.9% (the bot covers the difference), your SOL grows the treasury, and you get your LEV over 24 hours plus a 60-day bonus.</p>
+  <h3>Why the tax starts at 9%</h3>
+  <p><b>Volume decides the tax.</b> While trading is quiet, the pool earns very little from fees and a single buy-and-dump can hurt every holder. The 9% rate protects the chart during that stage: it makes quick flips a losing trade, and the LEV it collects is burned, which makes the supply smaller.</p>
+  <p><b>As volume grows, the tax comes down.</b> More trading means more pool fees, so the project needs the tax less and less. At $10,000 a day the pool's own fees carry it and the tax is 0%. If volume falls, the tax goes back up to protect the chart again.</p>
+  <p><b>You don't have to pay 9%.</b> <a href="#fund">Buy through the treasury</a> and you never pay more than 2.9%, whatever the rate on the chart is.</p>
+  <p class="m">The bot checks every hour. Each change takes about 4 days to take effect on Solana, so everybody can see it coming.</p>
   <h2>Where the fee goes</h2>
   <p>Every LEV transfer, including buys and sells, sends the current tax (see the ladder above) to the token's fee collector. The bot collects that LEV and <b>burns it</b>, so the tax makes the supply smaller. Other money in the project works like this:</p>
   <ul>
@@ -489,20 +492,10 @@ section.pg-hide{display:none}
   </section>
 
 <section id="supply">
-  <h2>Supply and why the owner holds most of it</h2>
-  <p>Out of 1 billion LEV, the split at launch is:</p>
-  <div class="grid">
-    <div class="stat"><small>Starting pool at launch (LEV/SOL)</small><b>7.5%</b><small>75,000,000 LEV</small></div>
-    <div class="stat"><small>Owner / Treasury Wallet</small><b>~92.5%</b><small>Never sold · used to build the pool</small></div>
-  </div>
-  <p><b>Why the wallet holds so much:</b> the owner's LEV pays everyone who adds to the treasury: their LEV over 24 hours and the 60-day thank-you bonus. All the SOL they send goes into the treasury, which keeps buying LEV on the chart. Holding a large share is what lets the project send that LEV without ever selling.</p>
-  <p class="m"><b>The Treasury Wallet can't sell.</b> The bot that runs it is built with a block on every LEV sale: if anything ever tries to sell LEV from that wallet, the bot refuses it. It only buys LEV and pairs LEV with USDC in the pool. So the LEV sitting in the Treasury Wallet is not a dump waiting to happen: you never have to worry about it hitting the chart.</p>
-  <h3>What happens to the owner's tokens over time</h3>
-  <ul>
-    <li>They are <b>never sold</b>. There are no sales from the owner on the chart.</li>
-    <li>They are only ever <b>sent to contributors</b> (their LEV and bonus), never sold.</li>
-    <li>Buybacks and steady small buys only ever buy LEV.</li>
-  </ul>
+  <h2>Supply: most of it is burned</h2>
+  <p>1 billion LEV were made and no more can ever be made. On December 26, 2026 the project <b>burned 785,257,009 LEV</b> from its own wallet, 78.5% of everything. See <a href="#burn">the burn</a> for the live number.</p>
+  <p><b>The burning goes on:</b> the token tax is collected in LEV and burned, so the supply keeps getting smaller.</p>
+  <p>The project wallet keeps only LEV that is already promised. <b>It can't sell:</b> the bot that runs it has a block on every LEV sale.</p>
 </section>
 
 <section id="locked">
@@ -514,7 +507,7 @@ section.pg-hide{display:none}
     <tr><td>No freeze: nobody can freeze your LEV</td><td>Adding to liquidity</td></tr>
     <tr><td></td><td>Holder snapshots and automatic reward payouts</td></tr>
     <tr><td></td><td>Buybacks after sales and daily buybacks from treasury earnings</td></tr>
-    <tr><td></td><td>Contributor buys and bonus payouts</td></tr>
+    <tr><td></td><td>Buys through the treasury</td></tr>
   </table>
   <p class="m" id="feeAuthNote">The fee setting: the owner keeps the ability to change the fee rate. Any change is visible on-chain and only takes effect after a delay.</p>
   <p class="m">The bot is software run by the owner. It runs as long as the owner keeps it running. Everything it does is a normal on-chain transaction anyone can check.</p>
@@ -540,45 +533,38 @@ section.pg-hide{display:none}
     <li><b>Owner's cut: 5%</b> of the treasury's earnings, paid to the owner in USDC. Nothing is sold on the chart to pay it.</li>
     <li><b>Holders get their share</b> in USDC when there is enough volume (see <a href="#rewards">rewards</a>).</li>
     <li><b>The rest buys LEV on the chart</b>, a small buy every hour. The buys get bigger when volume picks up and go back down when it slows. The LEV pool's own fees pay for most of them.</li>
-    <li><b>Everything sent in goes into the treasury</b>: contributions and the project's deposits. Everything runs through the treasury.</li>
   </ul>
   <p><b>Why:</b> trading fees only come when people trade. The treasury earns even on quiet days, so there is always something pushing LEV up, a little at a time, forever. The bigger it gets, the bigger that push.</p>
 </section>
 
 <section id="fund">
-  <h2>Add to the treasury</h2>
-  <p><b>Adding to the treasury is the best way to get LEV. Three reasons:</b></p>
-  <ul>
-    <li><b>Lower tax.</b> Buying on the chart pays the full token tax (the tax ladder, which can be higher than the base). Adding to the treasury, you only ever pay the base 2.9% on the LEV you get: the bot covers the rest.</li>
-    <li><b>It builds the treasury.</b> All of what you send goes into the treasury, which earns every day and turns those earnings into LEV buys on the chart, forever.</li>
-    <li><b>Your LEV over 24 hours.</b> Your LEV is sent to you in parts, about one an hour for a day, plus the 60-day bonus.</li>
-  </ul>
-  <p><b>The goal: a treasury of $2,500 and up.</b> At that size its earnings pay for LEV buys on the chart every single day on their own, and every dollar added makes those buys bigger.</p>
-  <p class="m">All new SOL goes into the treasury. The treasury feeds the chart buys; the LEV pool keeps growing from the fee on every trade.</p>
-  <p class="m"><b>This is the Treasury Wallet, not the token contract.</b> Send SOL, USDC or USDT here to add to the treasury. To buy on the chart instead, use the token contract at the top of the page. Never send SOL, USDC or USDT to the token contract or to the treasury pool: neither is a wallet, and anything sent to them is lost. The Treasury Wallet is the only address to send to.</p>
-  <p>Anyone can help Levitate build faster by sending <b>SOL, USDC or USDT</b> to the Treasury Wallet (USDC and USDT are turned into SOL automatically, then handled exactly the same), and you get LEV back for it, a little now and more over time:</p>
+  <h2>Buy through the treasury: lower tax, steadier chart</h2>
+  <p>On the chart you pay the full token tax, up to 9%. <b>Through the treasury you never pay more than 2.9%.</b> Same token, same pool, less tax.</p>
   <div class="ca"><span>Treasury Wallet:&nbsp;</span><span id="opsText">AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU</span><button class="sec" id="copyOps" type="button">Copy</button></div>
-  <p class="m"><b>No sells, ever.</b> The Treasury Wallet's bot has a block on every LEV sale, so it can't sell the LEV it holds. It only buys LEV and sends LEV to contributors and holders. New holders don't need to worry about the tokens in there.</p>
-  <h3>What happens to your SOL (example: $50)</h3>
+  <h3>Example: $50 while the tax is 9%</h3>
+  <table>
+    <tr><th></th><th>Through the treasury</th><th>On the chart</th></tr>
+    <tr><td>Token tax</td><td><b>2.9%</b></td><td>9%</td></tr>
+    <tr><td>Pool fee</td><td>10%</td><td>10%</td></tr>
+    <tr><td>LEV you end up with</td><td><b>about $44 worth</b></td><td>about $41 worth</td></tr>
+    <tr><td>When you get it</td><td>over about 24 hours</td><td>right away</td></tr>
+    <tr><td>On the chart it looks like</td><td>up to 24 small, steady buys</td><td>one buy</td></tr>
+  </table>
+  <h3>How it works</h3>
   <ul>
-    <li><b>2.9% ($1.45) is a small pool fee</b> that stays in the pool. The rest ($48.55) is split:</li>
-    <li><b>75% ($36.41) builds the project</b>: while the LEV pool is under 15% of market cap it goes into the LEV/USDC pool right away, paired with the same value of the project's LEV, so together with the fee the pool grows by about <b>$76</b>. Nothing is bought or sold, so the price doesn't move. (Once the LEV pool reaches its 15% target, 90% of this part goes to the <a href="#treasury">treasury</a> instead and 10% still deepens the LEV pool.)</li>
-    <li><b>25% ($12.14) buys LEV for you</b>, in 24 small buys: the first one within about 2 minutes of your SOL landing, so you get LEV right away, then about one an hour, each timed right after a sale on the chart (slower and bigger when there are no sales). Steady buys on the chart, and the LEV is sent to your wallet as it's bought.</li>
+    <li><b>You send SOL, USDC or USDT</b> ($5 or more) from your own wallet to the Treasury Wallet.</li>
+    <li><b>The bot buys LEV on the chart with all of it</b>, in up to 24 small buys over about 24 hours, often right after a sale. It goes a little slower when the chart is quiet.</li>
+    <li><b>Every buy goes straight to your wallet.</b> Nothing to claim and nothing to sign.</li>
+    <li><b>After the last buy, the bot sends back the tax you paid over 2.9%</b>, in LEV.</li>
   </ul>
-  <h3>What you get</h3>
+  <h3>Why it's better for the project</h3>
   <ul>
-    <li><b>Over the first day:</b> LEV within about 2 minutes, then more about every hour (right after sales on the chart, a little slower when it's quiet).</li>
-    <li><b>Over the next 60 days:</b> a thank-you bonus from the Treasury Wallet worth <b>95% of what you sent after the pool fee</b> (the 75% that went into the pool plus 20% extra, about $46), counted in LEV at that day's price and sent to you a little every day.</li>
-    <li>In total, about <b>$58 worth of LEV for every $50</b> at the day's price, most of it over time. (Contributors only ever pay the base 2.9% token tax on the LEV they receive, even while the ladder is higher: the bot adds the difference.) If LEV's price rises while it's paid out, what you receive is worth more.</li>
+    <li><b>A day of steady buying instead of one spike.</b> Many small buys give the chart support for a full day.</li>
+    <li><b>Buys land when they help most.</b> The bot times them after sales when it can.</li>
+    <li><b>Every buy still pays the pool fee</b>, so the liquidity pool gets deeper the whole time.</li>
   </ul>
-  <h3>Why it helps</h3>
-  <ul>
-    <li>You pay less tax than buying on the chart: only the base 2.9%.</li>
-    <li>It builds the liquidity pool: a deeper pool means each buy and sell moves the price less, so the market cap can grow on solid ground.</li>
-    <li>Every deposit puts 24 hours of steady buys on the chart, and never a sale.</li>
-    <li>The faster the liquidity builds, the faster the whole project builds.</li>
-  </ul>
-  <p class="m"><b>Send from your own wallet</b> (Phantom, Solflare, Backpack…), <b>not from an exchange</b>: the LEV goes back to the wallet that sent the SOL, and an exchange wallet isn't yours. SOL, USDC or USDT on the Solana network only, at least $5. Everything happens automatically, nothing to fill in.</p>
+  <p class="m">You get the LEV your money buys, with less tax and no bonus on top. The price can go up or down during the 24 hours. The dollar amounts above don't include price movement. When the chart tax is 2.9% or lower, both ways cost the same.</p>
+  <p class="m"><b>Send from your own wallet</b> (Phantom, Solflare, Backpack…), <b>not from an exchange</b>: the LEV goes back to the wallet that sent the money, and an exchange wallet isn't yours. Solana network only, at least $5. Never send money to the token contract: it isn't a wallet, and anything sent there is lost.</p>
 </section>
 
 <section id="live">
@@ -615,7 +601,7 @@ section.pg-hide{display:none}
 <section id="claim">
   <h2>Rewards go straight to your wallet</h2>
   <p>There's nothing to claim and no button to press. Once a day, the bot sends USDC rewards straight to every qualifying wallet, whenever volume averages $1,000 a day or more over 3 days.</p>
-  <p><b>Dump rule:</b> a wallet that sells 95% or more of its LEV within 24 hours (in one sell or several) loses its unpaid rewards (they go back into the rewards pile for everyone else) and any contributor bonus still owed to it. Holders who stay, get paid.</p>
+  <p><b>Dump rule:</b> a wallet that sells 95% or more of its LEV within 24 hours (in one sell or several) loses its unpaid rewards (they go back into the rewards pile for everyone else). Holders who stay, get paid.</p>
   <div class="grid">
     <div class="stat"><small>Paid in</small><b>USDC</b><small>Shows up in your wallet</small></div>
     <div class="stat"><small>Sent when you reach</small><b>$0.50</b><small>Smaller amounts carry over to the next day</small></div>
@@ -688,10 +674,10 @@ async function live() {
       const say = (id, idb, t) => { const n = need(t); $(id).textContent = n > 0 ? "+$" + fmt(n, 0) : "reached ✓"; $(idb).textContent = n > 0 ? `≈ $${fmt(n / 2, 0)} USDC + matching LEV · today's pool would be ${t * 100}% at a $${fmt(liq / t, 0)} market cap` : "the pool is past this level"; }; // owner Dec 23, 5:40 AM: also the market cap where today's pool is 15% / 20%
       say("ph15", "ph15b", 0.15); say("ph20", "ph20b", 0.20);
       const n15 = need(0.15), n20 = need(0.20);
-      $("phEta").textContent = n20 <= 0 ? "The pool is at the full 20% target." : n20 / Math.max(fees, 1e-9) > 3650 ? `Trading is quiet right now ($${fmt(vol, 0)} in the last 24 hours), so fees alone fill the pool slowly. Every trade's pool fee and every contribution makes it deeper.` :
+      $("phEta").textContent = n20 <= 0 ? "The pool is at the full 20% target." : n20 / Math.max(fees, 1e-9) > 3650 ? `Trading is quiet right now ($${fmt(vol, 0)} in the last 24 hours), so fees alone fill the pool slowly. Every trade's pool fee makes it deeper.` :
         `At the last 24 hours' trading ($${fmt(vol, 0)} volume, about $${fmt(fees, 2)}/day of pool fees kept in the pool), fees alone would add the rest ` +
         (fees > 0 ? `in about ${n15 > 0 ? fmt(n15 / fees, 0) + " days for 15% and " : ""}${fmt(n20 / fees, 0)} days for 20%.` : "slowly (no trading yet today).") +
-        ` Buys take LEV out of the pool and lower the percentage; contributions and pool fees raise it.`;
+        ` Buys take LEV out of the pool and lower the percentage; pool fees raise it.`;
     } catch (e) {}
     // the treasury = one USDC/USDT position on Raydium (Dec 26): its liquidity and range + the pool's price, read from the chain
     const tq = (await rpc("getMultipleAccounts", [[LIVE.TREASURY_LP, LIVE.TREASURY], { encoding: "base64" }])).value.map(a => new DataView(Uint8Array.from(atob(a.data[0]), c => c.charCodeAt(0)).buffer)), u9 = (v, o) => Number(v.getBigUint64(o, true)) + Number(v.getBigUint64(o + 8, true)) * 2 ** 64, sq9 = k => 1.0001 ** (k / 2);
@@ -1248,35 +1234,35 @@ li[data-bps].next{list-style:"⏳ "}li[data-bps].next::after{content:"  ← comi
   // [keywords, answer, page link]
   const QA = [
     ['what is levitate lev project about explain idea website site token coin overview', 'Levitate ($LEV) is a Solana token built around one idea: every day, value is put back into the token\'s own liquidity, and a share of trading fees goes to holders in LEV. A bot runs it every day: it collects fees, builds the LEV/USDC pool, grows a treasury and buys back after sales.', '#what'],
-    ['how buy lev purchase get chart exchange phantom', 'Two ways: (1) Buy on the chart: paste the token contract {CA} into your wallet (Phantom, Solflare…) and swap. You get all your LEV right away and pay the current tax. (2) Add to the treasury: send SOL, USDC or USDT ($5+) from your own wallet to the Treasury Wallet {OPS}. You pay only the base 2.9% tax and get LEV over 24 hours plus a 60-day bonus.', '#fund'],
+    ['how buy lev purchase get chart exchange phantom', 'Two ways: (1) Through the treasury, the lower-tax way: send SOL, USDC or USDT ($5+) from your own wallet to the Treasury Wallet {OPS}. The bot buys LEV on the chart with all of it over about 24 hours, sends it straight to you, and you never pay more than 2.9% token tax. (2) On the chart: paste the token contract {CA} into your wallet and swap. You get all your LEV right away and pay the current tax.', '#fund'],
     ['contract address ca mint token address', 'The token contract (mint) is {CA}. Use it to buy on the chart. Never send SOL, USDC or USDT to it: it isn\'t a wallet and anything sent there is lost.', ''],
-    ['treasury wallet ops wallet address send where deposit address', 'The Treasury Wallet is {OPS}. Send SOL, USDC or USDT ($5 or more, on Solana, from your own wallet, not an exchange) there to add to the pool. It\'s the only address to send to.', '#fund'],
-    ['add pool contribute deposit send sol usdc usdt how works', 'Send SOL, USDC or USDT ($5+) on Solana from your own wallet to the Treasury Wallet {OPS}. Example with $50: 2.9% stays in the pool as a fee, 75% goes straight into the LEV/USDC pool (paired with the project\'s LEV, so the pool grows about $76), and 25% buys LEV for you in 24 hourly buys, the first within about 2 minutes. Then a 60-day bonus: about $58 of LEV in total for every $50.', '#fund'],
-    ['why add pool instead better cheaper benefit reason', 'Three reasons: lower tax (only the base 2.9%, while a chart buy pays the full ladder tax), it builds the liquidity pool (a deeper pool means steadier prices for everyone), and your LEV is bought in steady buys over 24 hours, so every deposit keeps buys coming on the chart for a full day.', '#fund'],
-    ['bonus 60 day thank you extra get back how much', 'Adding to the treasury earns a thank-you bonus worth 95% of what you sent after the pool fee (the 75% that went into the pool plus 20% extra), counted in LEV at each day\'s price and sent a little every day for 60 days. In total about $58 of LEV for every $50.', '#fund'],
-    ['how long receive received arrive lev contribution tokens 24 hours waiting', 'After adding to the treasury you get your LEV in parts, about one every hour for 24 hours, then the bonus a little every day for 60 days. It\'s all sent to the wallet that sent the money automatically: nothing to claim.', '#fund'],
+    ['treasury wallet ops wallet address send where deposit address', 'The Treasury Wallet is {OPS}. Send SOL, USDC or USDT ($5 or more, on Solana, from your own wallet, not an exchange) there and the bot buys LEV for you at a lower tax. It\'s the only address to send to.', '#fund'],
+    ['add pool contribute deposit send sol usdc usdt how works', 'Send SOL, USDC or USDT ($5+) on Solana from your own wallet to the Treasury Wallet {OPS}. The bot buys LEV on the chart with all of it, in small buys over about 24 hours, and each buy goes straight to your wallet. After the last one it sends back the tax you paid over 2.9%.', '#fund'],
+    ['why add pool instead better cheaper benefit reason', 'Lower tax: on the chart you pay the full token tax, up to 9%, and through the treasury you never pay more than 2.9%. It also gives the chart a full day of small, steady buys instead of one spike. Both ways pay the 10% pool fee. The trade-off is that your LEV comes over about 24 hours instead of right away.', '#fund'],
+    ['bonus 60 day thank you extra get back how much', 'There is no bonus anymore. Buying through the treasury gets you the LEV your money buys on the chart, with never more than 2.9% token tax.', '#fund'],
+    ['how long receive received arrive lev contribution tokens 24 hours waiting', 'Your LEV comes in small buys over about 24 hours, straight to the wallet that sent the money, and the tax over 2.9% comes back after the last buy. Nothing to claim.', '#fund'],
     ['exchange coinbase binance send from exchange cex', 'Please send from your own wallet (Phantom, Solflare, Backpack…), not from an exchange. The LEV goes back to the wallet that sent the money, and an exchange wallet isn\'t yours, so you wouldn\'t receive it.', '#fund'],
-    ['minimum smallest amount least deposit', 'The minimum to add to the treasury is $5 (in SOL, USDC or USDT on Solana). Smaller amounts are treated as a plain deposit.', '#fund'],
+    ['minimum smallest amount least deposit', 'The minimum to buy through the treasury is $5 (in SOL, USDC or USDT on Solana). Smaller amounts are treated as a plain deposit.', '#fund'],
     ['tax fee rate now current percent ladder', '{TAX} It goes by the average volume of the last 7 days: 9% under $500 a day, 7% from $500, 5% from $1,000, 3% from $2,500, 1% from $5,000 and 0% from $10,000 a day. It goes back up if volume drops.', '#fees'],
-    ['why tax high expensive change delay 4 days epoch', 'When little is trading, one big buy-and-dump can wreck the chart, and the higher tax makes that a losing trade. It steps down as volume comes up. Changes are set by the bot hourly and take about 4 days to start: Solana delays every tax change by 2 epochs so buyers always see it coming. {TAX}', '#fees'],
+    ['why tax high expensive change delay 4 days epoch', 'Volume decides the tax. While trading is quiet the pool earns little and one buy-and-dump can hurt every holder, so the 9% rate makes quick flips a losing trade, and the LEV it collects is burned. As volume grows, the pool fees carry the project and the tax comes down, to 0% at $10,000 a day. You can skip the high rate by buying through the treasury: never more than 2.9%. Changes take about 4 days to start. {TAX}', '#fees'],
     ['where fee go tax used split', 'The tax is collected in LEV and burned, so the supply gets smaller. Holder rewards are paid in USDC from the treasury\'s earnings. Separately, every trade pays a 10% pool fee: Meteora keeps a fifth and the rest goes back into the LEV/USDC pool.', '#fees'],
     ['10% pool fee meteora why expensive trading cost', 'The LEV/USDC pool on Meteora charges 10% on every buy and sell. Meteora keeps a fifth of it and the rest goes back into the pool by itself. The token tax comes on top, so trading LEV costs much more than a typical token.', '#pool4'],
     ['rewards holders earn paid how get rewards claim', 'Holder rewards are paid in USDC, sent straight to your wallet once a day, nothing to claim. They come from the treasury\'s earnings and go by 3-day average volume: 0% under $1,000 a day, 2% from $1,000, 5% from $2,500 and 10% from $5,000 up. Anyone asking you to "claim" on another site is a scam.', '#rewards'],
     ['minimum hold qualify eligible rewards how much hold', 'To qualify for rewards you hold at least: $10 of LEV under $100K market cap, $25 from $100K to $1M, $50 from $1M to $10M, and $100 above $10M. Payouts are sent once you reach $0.50; smaller amounts carry over.', '#rewards'],
-    ['dump rule sell lose rewards', 'Dump rule: a wallet that sells 95% or more of its LEV within 24 hours loses its unpaid rewards (they go back to everyone else) and any contributor bonus still owed. Holders who stay get paid.', '#claim'],
+    ['dump rule sell lose rewards', 'Dump rule: a wallet that sells 95% or more of its LEV within 24 hours loses its unpaid rewards (they go back to everyone else). Holders who stay get paid.', '#claim'],
     ['claim connect wallet sign scam', 'There\'s nothing to claim and you never connect your wallet or sign anything to get rewards: the bot sends them automatically. Anyone asking you to "claim" Levitate rewards on another site is a scam.', '#claim'],
     ['treasury wallet ops wallet sell dump owner sell tokens rug pull dev developer team dump us', 'No. The Treasury Wallet\'s bot has a block on every LEV sale: if anything tries to sell LEV from that wallet, the bot refuses it. It only buys LEV and pairs LEV with USDC in the pool. The owner\'s tokens are never sold on the chart.', '#supply'],
     ['supply total how many tokens mint new', 'Total supply is 1,000,000,000 LEV, and no new tokens can ever be made (the mint authority is removed). Nobody can freeze your LEV either.', '#locked'],
-    ['owner holds most why wallet holds 92 percent', 'About 92.5% started in the Owner/Treasury Wallet because that LEV is the pool\'s fuel: every bit of SOL added to the pool is paired with it, so liquidity grows twice as fast, and it pays the contributors\' bonus. It\'s never sold.', '#supply'],
-    ['safe safety locked freeze change guarantee risk', 'Locked in the token: 1B supply, no new tokens ever, no freeze. Run by the bot (off-chain): fee collection, adding liquidity, rewards, buybacks, contributor buys. The owner can change the fee rate, but any change is visible on-chain and only starts after a delay. The bot runs as long as the owner keeps it running; everything it does is a normal on-chain transaction anyone can check.', '#locked'],
+    ['owner holds most why wallet holds 92 percent', 'Not anymore: on December 26, 2026 the project burned 785,257,009 LEV from its own wallet, 78.5% of the supply. It keeps only LEV that is already promised.', '#supply'],
+    ['safe safety locked freeze change guarantee risk', 'Locked in the token: 1B supply, no new tokens ever, no freeze. Run by the bot (off-chain): fee collection, adding liquidity, rewards, buybacks, buys through the treasury. The owner can change the fee rate, but any change is visible on-chain and only starts after a delay. The bot runs as long as the owner keeps it running; everything it does is a normal on-chain transaction anyone can check.', '#locked'],
     ['price current worth cost', 'LEV price right now: {PRICE}, market cap {MCAP}. Live from the blockchain on the Live page.', '#live'],
     ['market cap mcap', 'Market cap right now: {MCAP}.', '#live'],
     ['liquidity pool size how big deep pool health target 15 20', 'The LEV/USDC pool right now: {POOL}, which is {RATIO} of the market cap. The target is 15–20%. {PH}', '#poolhealth'],
-    ['price swing volatile move moves moving drop pump why chart jump crash', 'The price comes from the LEV/USDC pool, which is still small next to the market cap, so a $50 trade is a big piece of it and moves the price a lot. As the pool grows toward its 15–20% target, each trade moves the price less. Every contribution and every trade\'s pool fee makes it deeper.', '#whymoves'],
+    ['price swing volatile move moves moving drop pump why chart jump crash', 'The price comes from the LEV/USDC pool. LEV is still a small token, so a $50 trade is a real piece of the pool and moves the price more than it would on a big coin. As the pool grows, each trade moves the price less. Every trade\'s pool fee makes it deeper.', '#whymoves'],
     ['treasury what is how much worth earn', 'The treasury sits in dollars, in Raydium\'s USDC/USDT pool, and earns fees around the clock, whether LEV trades or not. 5% of its earnings is the owner\'s cut in USDC, holders get their share when there is volume, and the rest buys LEV on the chart. Right now it\'s worth {TREAS}.', '#treasury'],
     ['owner income cut paid how make money', 'The owner\'s only income is 5% of the treasury\'s earnings, paid in USDC, disclosed openly. Nothing is sold on the chart to pay it, and the owner never sells LEV.', '#treasury'],
     ['buyback buy back after sale sells', 'After sales, the bot buys LEV back with the buyback fund (half of the treasury\'s earnings in USDC). How much of each sale is bought back depends on the fund versus the day\'s sales. Buybacks only ever buy LEV. The bot also learns the best moment to buy back after a sale.', '#loop'],
-    ['bot what does bot do daily run automatic', 'The Levitate bot runs every day: it collects the tax, sets holder rewards aside in USDC when volume allows, grows the treasury, adds to the LEV/USDC pool, buys back after sales, makes the hourly buys for contributors and pays bonuses. It learns from results and adjusts to slow, fast and sideways markets.', '#smart'],
+    ['bot what does bot do daily run automatic', 'The Levitate bot runs every day: it collects the tax, sets holder rewards aside in USDC when volume allows, grows the treasury, adds to the LEV/USDC pool, buys back after sales, makes the buys for people who buy through the treasury. It learns from results and adjusts to slow, fast and sideways markets.', '#smart'],
     ['learn learning smart ai adapt', 'The bot watches what happens after every move and adjusts: patient in slow markets, faster in busy ones, timing buys for dips in sideways markets, and choosing the best moment to buy back after a sale. What learning never changes: the promises on this site.', '#smart'],
     ['dexscreener listing fund enhanced info', 'Once buybacks cover all of a day\'s sales, extra money is saved for Levitate\'s DexScreener Enhanced Token Info ($299). Saved so far: {DS}.', '#dex'],
     ['stage levitate height lift off grounded orbit', 'The Levitate height rises with market cap: Grounded under $10K, Lift-off $10K+, Levitating $100K+, Soaring $1M+, Orbit $10M+. The glow grows with the pool and is "fully charged" at the 20% target.', '#height'],
@@ -1285,7 +1271,7 @@ li[data-bps].next{list-style:"⏳ "}li[data-bps].next::after{content:"  ← comi
     ['raydium meteora pool address where trade dex', 'LEV trades on Meteora in the LEV/USDC pool CpbQeNEEhviJgE5nmQeq2qdkT4349da3A6s8jFsctmEe (10% pool fee). Buy with any Solana wallet or aggregator using the contract {CA}.', '#pool4'],
     ['team who owner run project', 'Levitate is run by its owner with an automated bot. Everything the bot does is an on-chain transaction anyone can check, and the rules it follows are written on this site.', '#locked'],
     ['good investment buy now price prediction go up moon worth it', 'I can\'t give investment advice or price predictions. What I can tell you: how it works, the live numbers (price {PRICE}, market cap {MCAP}, pool {RATIO} of market cap) and the rules on this site. Only put in what you can afford to lose.', ''],
-    ['network fee gas sol needed', 'Network fees for rewards and contributor buys are paid for you, including opening your LEV account. You only need a little SOL for your own transactions.', '#claim'],
+    ['network fee gas sol needed', 'Network fees for rewards and buys through the treasury are paid for you, including opening your LEV account. You only need a little SOL for your own transactions.', '#claim'],
     ['vesting lock locked tokens', 'What\'s locked by code: the 1B supply (no new tokens ever) and no freeze. See "What\'s locked" for exactly what is guaranteed and what the bot runs.', '#locked'],
   ];
   const STOP = new Set('work works so much a an the is are was be do does did i me my you your it its of to in on for and or how what why when where which who can will would should could get there this that with about from at by lev levitate please'.split(' ')); // 'levitate' / 'lev' alone mean the whole project (see best())
@@ -1298,7 +1284,7 @@ li[data-bps].next{list-style:"⏳ "}li[data-bps].next::after{content:"  ← comi
     return QA.map((x, i) => [i, ws.reduce((a, w) => a + (IDX[i].has(w) ? Math.log(1 + QA.length / DF[w]) : 0), 0)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
   }
   const box = document.getElementById('askBox'); if (!box) return;
-  box.innerHTML = `<b style="font-size:18px">💬 Have a question? Ask Levitate</b><div class="m" style="font-size:14px;margin-bottom:8px">How it works, the tax, adding to the pool, rewards, the treasury, live numbers… type it below.</div>
+  box.innerHTML = `<b style="font-size:18px">💬 Have a question? Ask Levitate</b><div class="m" style="font-size:14px;margin-bottom:8px">How it works, the tax, buying through the treasury, rewards, live numbers… type it below.</div>
     <form id="askF" style="display:flex;gap:8px"><input id="askQ" type="text" placeholder="e.g. What's the tax right now?" style="flex:1;width:auto" autocomplete="off"><button type="submit" style="background:var(--g);color:#0A0E0B;border:0;border-radius:10px;padding:0 16px;font-weight:700">Ask</button></form>
     <div id="askA" style="margin-top:10px"></div>`;
   // owner Dec 22, 9:35 AM: never a dead end · when a question isn't clear, ask what they want to know and offer the 6 parts of the project, each explained from its own section
