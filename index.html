@@ -358,7 +358,7 @@ section.pg-hide{display:none}
     ['🪙 LEV token', 'AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc', 'token', 'the token itself: supply, holders, fee settings'],
     ['🏦 Treasury + ops wallet', 'AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU', 'account', 'collects the tax, holds the liquidity positions and the treasury. The bots run from it, so it is busy'],
     ['💧 LEV liquidity pool', 'CpbQeNEEhviJgE5nmQeq2qdkT4349da3A6s8jFsctmEe', 'account', 'the Meteora LEV/USDC pool everyone trades in', 'https://dexscreener.com/solana/CpbQeNEEhviJgE5nmQeq2qdkT4349da3A6s8jFsctmEe'],
-    ['📈 Treasury pool share', 'GVwuUEMAh6BqjcqLtTLqWTQaa6HyKF71MHCop9QXsHqp', 'token', 'the treasury’s share of the SOL/USDC pool (what pays the bots and holders)']
+    ['📈 Treasury position', '4o3no6TB9wKcT4aiPDzotbaFmJ68MbTuXRVDHqVyYnzw', 'account', 'the treasury’s USDC/USDT position on Raydium']
   ];
   const box = document.querySelector('#wallets .wl'), sh = a => a.slice(0, 4) + '…' + a.slice(-4);
   box.innerHTML = W.map((w, i) => `<div style="padding:8px 0;border-top:1px solid rgba(255,255,255,.08)"><b>${w[0]}</b> <span class="m">· ${w[3]}</span><br><a href="https://solscan.io/${w[2]}/${w[1]}" target="_blank" rel="noopener" style="color:var(--g);word-break:break-all">${w[1]}</a> <button class="sec" type="button" data-w="${i}">Copy</button>${w[4] ? ` · <a href="${w[4]}" target="_blank" rel="noopener" style="color:var(--g)">DexScreener</a>` : ''}</div>`).join('');
@@ -387,7 +387,7 @@ section.pg-hide{display:none}
   </div>
   <!-- owner Dec 23, 1:48 PM: the treasury goal · at ~$2,500 the treasury's own earnings pay for at least one LEV buy every day -->
   <h3 style="margin-top:26px">Goal: a buy on the chart every day, no matter what</h3>
-  <p>The treasury sits in Raydium's main SOL/USDC pool, so it earns fees from everyone trading SOL, even on days nobody trades LEV. Once the treasury reaches <b>$2,500</b>, those earnings are enough to pay for <b>at least one LEV buy on the chart every single day</b>, on their own, with no outside buys needed. Everything added to the treasury gets it there faster.</p>
+  <p>The treasury sits in dollars, in Raydium's USDC/USDT pool, so it earns fees even on days nobody trades LEV, and SOL going up or down doesn't touch it. Once the treasury reaches <b>$2,500</b>, those earnings alone can pay for <b>a LEV buy on the chart every single day</b>. Everything added to the treasury gets it there faster.</p>
   <div class="ph" id="goalBox">
     <div class="big" id="goalPct">…</div>
     <div class="m" id="goalState">checking…</div>
@@ -409,7 +409,7 @@ section.pg-hide{display:none}
   <h3>The pool builds itself</h3>
   <ul>
     <li><b>Every trade feeds it:</b> every buy and sell pays a 10% pool fee, and four fifths of it goes back into the pool.</li>
-    <li><b>The treasury feeds it:</b> 20% of the treasury's earnings goes straight into the pool.</li>
+    <li><b>The hourly buys happen in it:</b> the money spent on them goes right back into the pool.</li>
     <li><b>So over time, each trade moves the price less.</b> Big sells stop crashing the chart, and the floor under the price gets stronger.</li>
   </ul>
   <div class="note">On its own the pool fills slowly, from trading fees. <b>The treasury is what speeds everything up</b>: every contribution goes into the treasury, which earns around the clock and keeps buying LEV on the chart. The bigger the treasury, the bigger those buys, every day.</div>
@@ -428,7 +428,7 @@ section.pg-hide{display:none}
 
 <section id="loop">
   <h2>How it works</h2>
-  <p>Every day, Levitate collects its trading fees, sets holder rewards aside in USDC from the treasury's earnings, and grows its treasury. <b>Everything runs through the treasury</b>: half of its earnings stay in and compound, 25% buys LEV on the chart (spread through the day at the cheapest network-fee hours), 20% deepens the LEV pool (paired with LEV, nothing sold), and 5% is the owner's cut in USDC. The owner's tokens are never sold.</p>
+  <p>Every day, Levitate collects its trading fees, sets holder rewards aside in USDC from the treasury's earnings, and grows its treasury. <b>Everything runs through the treasury</b>: 5% of its earnings is the owner's cut in USDC, holders get their share when there is volume, and the rest goes to small LEV buys on the chart, every hour. The owner's tokens are never sold.</p>
 </section>
 
 <section id="smart">
@@ -532,13 +532,13 @@ section.pg-hide{display:none}
 
 <section id="treasury">
   <h2>The treasury: the engine that never stops</h2>
-  <p>The treasury sits in <b>Raydium's main SOL/USDC pool</b>, one of the busiest on Solana. It earns a share of that pool's trading fees around the clock, whether anyone is trading LEV or not.</p>
+  <p>The treasury sits in <b>Raydium's USDC/USDT pool</b>: two dollar coins, no SOL. It earns a share of that pool's trading fees around the clock, whether anyone is trading LEV or not.</p>
   <ul>
-    <li><b>Half of its earnings stay in</b> and compound, so the treasury grows on its own every day.</li>
-    <li><b>Owner's cut: 5%</b> of the treasury's earnings, paid to the owner in USDC. This is the owner's only income from the project, disclosed here openly. Nothing is sold on the chart to pay it.</li>
-    <li><b>25% buys LEV on the chart</b>, split into as many small buys as the network fees allow, at the cheapest hours of the day. Small at first, bigger every day as the treasury grows.</li>
-    <li><b>20% deepens the LEV pool</b>: USDC paired with LEV from the Treasury Wallet, added straight into the LEV/USDC pool (nothing is bought or sold, so the price doesn't move).</li>
-    <li><b>All new SOL goes into the treasury</b>: contributions and the project's deposits. Everything runs through the treasury.</li>
+    <li><b>The main money stays in.</b> Only what the treasury earns is used. The treasury itself is not spent.</li>
+    <li><b>Owner's cut: 5%</b> of the treasury's earnings, paid to the owner in USDC. Nothing is sold on the chart to pay it.</li>
+    <li><b>Holders get their share</b> in USDC when there is enough volume (see <a href="#rewards">rewards</a>).</li>
+    <li><b>The rest buys LEV on the chart</b>, a small buy every hour. The buys get bigger when volume picks up and go back down when it slows. The LEV pool's own fees pay for most of them.</li>
+    <li><b>Everything sent in goes into the treasury</b>: contributions and the project's deposits. Everything runs through the treasury.</li>
   </ul>
   <p><b>Why:</b> trading fees only come when people trade. The treasury earns even on quiet days, so there is always something pushing LEV up, a little at a time, forever. The bigger it gets, the bigger that push.</p>
 </section>
@@ -548,7 +548,7 @@ section.pg-hide{display:none}
   <p><b>Adding to the treasury is the best way to get LEV. Three reasons:</b></p>
   <ul>
     <li><b>Lower tax.</b> Buying on the chart pays the full token tax (the tax ladder, which can be higher than the base). Adding to the treasury, you only ever pay the base 2.9% on the LEV you get: the bot covers the rest.</li>
-    <li><b>It builds the treasury.</b> All of what you send goes into the treasury, which earns every day from everyone trading SOL and turns those earnings into LEV buys on the chart, forever.</li>
+    <li><b>It builds the treasury.</b> All of what you send goes into the treasury, which earns every day and turns those earnings into LEV buys on the chart, forever.</li>
     <li><b>Your LEV over 24 hours.</b> Your LEV is sent to you in parts, about one an hour for a day, plus the 60-day bonus.</li>
   </ul>
   <p><b>The goal: a treasury of $2,500 and up.</b> At that size its earnings pay for LEV buys on the chart every single day on their own, and every dollar added makes those buys bigger.</p>
@@ -586,7 +586,7 @@ section.pg-hide{display:none}
     <div class="stat"><small>LEV price</small><b id="lvPrice">…</b><small id="lvMcap">Market cap …</small></div>
     <div class="stat"><small>LEV/USDC pool</small><b id="lvPool">…</b><small id="lvPoolAmt">…</small></div>
     <div class="stat"><small>Pool vs. market cap</small><b id="lvRatio">…</b><small>Target 15–20%</small></div>
-    <div class="stat"><small>Treasury (in Raydium's main SOL/USDC pool)</small><b id="lvTreas">…</b><small>50% compounds · 25% chart buys · 20% LEV pool · 5% owner</small></div>
+    <div class="stat"><small>Treasury (in Raydium's USDC/USDT pool)</small><b id="lvTreas">…</b><small>5% owner · holders by volume · the rest buys LEV</small></div>
   </div>
   <h3>Live volume: LEV + SOL</h3>
   <div id="moodTag"></div>
@@ -605,7 +605,7 @@ section.pg-hide{display:none}
   <p>Where Levitate is listed, and what's on the way. Official channel for news: <a href="https://t.me/Levitate_LEV" target="_blank" rel="noopener">t.me/Levitate_LEV</a> · Chat and questions: <a href="https://t.me/Levitate_Chat" target="_blank" rel="noopener">t.me/Levitate_Chat</a> · X (Twitter): <a href="https://x.com/HiighMr" target="_blank" rel="noopener">x.com/HiighMr</a></p>
   <div id="lstList" class="m" style="font-size:14px"></div>
   <h2 style="margin-top:22px">What the project still needs paid for</h2>
-  <p>Some listings and profile updates cost money. <b>Anyone can pay for one</b> on the provider's own site, or <b>wait and the project pays it</b> when its funds allow. The project never sells LEV: the Treasury Wallet only earns from the fees its liquidity positions collect (the LEV/USDC pool and the treasury in Raydium's SOL/USDC pool), so these get paid as the pools earn.</p>
+  <p>Some listings and profile updates cost money. <b>Anyone can pay for one</b> on the provider's own site, or <b>wait and the project pays it</b> when its funds allow. The project never sells LEV: the Treasury Wallet only earns from the fees its liquidity positions collect (the LEV/USDC pool and the treasury in Raydium's USDC/USDT pool), so these get paid as the pools earn.</p>
   <div id="needList" class="m" style="font-size:14px"></div>
   <p class="m" style="font-size:12px">Paying for one yourself? Post in the official channel first: the details sent to the provider have to match this website, and paid items are crossed off here once done.</p>
 </section>
@@ -649,13 +649,12 @@ fetch("status.json?" + Date.now()).then(r => r.ok ? r.json() : null).then(j => {
   $("dsNote").textContent = j.dexscreenerPaid ? "DexScreener info is paid for" : v >= t ? "Fully saved: ready to order" : "Updated " + new Date(j.updated).toLocaleDateString();
 }).catch(() => {});
 // ----- live chain data -----
-const LIVE = { POOL: "CpbQeNEEhviJgE5nmQeq2qdkT4349da3A6s8jFsctmEe", TREASURY: "58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2", OPS: "AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU", TREASURY_LP: "GVwuUEMAh6BqjcqLtTLqWTQaa6HyKF71MHCop9QXsHqp", RPC: "https://solana-rpc.publicnode.com" };
+const LIVE = { POOL: "CpbQeNEEhviJgE5nmQeq2qdkT4349da3A6s8jFsctmEe", TREASURY: "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU", OPS: "AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU", TREASURY_LP: "4o3no6TB9wKcT4aiPDzotbaFmJ68MbTuXRVDHqVyYnzw", RPC: "https://solana-rpc.publicnode.com" };
 const rpc = (method, params) => fetch(LIVE.RPC, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }).then(r => r.json()).then(j => j.result);
 const fmt = (n, d = 2) => n.toLocaleString(undefined, { maximumFractionDigits: d });
 async function live() {
   try {
-    const r = await fetch(`https://api-v3.raydium.io/pools/info/ids?ids=${LIVE.POOL},${LIVE.TREASURY}`).then(r => r.json());
-    const t = r.data.find(x => x && x.id === LIVE.TREASURY), va = await rpc("getMultipleAccounts", [["C2Ey1gyjR7gqVdx5EoTye7aoDq796enzHxtHHAhQ7HXY", "GXZHpzGHPm1dftY5Sr1m6zToSJ8au8ZZeK7KYEzw9BJ5", CONFIG.MINT], { encoding: "jsonParsed" }]);
+    const va = await rpc("getMultipleAccounts", [["C2Ey1gyjR7gqVdx5EoTye7aoDq796enzHxtHHAhQ7HXY", "GXZHpzGHPm1dftY5Sr1m6zToSJ8au8ZZeK7KYEzw9BJ5", CONFIG.MINT], { encoding: "jsonParsed" }]);
     const usdc = va.value[0].data.parsed.info.tokenAmount.uiAmount, fly = va.value[1].data.parsed.info.tokenAmount.uiAmount, sup9 = +va.value[2].data.parsed.info.supply / 1e9, solUsd = 1, sol = usdc; // the pool is LEV + USDC now (Dec 26): everything below is in dollars
     let vol9 = 0; try { vol9 = ((await fetch("https://api.dexscreener.com/latest/dex/pairs/solana/" + LIVE.POOL).then(r => r.json())).pairs || [])[0]?.volume?.h24 || 0; } catch {} const p = { day: { volume: vol9, volumeFee: vol9 * 0.1 } };
     const price = usdc / fly, mcap = price * sup9, liq = usdc * 2;
@@ -692,10 +691,11 @@ async function live() {
         (fees > 0 ? `in about ${n15 > 0 ? fmt(n15 / fees, 0) + " days for 15% and " : ""}${fmt(n20 / fees, 0)} days for 20%.` : "slowly (no trading yet today).") +
         ` Buys take LEV out of the pool and lower the percentage; contributions and pool fees raise it.`;
     } catch (e) {}
-    const acc = await rpc("getAccountInfo", [LIVE.TREASURY_LP, { encoding: "jsonParsed" }]);
-    const lp = acc?.value?.data?.parsed?.info?.tokenAmount?.uiAmount || 0;
-    $("lvTreas").textContent = "$" + fmt(t.tvl * lp / t.lpAmount, 2);
-    try { const tv = t.tvl * lp / t.lpAmount, G = 2500, gp = Math.min(100, 100 * tv / G); $("goalPct").textContent = "$" + fmt(tv, 2) + " of $" + fmt(G, 0); $("goalFill").style.width = gp + "%"; $("goalState").textContent = tv >= G ? "Goal reached: the treasury now pays for a LEV buy every day on its own." : `${gp.toFixed(1)}% of the way · $${fmt(G - tv, 0)} to go`; $("goalBox").classList.toggle("ok", tv >= G); } catch (e) {} // owner Dec 23, 1:48 PM: treasury goal, live
+    // the treasury = one USDC/USDT position on Raydium (Dec 26): its liquidity and range + the pool's price, read from the chain
+    const tq = (await rpc("getMultipleAccounts", [[LIVE.TREASURY_LP, LIVE.TREASURY], { encoding: "base64" }])).value.map(a => new DataView(Uint8Array.from(atob(a.data[0]), c => c.charCodeAt(0)).buffer)), u9 = (v, o) => Number(v.getBigUint64(o, true)) + Number(v.getBigUint64(o + 8, true)) * 2 ** 64, sq9 = k => 1.0001 ** (k / 2);
+    const lo9 = sq9(tq[0].getInt32(73, true)), hi9 = sq9(tq[0].getInt32(77, true)), L9 = u9(tq[0], 81), px9 = u9(tq[1], 253) / 2 ** 64, at9 = Math.min(hi9, Math.max(lo9, px9)), treas9 = L9 * (1 / at9 - 1 / hi9) / 1e6 + L9 * (at9 - lo9) / 1e6 / px9 ** 2;
+    $("lvTreas").textContent = "$" + fmt(treas9, 2);
+    try { const tv = treas9, G = 2500, gp = Math.min(100, 100 * tv / G); $("goalPct").textContent = "$" + fmt(tv, 2) + " of $" + fmt(G, 0); $("goalFill").style.width = gp + "%"; $("goalState").textContent = tv >= G ? "Goal reached: the treasury now pays for a LEV buy every day on its own." : `${gp.toFixed(1)}% of the way · $${fmt(G - tv, 0)} to go`; $("goalBox").classList.toggle("ok", tv >= G); } catch (e) {} // owner Dec 23, 1:48 PM: treasury goal, live
   } catch (e) { console.log("live data error", e); }
 }
 // ----- levitate height: the bot rises with market cap (log scale $100 -> $10M), the glow grows with the pool ratio -----
@@ -1271,7 +1271,7 @@ li[data-bps].next{list-style:"⏳ "}li[data-bps].next::after{content:"  ← comi
     ['market cap mcap', 'Market cap right now: {MCAP}.', '#live'],
     ['liquidity pool size how big deep pool health target 15 20', 'The LEV/USDC pool right now: {POOL}, which is {RATIO} of the market cap. The target is 15–20%. {PH}', '#poolhealth'],
     ['price swing volatile move moves moving drop pump why chart jump crash', 'The price comes from the LEV/USDC pool, which is still small next to the market cap, so a $50 trade is a big piece of it and moves the price a lot. As the pool grows toward its 15–20% target, each trade moves the price less. Every contribution and every trade\'s pool fee makes it deeper.', '#whymoves'],
-    ['treasury what is how much worth earn', 'The treasury sits in Raydium\'s main SOL/USDC pool and earns fees around the clock, whether LEV trades or not. 85% of its earnings compound, 10% goes to LEV (pool or buying), 5% is the owner\'s cut in USDC. Right now it\'s worth {TREAS}.', '#treasury'],
+    ['treasury what is how much worth earn', 'The treasury sits in dollars, in Raydium\'s USDC/USDT pool, and earns fees around the clock, whether LEV trades or not. 5% of its earnings is the owner\'s cut in USDC, holders get their share when there is volume, and the rest buys LEV on the chart. Right now it\'s worth {TREAS}.', '#treasury'],
     ['owner income cut paid how make money', 'The owner\'s only income is 5% of the treasury\'s earnings, paid in USDC, disclosed openly. Nothing is sold on the chart to pay it, and the owner never sells LEV.', '#treasury'],
     ['buyback buy back after sale sells', 'After sales, the bot buys LEV back with the buyback fund (half of the treasury\'s earnings in USDC). How much of each sale is bought back depends on the fund versus the day\'s sales. Buybacks only ever buy LEV. The bot also learns the best moment to buy back after a sale.', '#loop'],
     ['bot what does bot do daily run automatic', 'The Levitate bot runs every day: it collects the tax, sets holder rewards aside in USDC when volume allows, grows the treasury, adds to the LEV/USDC pool, buys back after sales, makes the hourly buys for contributors and pays bonuses. It learns from results and adjusts to slow, fast and sideways markets.', '#smart'],
