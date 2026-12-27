@@ -437,7 +437,7 @@ section.pg-hide{display:none}
   <h2>What Levitate is</h2>
   <p>Levitate is a Solana token built around one idea: every day, value is put back into the token's own liquidity, and a share of trading fees goes to holders in LEV. It starts small on purpose and keeps going.</p>
   <div class="grid">
-    <div class="stat"><small>Total supply</small><b>1,000,000,000</b><small>No new tokens can ever be made</small></div>
+    <div class="stat"><small>Total supply now</small><b id="supNow">about 167.7 million</b><small>Started at 1 billion · no new tokens can ever be made</small></div>
     <div class="stat"><small>Token tax</small><b>0%–9%</b><small>On every transfer; goes down as volume comes up</small></div>
     <div class="stat"><small>Rewards paid in</small><b>USDC</b><small>Sent to your wallet automatically</small></div>
     <div class="stat"><small>Main pool</small><b>Meteora</b><small>LEV / USDC</small></div>
@@ -475,7 +475,7 @@ section.pg-hide{display:none}
   </ul>
   <div class="note" id="taxNow">Reading the tax from the token…</div>
   <h3>Why the tax starts at 9%</h3>
-  <p><b>Volume decides the tax.</b> While trading is quiet, the pool earns very little from fees and a single buy-and-dump can hurt every holder. The 9% rate protects the chart during that stage: it makes quick flips a losing trade, and the LEV it collects is burned, which makes the supply smaller.</p>
+  <p><b>Volume decides the tax.</b> While trading is quiet, the pool earns very little from fees and a single buy-and-dump can hurt every holder. The 9% rate protects the chart during that stage: it makes quick flips a losing trade, and the LEV it collects is kept for the pool.</p>
   <p><b>As volume grows, the tax comes down.</b> More trading means more pool fees, so the project needs the tax less and less. At $10,000 a day the pool's own fees carry it and the tax is 0%. If volume falls, the tax goes back up to protect the chart again.</p>
   <p><b>You don't have to pay 9%.</b> <a href="#fund">Send to the Treasury Wallet</a> and you never pay more than 2.9%, whatever the rate on the chart is.</p>
   <p class="m">The bot checks every hour. Each change takes about 4 days to take effect on Solana, so everybody can see it coming.</p>
@@ -486,7 +486,7 @@ section.pg-hide{display:none}
     <li><b>Pool trading fees (10% of every trade, see <a href="#pool4">why 10%</a>)</b>: Meteora keeps a fifth and the rest goes back into the LEV/USDC pool by itself, so every trade makes it deeper.</li>
     <li><b>The owner</b> gets 5% of the treasury's earnings in USDC. The Treasury Wallet never sells LEV.</li>
   </ul>
-  <div class="note">Plainly: the tax is burned, the pool fee builds the pool, and holder rewards come from what the treasury earns, once there is enough volume.</div>
+  <div class="note">Plainly: the tax is kept for the pool, the pool fee builds the pool, and holder rewards come from what the treasury earns, once there is enough volume.</div>
 </section>
 
 <section id="rewards">
@@ -522,7 +522,7 @@ section.pg-hide{display:none}
   <p>We want you to know exactly what is guaranteed by code and what depends on the team keeping things running.</p>
   <table>
     <tr><th>Locked in the token (can't change)</th><th>Run by the Levitate bot (off-chain)</th></tr>
-    <tr><td>Total supply: 1B, no new tokens ever (mint authority removed)</td><td>Daily fee collection</td></tr>
+    <tr><td>No new tokens ever (mint authority removed)</td><td>Daily fee collection</td></tr>
     <tr><td>No freeze: nobody can freeze your LEV</td><td>Adding to liquidity</td></tr>
     <tr><td></td><td>Holder snapshots and automatic reward payouts</td></tr>
     <tr><td></td><td>Buybacks after sales and daily buybacks from treasury earnings</td></tr>
@@ -1285,16 +1285,40 @@ li[data-bps].next{list-style:"⏳ "}li[data-bps].next::after{content:"  ← comi
 </script>
 <script>
 // ASK LEVITATE (owner Dec 21, 12:35 PM): free, no sign-ups · type a question, get the closest answer from the site's own facts, with live numbers filled in
-(() => {
-  const T = id => (document.getElementById(id)?.textContent || '').trim();
-  const live = {
-    TAX: () => { const t = T('taxNow').replace(/\(read live from the token\)\.?/, '').trim(); return t && !/^Reading/.test(t) ? t.replace(/\.\.$/, '.').replace(/\s+/g, ' ') : 'The live tax is on the Fees & rewards page.'; },
-    PRICE: () => T('lvPrice') || 'see the Live page', MCAP: () => T('lvMcap').replace('Market cap ', '') || T('levCap') || 'see the Live page',
-    POOL: () => T('lvPool') ? `${T('lvPool')} (${T('lvPoolAmt')})` : 'see the Live page', RATIO: () => T('lvRatio') || T('phPct') || 'see Pool health',
-    TREAS: () => T('lvTreas') || 'see the Live page', DS: () => T('dsAmt') || '$0', PH: () => [T('phState'), T('phEta')].filter(Boolean).join(' ') || '',
-    CA: () => 'AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc', OPS: () => 'AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU',
-  };
-  const fill = s => s.replace(/\{(\w+)\}/g, (m, k) => live[k] ? live[k]() : m);
+/*QA-START*/ // owner Dec 27, 8:13 - 8:14 AM: ONE set of answers for the website AND Telegram (promo/qa.mjs reads this block from this file) · numbers are read live for every question
+function LEVQA() {
+  // ---- live numbers, read fresh when somebody asks (DexScreener + the Solana blockchain) ----
+  const CA9 = 'AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc', RP = 'https://solana-rpc.publicnode.com', PL = 'CpbQeNEEhviJgE5nmQeq2qdkT4349da3A6s8jFsctmEe', SEE = 'see the Live page';
+  const BIGW = [['8m…kEsL', 'CpBGLXxJPdQ2PC6Eg14yGuNCZywVXLPS2B4aS5sUkrY5'], ['61…5LFD', 'CHD9MRrwxQ44LQZQVCFRoxCj1weDBRdo151LywGVWRx4'], ['AA…YYCr', '8SaT2FTHHTtf5LmsusfstKJUCsQsauzkyyhbo5afJ3sX'], ['5U…2aEy', 'F6WxuavoPMMYjaCx5vUSM9DHmVbHUKrqjMvcsnCjhDgr'], ['3i…Z8cX', '6BYPt2M32PPgpWtuSVHNesUzqEkagp9oUhPe2fDR9k3M'], ['FN…vWqs', 'F6m2aJFqLgBkEJNd17G78pQvrGLMUMhJAbPaMRcHmng']];
+  // the news list: newest first · add a line here whenever something changes in the project
+  const NEWS = [
+    ['Dec 27', 'Buying through the Treasury Wallet: while the Treasury has spare LEV, 75% is bought on the chart and 25% comes from the Treasury. When it has none, 100% is bought on the chart.'],
+    ['Dec 27', 'The goal is every wallet under 3%. The list of the biggest wallets is on the website and updates by itself.'],
+    ['Dec 27', '46,997,982 more LEV burned. There are no more burns.'],
+    ['Dec 26', '785,257,009 LEV burned, 78.5% of the supply.'],
+    ['Dec 26', 'LEV now trades in a LEV/USDC pool, and the tax goes by trading volume.'],
+  ];
+  const L = { CA: CA9, OPS: 'AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU', NEWS: NEWS.map(n => `• ${n[0]}: ${n[1]}`).join('\n') };
+  const N = (v, d = 0) => v.toLocaleString('en-US', { maximumFractionDigits: d }), PC = v => v == null ? '…' : `${v >= 0 ? '+' : ''}${(+v).toFixed(1)}%`;
+  const call = (method, params) => fetch(RP, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) }).then(r => r.json()).then(j => { if (!j.result) throw new Error(method); return j.result; });
+  let at = 0, going = null;
+  const refresh = () => going || (Date.now() - at < 20e3 ? Promise.resolve(L) : (going = (async () => {
+    const t0 = Date.now();
+    await Promise.all([
+      (async () => { const v = (await call('getMultipleAccounts', [['C2Ey1gyjR7gqVdx5EoTye7aoDq796enzHxtHHAhQ7HXY', 'GXZHpzGHPm1dftY5Sr1m6zToSJ8au8ZZeK7KYEzw9BJ5', CA9, ...BIGW.map(w => w[1])], { encoding: 'jsonParsed' }])).value, am = a => +(a?.data?.parsed?.info?.tokenAmount?.uiAmount || 0), usdc = am(v[0]), lev = am(v[1]), mi = v[2].data.parsed.info, sup = +mi.supply / 10 ** mi.decimals, px = usdc / lev, cap = px * sup, liq = usdc * 2, r = 100 * liq / cap;
+        L.PRICE = '$' + px.toFixed(8).replace(/0+$/, ''); L.MCAP = '$' + N(cap); L.POOL = `$${N(liq)} ($${N(usdc, 2)} USDC + ${N(lev)} LEV)`; L.RATIO = r.toFixed(1) + '%'; L.PH = r >= 20 ? 'It is at the full 20% target.' : r >= 15 ? 'It is at the target. Next: 20%.' : 'It is below the 15% target.'; L.SUPPLY = N(sup); L.BURNED = N(1e9 - sup);
+        L.BIG = BIGW.map((w, i) => { const p = 100 * am(v[i + 3]) / sup; return `${p < 3 ? '✅' : '⏳'} ${w[0]} · ${p.toFixed(1)}%`; }).join('\n');
+        const fc = (mi.extensions || []).find(e => e.extension === 'transferFeeConfig')?.state, ep = await call('getEpochInfo', []), nw = fc.newerTransferFee, od = fc.olderTransferFee, on = ep.epoch >= nw.epoch ? nw : od, pf = b => +(b / 100).toFixed(1) + '%';
+        const hrs = ((nw.epoch - ep.epoch - 1) * ep.slotsInEpoch + ep.slotsInEpoch - ep.slotIndex) * 0.4 / 3600;
+        L.TAX = `The token tax is ${pf(on.transferFeeBasisPoints)} right now.${ep.epoch < nw.epoch && nw.transferFeeBasisPoints !== od.transferFeeBasisPoints ? ` It changes to ${pf(nw.transferFeeBasisPoints)} in about ${hrs >= 48 ? Math.round(hrs / 24) + ' days' : Math.max(1, Math.round(hrs)) + ' hours'}.` : ''}`; })().catch(() => {}),
+      (async () => { const p = ((await fetch('https://api.dexscreener.com/latest/dex/pairs/solana/' + PL).then(r => r.json())).pairs || [])[0]; if (!p) return; const c = p.priceChange || {}, t = p.txns?.h24 || {};
+        L.CHG = `${PC(c.h1 ?? 0)} in the last hour, ${PC(c.h6 ?? 0)} in 6 hours, ${PC(c.h24 ?? 0)} in 24 hours`; L.VOL = `$${N(p.volume?.h24 || 0)} traded in the last 24 hours, ${N(t.buys || 0)} buys and ${N(t.sells || 0)} sells`; })().catch(() => {}),
+      (async () => { const q = (await call('getMultipleAccounts', [['4o3no6TB9wKcT4aiPDzotbaFmJ68MbTuXRVDHqVyYnzw', 'BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU'], { encoding: 'base64' }])).value.map(a => new DataView(Uint8Array.from(atob(a.data[0]), c => c.charCodeAt(0)).buffer)), u = (v, o) => Number(v.getBigUint64(o, true)) + Number(v.getBigUint64(o + 8, true)) * 2 ** 64, s = k => 1.0001 ** (k / 2), lo = s(q[0].getInt32(73, true)), hi = s(q[0].getInt32(77, true)), Q = u(q[0], 81), x = u(q[1], 253) / 2 ** 64, a = Math.min(hi, Math.max(lo, x)); L.TREAS = '$' + N(Q * (1 / a - 1 / hi) / 1e6 + Q * (a - lo) / 1e6 / x ** 2, 2); })().catch(() => {}),
+    ]);
+    if (L.PRICE) at = t0; L.TIME = new Date().toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' }) + ' Central';
+    L.NOW = [`💰 Price ${L.PRICE || SEE}${L.CHG ? ` (${L.CHG})` : ''}`, `📊 Market cap ${L.MCAP || SEE}`, L.VOL ? `🔁 ${L.VOL}` : '', `💧 Liquidity pool ${L.POOL || SEE}${L.RATIO ? `, ${L.RATIO} of the market cap` : ''}`, L.TAX ? `🧾 ${L.TAX}` : '', L.SUPPLY ? `🔥 Supply ${L.SUPPLY} LEV, ${L.BURNED} burned` : '', L.TREAS ? `🏦 Treasury ${L.TREAS}` : ''].filter(Boolean).join('\n');
+    return L; })().finally(() => { going = null; })));
+  const fill = s => s.replace(/\{(\w+)\}/g, (m, k) => L[k] || SEE);
   // [keywords, answer, page link]
   const QA = [
     ['what is levitate lev project about explain idea website site token coin overview', 'Levitate ($LEV) is a Solana token built around one idea: every day, value is put back into the token\'s own liquidity, and a share of trading fees goes to holders in LEV. A bot runs it every day: it collects fees, builds the LEV/USDC pool, grows a treasury and buys back after sales.', '#what'],
@@ -1316,13 +1340,13 @@ li[data-bps].next{list-style:"⏳ "}li[data-bps].next::after{content:"  ← comi
     ['dump rule sell lose rewards', 'Dump rule: a wallet that sells 95% or more of its LEV within 24 hours loses its unpaid rewards (they go back to everyone else). Holders who stay get paid.', '#claim'],
     ['claim connect wallet sign scam', 'There\'s nothing to claim and you never connect your wallet or sign anything to get rewards: the bot sends them automatically. Anyone asking you to "claim" Levitate rewards on another site is a scam.', '#claim'],
     ['treasury wallet ops wallet sell dump owner sell tokens rug pull dev developer team dump us', 'No. The Treasury Wallet\'s bot has a block on every LEV sale: if anything tries to sell LEV from that wallet, the bot refuses it. It only buys LEV and pairs LEV with USDC in the pool. The owner\'s tokens are never sold on the chart.', '#supply'],
-    ['supply total how many tokens mint new', 'Total supply is 1,000,000,000 LEV, and no new tokens can ever be made (the mint authority is removed). Nobody can freeze your LEV either.', '#locked'],
+    ['supply total how many tokens mint new', 'There are {SUPPLY} LEV right now. It started at 1,000,000,000 and {BURNED} were burned. No new tokens can ever be made (the mint authority is removed), and nobody can freeze your LEV.', '#locked'],
     ['owner holds most why wallet holds 92 percent', 'Not anymore: on December 26, 2026 the project burned 785,257,009 LEV from its own wallet, 78.5% of the supply, and 46,997,982 more on December 27. There are no more burns. The LEV it has now is promised to a contributor or kept for the pool.', '#supply'],
-    ['safe safety locked freeze change guarantee risk', 'Locked in the token: 1B supply, no new tokens ever, no freeze. Run by the bot (off-chain): fee collection, adding liquidity, rewards, buybacks, buys for people who send to the Treasury Wallet. The owner can change the fee rate, but any change is visible on-chain and only starts after a delay. The bot runs as long as the owner keeps it running; everything it does is a normal on-chain transaction anyone can check.', '#locked'],
-    ['price current worth cost', 'LEV price right now: {PRICE}, market cap {MCAP}. Live from the blockchain on the Live page.', '#live'],
-    ['market cap mcap', 'Market cap right now: {MCAP}.', '#live'],
-    ['liquidity pool size how big deep pool health target 15 20', 'The LEV/USDC pool right now: {POOL}, which is {RATIO} of the market cap. The target is 15–20%. {PH}', '#poolhealth'],
-    ['price swing volatile move moves moving drop pump why chart jump crash', 'The price comes from the LEV/USDC pool. LEV is still a small token, so a $50 trade is a real piece of the pool and moves the price more than it would on a big coin. As the pool grows, each trade moves the price less. Every trade\'s pool fee makes it deeper.', '#whymoves'],
+    ['safe safety locked freeze change guarantee risk', 'Locked in the token: no new tokens ever, and nobody can freeze your LEV. Supply right now: {SUPPLY} LEV. Run by the bot (off-chain): fee collection, adding liquidity, rewards, buybacks, buys for people who send to the Treasury Wallet. The owner can change the fee rate, but any change is visible on-chain and only starts after a delay. The bot runs as long as the owner keeps it running; everything it does is a normal on-chain transaction anyone can check.', '#locked'],
+    ['price current worth cost', 'LEV is {PRICE} right now: {CHG}. Market cap {MCAP}. {VOL}.', '#live'],
+    ['market cap mcap', 'Market cap right now: {MCAP}, at a price of {PRICE}.', '#live'],
+    ['liquidity pool size how big deep pool health target 15 20', 'The liquidity pool has {POOL} right now, which is {RATIO} of the market cap. The target is 15–20%. {PH} 75/25 buys through the Treasury Wallet and every trade\'s pool fee make it deeper.', '#poolhealth'],
+    ['price swing volatile move moves moving drop pump why chart jump crash', 'Right now LEV is {PRICE}: {CHG}. The price comes from the LEV/USDC pool. LEV is still a small token, so a $50 trade is a real piece of the pool and moves the price more than it would on a big coin. As the pool grows, each trade moves the price less. Every trade\'s pool fee makes it deeper.', '#whymoves'],
     ['treasury what is how much worth earn', 'The treasury sits in dollars, in Raydium\'s USDC/USDT pool, and earns fees around the clock, whether LEV trades or not. 5% of its earnings is the owner\'s cut in USDC, holders get their share when there is volume, and the rest buys LEV on the chart. Right now it\'s worth {TREAS}.', '#treasury'],
     ['owner income cut paid how make money', 'The owner\'s only income is 5% of the treasury\'s earnings, paid in USDC, disclosed openly. Nothing is sold on the chart to pay it, and the owner never sells LEV.', '#treasury'],
     ['buyback buy back after sale sells', 'After sales, the bot buys LEV back with the buyback fund (half of the treasury\'s earnings in USDC). How much of each sale is bought back depends on the fund versus the day\'s sales. Buybacks only ever buy LEV. The bot also learns the best moment to buy back after a sale.', '#loop'],
@@ -1336,43 +1360,70 @@ li[data-bps].next{list-style:"⏳ "}li[data-bps].next::after{content:"  ← comi
     ['team who owner run project', 'Levitate is run by its owner with an automated bot. Everything the bot does is an on-chain transaction anyone can check, and the rules it follows are written on this site.', '#locked'],
     ['good investment buy now price prediction go up moon worth it', 'I can\'t give investment advice or price predictions. What I can tell you: how it works, the live numbers (price {PRICE}, market cap {MCAP}, pool {RATIO} of market cap) and the rules on this site. Only put in what you can afford to lose.', ''],
     ['network fee gas sol needed', 'Network fees for rewards and buys for people who send to the Treasury Wallet are paid for you, including opening your LEV account. You only need a little SOL for your own transactions.', '#claim'],
-    ['vesting lock locked tokens', 'What\'s locked by code: the 1B supply (no new tokens ever) and no freeze. See "What\'s locked" for exactly what is guaranteed and what the bot runs.', '#locked'],
+    ['vesting lock locked tokens', 'What\'s locked by code: no new tokens can ever be made, and nobody can freeze your LEV. See "What\'s locked" for exactly what is guaranteed and what the bot runs.', '#locked'],
+    ['update updates latest news new happening going status progress announcement today right now everything summary', 'RIGHT NOW ({TIME})\n{NOW}\n\nLATEST NEWS\n{NEWS}\n\nEvery post: t.me/Levitate_LEV', '#live'],
+    ['chart doing volume trading trades buys sells activity 24 hours up down today', 'The chart right now: LEV is {PRICE}, {CHG}. {VOL}. Market cap {MCAP}. Pool {POOL}.', '#live'],
+    ['biggest wallets whales whale large big holders list under 3 percent own', 'The biggest wallets right now:\n{BIG}\n\nThe goal is every wallet under 3%. The burn made the supply smaller, so their percent jumped. They can move some to another wallet, send some to the Treasury, or sell some. The Treasury Wallet, the pool and the founder\'s wallet aren\'t on this list.', '#bigBox'],
+    ['tax higher raise raised increase above over 9 max maximum highest limit cap go up', '9% is the most the bot will ever set the tax to. As trading volume grows it goes down, all the way to 0%. If volume drops it can go back up, but the bot never sets it over 9%. The tax setting is controlled by the project\'s Treasury Wallet, and any change shows on the blockchain days before it starts. {TAX}', '#fees'],
+    ['burn burned burning fire supply gone', '{BURNED} LEV have been burned, and {SUPPLY} are left. There are no more burns: the LEV the tax collects is kept for the pool.', '#burn'],
+    ['25 75 treasury lev split part comes from treasury tokens given spare', 'Normally 100% of your LEV is bought from the pool, on the chart. Only while the Treasury Wallet has spare LEV, 75% is bought on the chart and 25% comes from the Treasury, at the same price and with the same tax. The dollars from that 25% go into the pool with more LEV. We don\'t sell that LEV on the chart because it would push the price down for everybody.', '#treasury-lev'],
+    ['telegram channel chat group twitter x social community join official links', 'News: t.me/Levitate_LEV\nChat and questions: t.me/Levitate_Chat\nX: x.com/HiighMr\nWebsite: gohardallday88.github.io/flywheel', '#listings'],
   ];
-  const STOP = new Set('work works so much a an the is are was be do does did i me my you your it its of to in on for and or how what why when where which who can will would should could get there this that with about from at by lev levitate please'.split(' ')); // 'levitate' / 'lev' alone mean the whole project (see best())
-  const SYN = { fees: 'tax', fee: 'tax', taxes: 'tax', lp: 'pool', liquidity: 'pool', contribution: 'contribute', deposit: 'add', adding: 'add', buyback: 'buyback', buybacks: 'buyback', reward: 'rewards', holder: 'holders', mc: 'mcap', marketcap: 'mcap', ca: 'contract', wallet: 'wallet', selling: 'sell', sells: 'sell', sold: 'sell', dumping: 'dump', buying: 'buy', bought: 'buy', purchase: 'buy' };
-  const words = s => s.toLowerCase().replace(/[^a-z0-9% ]/g, ' ').split(/\s+/).filter(w => w && !STOP.has(w)).map(w => { w = SYN[w] || w; return w.length > 4 ? w.replace(/(ing|es|s)$/, '') : w; });
-  const IDX = QA.map(q => new Set(words(q[0])));
-  const DF = {}; IDX.forEach(s => s.forEach(w => DF[w] = (DF[w] || 0) + 1));
-  function best(q) {
-    const ws = words(q); if (!ws.length) return /lev|project|token|coin|site/i.test(q) ? [[0, 9]] : []; // owner Dec 22, 9:35 AM: "what is Levitate?" -> the overview
-    return QA.map((x, i) => [i, ws.reduce((a, w) => a + (IDX[i].has(w) ? Math.log(1 + QA.length / DF[w]) : 0), 0)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
-  }
-  const box = document.getElementById('askBox'); if (!box) return;
-  box.innerHTML = `<b style="font-size:18px">💬 Have a question? Ask Levitate</b><div class="m" style="font-size:14px;margin-bottom:8px">How it works, the tax, sending to the Treasury Wallet, rewards, live numbers… type it below.</div>
-    <form id="askF" style="display:flex;gap:8px"><input id="askQ" type="text" placeholder="e.g. What's the tax right now?" style="flex:1;width:auto" autocomplete="off"><button type="submit" style="background:var(--g);color:#0A0E0B;border:0;border-radius:10px;padding:0 16px;font-weight:700">Ask</button></form>
-    <div id="askA" style="margin-top:10px"></div>`;
-  // owner Dec 22, 9:35 AM: never a dead end · when a question isn't clear, ask what they want to know and offer the 6 parts of the project, each explained from its own section
   const TOP = [
     ['How Levitate works', ['what is levitate', 'bot what does', 'learn learning', 'stage levitate'], '#page-1'],
     ['The liquidity pool', ['add pool contribute', 'why add pool', 'bonus 60', 'liquidity pool size'], '#page-2'],
     ['Tax, fees & rewards', ['tax fee rate', 'where fee go', 'rewards holders', 'minimum hold'], '#page-3'],
     ['Treasury & buybacks', ['treasury what', 'buyback buy back', 'owner income'], '#page-4'],
     ['Supply & safety', ['supply total', 'safe safety', 'treasury wallet sell', 'claim connect'], '#page-5'],
+    ['Latest update', ['update updates', 'biggest wallets'], '#live'],
     ['Live numbers', ['price current', 'liquidity pool size', 'price swing'], '#page-6'],
   ];
+  const STOP = new Set('work works so much a an the is are was be do does did i me my you your it its of to in on for and or how what why when where which who can will would should could get there this that with about from at by lev levitate please'.split(' ')); // 'levitate' / 'lev' alone mean the whole project (see best())
+  const SYN = { fees: 'tax', fee: 'tax', taxes: 'tax', lp: 'pool', liquidity: 'pool', contribution: 'contribute', deposit: 'add', adding: 'add', buyback: 'buyback', buybacks: 'buyback', reward: 'rewards', holder: 'holders', mc: 'mcap', marketcap: 'mcap', ca: 'contract', wallet: 'wallet', selling: 'sell', sells: 'sell', sold: 'sell', dumping: 'dump', buying: 'buy', bought: 'buy', purchase: 'buy', whale: 'whales', raise: 'raise', liq: 'pool', supply: 'supply', vol: 'volume' };
+  const words = s => s.toLowerCase().replace(/[^a-z0-9% ]/g, ' ').split(/\s+/).filter(w => w && !STOP.has(w)).map(w => { w = SYN[w] || w; return w.length > 4 ? w.replace(/(ing|es|s)$/, '') : w; });
+  const IDX = QA.map(q => new Set(words(q[0])));
+  const DF = {}; IDX.forEach(s => s.forEach(w => DF[w] = (DF[w] || 0) + 1));
+  // the common questions go straight to the right answer: [what they typed, how the answer's keywords start]
+  const DIRECT = [
+    [/\b(what'?s|whats|anything|any|the|latest) (new|news|updates?|latest|happening|going on)\b|\bupdates?\b|\bgoing on\b|\bnews\b/i, 'update updates'],
+    [/\b(tax|fee)e?s?\b.*\b(above|over|higher|raise|max|more than|increase|go up)\b|\b(raise|increase|max|highest)\b.*\b(tax|fee)/i, 'tax higher'],
+    [/\bwhy\b.*\btax/i, 'why tax'], [/\btax(es)?\b.*\b(go|used?|spent)\b.*\bwhere\b|\bwhere\b.*\b(tax|fee)/i, 'where fee'], [/\b(what|whats|current|how much|now|down|lower)\b.*\btax/i, 'tax fee rate'], [/\btax(es)?\b.*\b(down|lower|now|right now|current)\b/i, 'tax fee rate'],
+    [/\b25 ?%|\b75\b|from the treasury\b/i, '25 75'], [/\block(ed)?\b/i, 'vesting lock'], [/\bliquidity\b|\bhow (big|deep).*pool|\bpool size\b/i, 'liquidity pool size'],
+    [/\bburn(ed|t|s)?\b/i, 'burn burned'], [/\bwhat('?s| is) the treasury\b(?! wallet)|\btreasury worth\b/i, 'treasury what is'], [/\bchart\b|\bvolume\b/i, 'chart doing'],
+    [/\b(who|team|dev|owner|founder)\b.*\b(made|runs?|created?|behind|is|are)\b.*\b(this|it|lev|levitate|team|dev|owner|project)\b/i, 'team who'],
+  ];
+  function best(q) {
+    const go9 = DIRECT.find(d => d[0].test(q) && !(d[1] === 'chart doing' && /\bwhy\b|\bhow (do|can|to).*buy/i.test(q)) && !(d[1] === '25 75' && !/treasury|split|25/i.test(q))); if (go9) { const k = QA.findIndex(x => x[0].startsWith(go9[1])); if (k >= 0) return [[k, 9]]; }
+    const ws = words(q); if (!ws.length) return /lev|project|token|coin|site/i.test(q) ? [[0, 9]] : []; // owner Dec 22, 9:35 AM: "what is Levitate?" -> the overview
+    return QA.map((x, i) => [i, ws.reduce((a, w) => a + (IDX[i].has(w) ? Math.log(1 + QA.length / DF[w]) : 0), 0)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+  }
+  return { QA, TOP, best, fill, refresh, L };
+}
+/*QA-END*/
+(() => {
+  const { QA, TOP, best, fill, refresh, L } = LEVQA();
+  const box = document.getElementById('askBox'); if (!box) return;
+  box.innerHTML = `<b style="font-size:18px">💬 Have a question? Ask Levitate</b><div class="m" style="font-size:14px;margin-bottom:8px">How it works, the tax, sending to the Treasury Wallet, rewards, the latest news and live numbers… type it below.</div>
+    <form id="askF" style="display:flex;gap:8px"><input id="askQ" type="text" placeholder="e.g. What's the tax right now?" style="flex:1;width:auto" autocomplete="off"><button type="submit" style="background:var(--g);color:#0A0E0B;border:0;border-radius:10px;padding:0 16px;font-weight:700">Ask</button></form>
+    <div id="askA" style="margin-top:10px"></div>
+    <div id="askNow" class="m" style="white-space:pre-wrap;font-size:14px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)">Reading the latest numbers…</div>
+    <div class="m" style="font-size:13px;margin-top:8px">The same answers in Telegram: ask in <a href="https://t.me/Levitate_Chat" target="_blank" rel="noopener">our chat</a> or <a href="https://t.me/levitate_lev_bot?start=ask" target="_blank" rel="noopener">ask our bot</a>.</div>`;
+  const now9 = () => { if (document.hidden) return; refresh().then(() => { const el = document.getElementById('askNow'); if (el && L.PRICE) el.textContent = `RIGHT NOW (${L.TIME})\n${L.NOW}`; const sn = document.getElementById('supNow'); if (sn && L.SUPPLY) sn.textContent = L.SUPPLY + ' LEV'; }).catch(() => {}); }; now9(); setInterval(now9, 60e3); document.addEventListener('visibilitychange', now9);
+  // owner Dec 22, 9:35 AM: never a dead end · when a question isn't clear, ask what they want to know and offer the 6 parts of the project, each explained from its own section
   function topics(A) {
     A.innerHTML = `<div style="margin-bottom:8px">Happy to explain. What would you like to know about Levitate? Pick one:</div><div style="display:flex;flex-wrap:wrap;gap:6px">${TOP.map((t, k) => `<button type="button" class="sec" data-t="${k}" style="font-size:13px;padding:6px 10px">${t[0]}</button>`).join('')}</div>`;
-    A.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const t = TOP[+b.dataset.t];
+    A.querySelectorAll('[data-t]').forEach(b => b.onclick = async () => { const t = TOP[+b.dataset.t]; A.textContent = 'Reading the latest numbers…'; await refresh().catch(() => {});
       const parts = t[1].map(k => QA.find(x => x[0].startsWith(k))).filter(Boolean).map(x => fill(x[1]));
       A.innerHTML = `<b>${t[0]}</b><div style="white-space:pre-wrap;margin-top:6px">${parts.map(x => '• ' + esc(x)).join('\n\n')}</div><div style="margin-top:8px"><a href="${t[2]}" class="m" style="font-size:13px">Open this page →</a> · <a href="#" class="m" style="font-size:13px" data-more>Something else</a></div>`;
       A.querySelector('[data-more]').onclick = e => { e.preventDefault(); topics(A); }; });
   }
   const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   const link = h => h ? ` <a href="${h}" class="m" style="font-size:13px">More on this →</a>` : '';
-  document.getElementById('askF').addEventListener('submit', e => {
+  document.getElementById('askF').addEventListener('submit', async e => {
     e.preventDefault(); const q = document.getElementById('askQ').value.trim(), A = document.getElementById('askA'); if (!q) return;
     const r = best(q);
     if (!r.length || r[0][1] < 1.2) { topics(A); return; }
+    A.textContent = 'Reading the latest numbers…'; await refresh().catch(() => {});
     const [i] = r[0];
     A.innerHTML = `<div style="white-space:pre-wrap">${esc(fill(QA[i][1]))}${link(QA[i][2])}</div>` + (r[1] && r[1][1] > r[0][1] * 0.7 ? `<details style="margin-top:6px"><summary class="m" style="cursor:pointer;font-size:13px">Related</summary>${r.slice(1, 3).map(([j]) => `<div style="margin-top:4px">• ${esc(fill(QA[j][1]))}${link(QA[j][2])}</div>`).join('')}</details>` : '');
   });
