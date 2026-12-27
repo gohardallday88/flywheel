@@ -1495,7 +1495,7 @@ header .fig.nj.away{opacity:0!important}
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = ms => new Promise(r => setTimeout(r, ms)), rnd = (a, b) => a + Math.random() * (b - a);
   const home = document.querySelector('header .fig.nj'), ext = still ? '-still.webp' : '.webp';
   const ME = ['kick', 'flip', 'fight', 'crouch', 'stand', 'power', 'sit'], RED = ['fight-red', 'power-red'];
-  const team = [{ me: 1, set: ME }, { set: ME }, ...(innerWidth >= 900 ? [{ set: RED }, { set: ME }] : [])];
+  const team = [{ me: 1, set: ME }, { set: ME }, ...(innerWidth >= 900 ? [{ set: ME }, { set: ME }] : [])];
   const C = 10, R = 8, seen = new Float32Array(C * R), live = window.ROAM = [];
   // where the words, buttons and boxes with numbers are on the screen right now
   const words = () => {
