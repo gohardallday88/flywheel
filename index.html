@@ -15,9 +15,9 @@ a{color:var(--g)}
 .wrap{max-width:920px;margin:0 auto;padding:0 20px}
 header{text-align:center;padding:56px 0 28px}
 :root{--lg:#39ff88;--lt:#c8ffe0;--lgs:rgba(57,255,136,.5)}
-header .fig{display:block;position:relative;margin:0 auto;width:min(66vw,280px);height:auto;aspect-ratio:7/10;overflow:visible;animation:hover 4.5s ease-in-out infinite;filter:drop-shadow(0 0 22px var(--lgs));transition:filter 3s ease}
+header .fig{display:block;position:relative;margin:0 auto;width:min(66vw,280px);height:auto;aspect-ratio:7/10;overflow:visible;animation:hover 9s ease-in-out infinite;filter:drop-shadow(0 0 22px var(--lgs));transition:filter 3s ease}
 header .fig *,.lev .bot *{transition:stop-color 3s,fill 3s,stroke 3s}
-.shadow{width:120px;height:16px;margin:4px auto 0;border-radius:50%;background:radial-gradient(var(--lgs,rgba(76,194,90,.45)),transparent 70%);animation:shadow 4.5s ease-in-out infinite}
+.shadow{width:120px;height:16px;margin:4px auto 0;border-radius:50%;background:radial-gradient(var(--lgs,rgba(76,194,90,.45)),transparent 70%);animation:shadow 9s ease-in-out infinite}
 @keyframes hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
 @keyframes shadow{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.7);opacity:.5}}
 #bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none}
@@ -31,7 +31,7 @@ h1{background:linear-gradient(180deg,#b8f5c0,#4CC25A);-webkit-background-clip:te
 .lev .ground{position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(180deg,#1d4a28,#0e2414);border-top:2px solid rgba(76,194,90,.5)}
 .lev .marks{position:absolute;left:10px;top:10px;bottom:46px;width:90px;font-size:12px;color:var(--m)}
 .lev .marks div{position:absolute;left:0;border-top:1px dashed rgba(76,194,90,.25);width:calc(100vw);padding-top:2px}
-.lev .bot{position:absolute;left:50%;width:76px;height:110px;margin-left:-38px;overflow:visible;transition:bottom 2.5s cubic-bezier(.2,.8,.2,1);animation:hover 4.5s ease-in-out infinite;filter:drop-shadow(0 0 14px var(--lgs))}
+.lev .bot{position:absolute;left:50%;width:76px;height:110px;margin-left:-38px;overflow:visible;transition:bottom 2.5s cubic-bezier(.2,.8,.2,1);animation:hover 9s ease-in-out infinite;filter:drop-shadow(0 0 14px var(--lgs))}
 .lev .beam{position:absolute;left:50%;bottom:46px;width:70px;margin-left:-35px;background:linear-gradient(0deg,rgba(76,194,90,.35),transparent);transition:height 2.5s cubic-bezier(.2,.8,.2,1),opacity 2.5s;border-radius:40px 40px 0 0}
 .lev .read{position:absolute;right:14px;top:12px;text-align:right;font-size:14px}
 .lev .read b{display:block;font-size:22px;color:var(--g)}
@@ -42,7 +42,7 @@ h1{background:linear-gradient(180deg,#b8f5c0,#4CC25A);-webkit-background-clip:te
 .stagebar span.on{color:#0A0E0B;background:var(--g);border-color:var(--g);font-weight:800;box-shadow:0 0 18px rgba(76,194,90,.6)}
 .stagebar span.done{color:var(--g);border-color:rgba(76,194,90,.5)}
 .halo{position:absolute;left:50%;width:150px;height:150px;margin-left:-75px;border-radius:50%;pointer-events:none;transition:bottom 2.5s cubic-bezier(.2,.8,.2,1);opacity:0}
-.orbit{position:absolute;inset:0;animation:spin 6s linear infinite}
+.orbit{position:absolute;inset:0;animation:spin 15s linear infinite}
 .orbit i{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d9ffe0,#4CC25A 60%,#1d6a2a);box-shadow:0 0 10px #4CC25A}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pulse{0%,100%{box-shadow:0 0 30px 6px rgba(76,194,90,.35)}50%{box-shadow:0 0 60px 18px rgba(76,194,90,.6)}}
@@ -131,20 +131,20 @@ section.pg-hide{display:none}
     x.clearRect(0, 0, W, H);
     // drifting color light
     const P = pal(ct()); x.globalCompositeOperation = 'lighter';
-    for (const b of blobs) { const cx = W * (b.ax + b.rx * Math.sin(t * b.sp * sp + b.ph)), cy = H * (b.ay + b.ry * Math.cos(t * b.sp * 0.8 * sp + b.ph * 1.3)), R = Math.max(W, H) * b.r, c = P[b.c];
+    for (const b of blobs) { const cx = W * (b.ax + b.rx * Math.sin(t * b.sp * 0.45 * sp + b.ph)), cy = H * (b.ay + b.ry * Math.cos(t * b.sp * 0.8 * sp + b.ph * 1.3)), R = Math.max(W, H) * b.r, c = P[b.c];
       const g = x.createRadialGradient(cx, cy, 0, cx, cy, R); g.addColorStop(0, `rgba(${c},${m && m.buy ? 0.16 + 0.08 * m.k : 0.12})`); g.addColorStop(1, `rgba(${c},0)`); x.fillStyle = g; x.fillRect(0, 0, W, H); }
     x.globalCompositeOperation = 'source-over';
     // network of light points
-    for (const n of nodes) { if (!still) { n.x += n.vx * sp; n.y += n.vy * sp; } if (n.x < -20) n.x = W + 20; if (n.x > W + 20) n.x = -20; if (n.y < -20) n.y = H + 20; if (n.y > H + 20) n.y = -20; }
+    for (const n of nodes) { if (!still) { n.x += n.vx * sp * 0.4; n.y += n.vy * sp * 0.4; } if (n.x < -20) n.x = W + 20; if (n.x > W + 20) n.x = -20; if (n.y < -20) n.y = H + 20; if (n.y > H + 20) n.y = -20; }
     x.lineWidth = 1;
     for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) { const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y); if (d < 140) { x.strokeStyle = `rgba(200,230,255,${(0.12 * (1 - d / 140)).toFixed(3)})`; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); } }
     x.fillStyle = 'rgba(220,240,255,.55)'; for (const n of nodes) { x.beginPath(); x.arc(n.x, n.y, 1.3, 0, 6.283); x.fill(); }
     // shooting stars at night, light streaks by day
     if (!still && t > nextStreak) { const fromL = Math.random() < 0.5; streaks.push({ x: fromL ? -50 : W * (0.3 + 0.7 * Math.random()), y: H * 0.05 + Math.random() * H * 0.4, vx: (fromL ? 1 : -1) * (9 + Math.random() * 6) * (fromL ? 1 : 1), vy: 2.5 + Math.random() * 2, life: 1 }); if (!fromL) streaks[streaks.length - 1].vx = -Math.abs(streaks[streaks.length - 1].vx); nextStreak = t + (night ? 6000 : 12000) / sp + Math.random() * 14000; }
-    for (const s of streaks) { s.x += s.vx; s.y += s.vy; s.life -= 0.012; const g = x.createLinearGradient(s.x, s.y, s.x - s.vx * 12, s.y - s.vy * 12); g.addColorStop(0, `rgba(255,255,255,${(0.9 * s.life).toFixed(2)})`); g.addColorStop(1, 'rgba(255,255,255,0)'); x.strokeStyle = g; x.lineWidth = night ? 2 : 1.4; x.beginPath(); x.moveTo(s.x, s.y); x.lineTo(s.x - s.vx * 12, s.y - s.vy * 12); x.stroke(); }
+    for (const s of streaks) { s.x += s.vx * 0.5; s.y += s.vy * 0.5; s.life -= 0.006; const g = x.createLinearGradient(s.x, s.y, s.x - s.vx * 12, s.y - s.vy * 12); g.addColorStop(0, `rgba(255,255,255,${(0.9 * s.life).toFixed(2)})`); g.addColorStop(1, 'rgba(255,255,255,0)'); x.strokeStyle = g; x.lineWidth = night ? 2 : 1.4; x.beginPath(); x.moveTo(s.x, s.y); x.lineTo(s.x - s.vx * 12, s.y - s.vy * 12); x.stroke(); }
     for (let i = streaks.length - 1; i >= 0; i--) if (streaks[i].life <= 0) streaks.splice(i, 1);
     // rings from the figure when something good happens
-    for (const r of rings) { if (r.d > 0) { r.d--; continue; } r.r += 4; r.a *= 0.965; x.strokeStyle = r.col; x.globalAlpha = r.a; x.lineWidth = 2; x.beginPath(); x.arc(r.x, r.y, r.r, 0, 6.283); x.stroke(); x.globalAlpha = 1; }
+    for (const r of rings) { if (r.d > 0) { r.d--; continue; } r.r += 1.8; r.a *= 0.984; x.strokeStyle = r.col; x.globalAlpha = r.a; x.lineWidth = 2; x.beginPath(); x.arc(r.x, r.y, r.r, 0, 6.283); x.stroke(); x.globalAlpha = 1; }
     for (let i = rings.length - 1; i >= 0; i--) if (rings[i].a < 0.03) rings.splice(i, 1);
   }
   requestAnimationFrame(frame);
@@ -277,7 +277,7 @@ section.pg-hide{display:none}
 <style>
 #burnStage{position:relative;isolation:isolate;height:430px;margin-top:14px;border-radius:12px;overflow:hidden;border:1px solid #4a1d18;background:radial-gradient(ellipse 62% 58% at 50% 92%,rgba(255,90,20,.24),transparent 70%),linear-gradient(180deg,#0a0506 0%,#170a0a 62%,#1f0e0b 100%)}
 #burnStage canvas{position:absolute;inset:0;width:100%;height:100%}
-#burnStage .bg1{object-fit:contain;position:absolute;width:136px;height:196px;margin:-98px 0 0 -68px;overflow:visible;transition:opacity .45s ease;will-change:left,top}
+#burnStage .bg1{object-fit:contain;position:absolute;width:136px;height:196px;margin:-98px 0 0 -68px;overflow:visible;transition:opacity 1.3s ease;will-change:left,top}
 #burnStage .bg1.far{width:100px;height:144px;margin:-72px 0 0 -50px}
 @media (max-width:560px){#burnStage .bg1{width:100px;height:144px;margin:-72px 0 0 -50px}#burnStage .bg1.far{width:78px;height:112px;margin:-56px 0 0 -39px}}
 #burnNum{position:absolute;left:0;right:0;top:16px;text-align:center;pointer-events:none;padding:0 14px;z-index:3}
@@ -295,7 +295,7 @@ section.pg-hide{display:none}
   // the guards are the ninjas, in red: ready while they watch, hands full of light when they bring the fire back
   const red = document.createElement('i'), NJG = k => 'nj/' + k + (still ? '-red-still' : '-red') + '.webp'; for (const k of ['fight', 'power']) new Image().src = NJG(k);
   let W = 0, H = 0, on = true, amount = 0; const D = Math.min(2, devicePixelRatio || 1), size = () => { W = stage.clientWidth; H = stage.clientHeight; cv.width = W * D; cv.height = H * D; }; size(); addEventListener('resize', size);
-  const n = innerWidth < 560 ? 3 : 4, G = []; for (let i = 0; i < n; i++) { const e = document.createElement('img'); e.alt = ''; e.className = 'bg1'; e.src = NJG('fight'); stage.appendChild(e); G.push({ e, a: [0.4, 3.0, 4.1, 5.3][i], off: i * 1.7, next: 2500 + i * 1900, hide: 0 }); }
+  const n = 1, G = []; for (let i = 0; i < n; i++) { const e = document.createElement('img'); e.alt = ''; e.className = 'bg1'; e.src = NJG('fight'); stage.appendChild(e); G.push({ e, a: [0.4, 3.0, 4.1, 5.3][i], off: i * 1.7, next: 2500 + i * 1900, hide: 0 }); }
   const fx = () => W / 2, fy = () => H - 74, F = [], S = [], R = [], E = [], C = [];
   // flame: 1 = full, 0 = nearly out · heat: how hard the guards glow
   let flame = 1, heat = 0, mode = 'burn', until = 5200, shown = -1;
@@ -348,11 +348,11 @@ section.pg-hide{display:none}
     for (const g of G) {
       g.a += 0.0032 * k; place(g, t);
       if (((t > g.next && mode === 'burn') || front(g)) && !g.hide) { g.hide = t; g.e.style.opacity = 0; R.push({ x: g.x, y: g.y, r: 8, l: 0.9 }); }
-      if (g.hide && t - g.hide > 620) { let best = -1, at = g.a; for (let q = 0; q < 30; q++) { const c = { a: Math.random() * 6.283 }; if (front(c)) continue; let d = 9; for (const o of G) if (o !== g) d = Math.min(d, Math.hypot(Math.cos(o.a) - Math.cos(c.a), 0.35 * (Math.sin(o.a) - Math.sin(c.a)))); d = Math.min(d, 0.75) + Math.random() * 0.1; if (d > best) { best = d; at = c.a; } } g.a = at; place(g, t); g.e.style.opacity = 1; R.push({ x: g.x, y: g.y, r: 8, l: 0.9 }); g.hide = 0; g.next = t + 4200 + Math.random() * 5200; }
+      if (g.hide && t - g.hide > 800) { let best = -1, at = g.a; for (let q = 0; q < 30; q++) { const c = { a: Math.random() * 6.283 }; if (front(c)) continue; let d = 9; for (const o of G) if (o !== g) d = Math.min(d, Math.hypot(Math.cos(o.a) - Math.cos(c.a), 0.35 * (Math.sin(o.a) - Math.sin(c.a)))); d = Math.min(d, 0.75) + Math.random() * 0.1; if (d > best) { best = d; at = c.a; } } g.a = at; place(g, t); g.e.style.opacity = 1; R.push({ x: g.x, y: g.y, r: 8, l: 0.9 }); g.hide = 0; g.next = t + 9000 + Math.random() * 9000; }
     }
     for (const p of R) { p.r += 2.6 * k; p.l -= 0.03 * k; } for (let i = R.length; i--;) if (R[i].l <= 0) R.splice(i, 1);
   }
-  let clock = 0, last = 0; const loop = t => { const dt = Math.min(50, t - (last || t)); last = t; if (on && W) { clock += dt; tick(clock, dt); draw(clock); } requestAnimationFrame(loop); };
+  let clock = 0, last = 0; const loop = t => { const dt = Math.min(50, t - (last || t)); last = t; if (on && W) { clock += dt * 0.45; tick(clock, dt * 0.45); draw(clock); } requestAnimationFrame(loop); };
   if (still) { for (let i = 0; i < 90; i++) tick(i * 16.7, 16.7); G.forEach(g => { g.e.style.opacity = 1; g.hide = 0; }); draw(1500); } else { new IntersectionObserver(e => { on = e[0].isIntersecting; if (on) size(); }).observe(stage); requestAnimationFrame(loop); }
   // burned = 1 billion minus what the token says exists · nothing is typed in by hand
   const M = v => v >= 1e6 ? (v / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' million' : Math.round(v).toLocaleString('en-US');
@@ -757,7 +757,7 @@ const LEV = { lo: 2, hi: 7 };
 (function () {
   const m = $("levMarks"), h = $("lev").clientHeight - 46 - 110;
   for (let e = LEV.lo; e <= LEV.hi; e++) { const d = document.createElement("div"); d.style.bottom = (h * (e - LEV.lo) / (LEV.hi - LEV.lo) + 46 - 46) + "px"; d.style.top = "auto"; d.textContent = "$" + (10 ** e >= 1e6 ? (10 ** e / 1e6) + "M" : 10 ** e >= 1e3 ? (10 ** e / 1e3) + "K" : 10 ** e); m.appendChild(d); }
-  for (let i = 0; i < 14; i++) { const c = document.createElement("div"); c.className = "coin"; c.innerHTML = "<svg class='infc' viewBox='-60 -60 120 120'><path d='"+INF_D+"' fill='none' stroke='#0A0E0B' stroke-width='12'/></svg>"; c.style.left = (8 + Math.random() * 84) + "%"; c.style.animationDuration = (6 + Math.random() * 8) + "s"; c.style.animationDelay = (-Math.random() * 12) + "s"; $("lev").appendChild(c); }
+  for (let i = 0; i < 14; i++) { const c = document.createElement("div"); c.className = "coin"; c.innerHTML = "<svg class='infc' viewBox='-60 -60 120 120'><path d='"+INF_D+"' fill='none' stroke='#0A0E0B' stroke-width='12'/></svg>"; c.style.left = (8 + Math.random() * 84) + "%"; c.style.animationDuration = (16 + Math.random() * 16) + "s"; c.style.animationDelay = (-Math.random() * 12) + "s"; $("lev").appendChild(c); }
 })();
 function levSet(mcap, ratio) {
   const box = $("lev"), h = box.clientHeight - 46 - 110;
@@ -787,7 +787,7 @@ const BG = window.BG = { speed: 1, count: 38, glyph: null }; // glyph: what floa
     while (P.length < BG.count) add();
     x.clearRect(0, 0, W, H);
     for (const p of P) {
-      if (!reduce) { p.f += p.v * BG.speed; if (p.f >= 1) { p.f = 0; p.x = Math.random(); p.y = Math.random(); p.g = BG.glyph; } } // fades faster while buys lead, slower while sells lead
+      if (!reduce) { p.f += p.v * BG.speed * 0.4; if (p.f >= 1) { p.f = 0; p.x = Math.random(); p.y = Math.random(); p.g = BG.glyph; } } // fades faster while buys lead, slower while sells lead
       const fade = Math.sin(Math.PI * p.f), px = p.x * W, py = p.y * H;
       if (p.g) { x.globalAlpha = Math.min(0.55, p.a * 2) * fade; x.font = `${p.r * 2.6}px system-ui, "Segoe UI Emoji", "Apple Color Emoji"`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(p.g, px, py); continue; }
       x.globalAlpha = p.a * fade; x.fillStyle = "#4CC25A"; x.beginPath(); x.arc(px, py, p.r, 0, 6.283); x.fill();
@@ -908,7 +908,7 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
       const b1 = p.txns?.h1?.buys || 0, s1 = p.txns?.h1?.sells || 0, net = b1 + s1 ? (b1 - s1) / (b1 + s1) : 0;
       const pool = (p.liquidity?.usd || 0) / Math.max(p.marketCap || p.fdv || 1, 1), full = Math.min(1, pool / 0.2);
       const f = box.querySelector('.pfig');
-      f.style.setProperty('--pd', (3 - 1.6 * net).toFixed(2) + 's');
+      f.style.setProperty('--pd', (7 - 3 * net).toFixed(2) + 's');
       f.style.setProperty('--pa', (0.25 + 0.75 * full).toFixed(2));
     } catch {}
   }
@@ -931,7 +931,7 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
     x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); const k = dpr(); x.setTransform(k, 0, 0, k, 0, 0);
     const r = fig.getBoundingClientRect();
     if (r.bottom > 0 && r.top < innerHeight) {
-      const ur = fig.querySelector('use')?.getBoundingClientRect() || r, cx = ur.left + ur.width / 2, top = r.top + r.height * 0.18, bot = r.bottom - r.height * 0.1, wd = r.width, ts = reduce ? 0 : t / 1000; // the drawing sits left of its box, so the center comes from the figure itself
+      const ur = fig.querySelector('use')?.getBoundingClientRect() || r, cx = ur.left + ur.width / 2, top = r.top + r.height * 0.18, bot = r.bottom - r.height * 0.1, wd = r.width, ts = reduce ? 0 : t / 2600; // the drawing sits left of its box, so the center comes from the figure itself
       const ry = bot + Math.sin(t / 900) * 3; x.strokeStyle = `rgba(${tint},0.35)`; x.lineWidth = 1.5; x.shadowColor = `rgba(${tint},0.6)`; x.shadowBlur = 14;
       x.beginPath(); x.ellipse(cx, ry, wd * 0.4, wd * 0.07, 0, 0, 6.283); x.stroke(); x.shadowBlur = 0;
       for (const s of S) { // air currents: a streak along a tilted orbit, its tail fading out
@@ -974,13 +974,13 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
   const cv = document.getElementById('season'), x = cv.getContext('2d'); let W, H; const P = [];
   const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; }; size(); addEventListener('resize', size);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, N = innerWidth < 600 ? 14 : 26;
-  const mk = y => ({ x: Math.random(), y: y ?? -0.05, s: 12 + Math.random() * 14, v: 0.0004 + Math.random() * 0.0008, w: Math.random() * 6.28, r: Math.random() * 6.28, a: 0.25 + Math.random() * 0.35, e: S.e[Math.floor(Math.random() * S.e.length)] });
+  const mk = y => ({ x: Math.random(), y: y ?? -0.05, s: 12 + Math.random() * 14, v: 0.00016 + Math.random() * 0.0003, w: Math.random() * 6.28, r: Math.random() * 6.28, a: 0.25 + Math.random() * 0.35, e: S.e[Math.floor(Math.random() * S.e.length)] });
   for (let i = 0; i < N; i++) P.push(mk(Math.random()));
   function draw(t) {
     x.clearRect(0, 0, W, H);
     const fr = document.querySelector('header .fig')?.getBoundingClientRect(), pad = 70; // owner Dec 23, 11:09 AM: the season stays in the background · nothing seasonal near the logo (levitation goes around him)
     for (const p of P) {
-      if (!reduce) { if (S.fly) { p.w += 0.01; p.x += Math.sin(p.w) * 0.0006; p.y += Math.cos(p.w * 0.7) * 0.0005; } else { p.y += p.v; p.w += 0.015; p.r += 0.01; if (p.y > 1.05) Object.assign(p, mk()); } }
+      if (!reduce) { if (S.fly) { p.w += 0.01; p.x += Math.sin(p.w) * 0.0006; p.y += Math.cos(p.w * 0.7) * 0.0005; } else { p.y += p.v; p.w += 0.006; p.r += 0.004; if (p.y > 1.05) Object.assign(p, mk()); } }
       const px = (p.x + (S.fly ? 0 : Math.sin(p.w) * 0.015)) * W, py = p.y * H;
       if (fr && px > fr.left - pad && px < fr.right + pad && py > fr.top - pad && py < fr.bottom + pad) continue;
       if (S.fly) { const g = 0.35 + 0.35 * Math.sin(t / 600 + p.r * 10); x.globalAlpha = g; x.fillStyle = S.col; x.shadowColor = S.col; x.shadowBlur = 12; x.beginPath(); x.arc(px, py, 2.5, 0, 6.283); x.fill(); x.shadowBlur = 0; continue; }
@@ -1083,10 +1083,10 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
     fx = s.fx; pts = Array.from({ length: s.n }, () => ({ x: Math.random(), y: Math.random(), r: Math.random(), v: 0.2 + Math.random(), p: Math.random() * 6.28 }));
   }
   (function draw() {
-    x.clearRect(0, 0, W, H); const t = Date.now() / 1000;
+    x.clearRect(0, 0, W, H); const t = Date.now() / 2600;
     if (fx === 'stars') for (const p of pts) { x.globalAlpha = 0.35 + 0.45 * Math.sin(t * p.v + p.p) ** 2; x.fillStyle = '#e8f0ff'; x.beginPath(); x.arc(p.x * W, p.y * H, 0.6 + p.r * 1.3, 0, 6.283); x.fill(); }
-    else if (fx === 'snow') for (const p of pts) { p.y += 0.0006 * p.v; p.x += 0.0003 * Math.sin(t + p.p); if (p.y > 1) p.y = 0; x.globalAlpha = 0.5; x.fillStyle = '#fff'; x.beginPath(); x.arc(p.x * W, p.y * H, 1 + p.r * 2, 0, 6.283); x.fill(); }
-    else if (fx === 'clouds' || fx === 'storm') { for (const p of pts) { p.x += 0.00008 * p.v; if (p.x > 1.2) p.x = -0.2; const cx = p.x * W, cy = (0.08 + p.y * 0.55) * H, rr = 40 + p.r * 90; x.globalAlpha = fx === 'storm' ? 0.16 : 0.08; x.fillStyle = fx === 'storm' ? '#8a96a8' : '#ffffff'; x.filter = 'blur(22px)'; x.beginPath(); for (let j = 0; j < 4; j++) { x.moveTo(cx + j * rr * 0.6 + rr, cy); x.arc(cx + j * rr * 0.6, cy + Math.sin(j) * rr * 0.2, rr * (0.7 + 0.2 * (j % 2)), 0, 6.283); } x.fill(); x.filter = 'none'; }
+    else if (fx === 'snow') for (const p of pts) { p.y += 0.00024 * p.v; p.x += 0.0003 * Math.sin(t + p.p); if (p.y > 1) p.y = 0; x.globalAlpha = 0.5; x.fillStyle = '#fff'; x.beginPath(); x.arc(p.x * W, p.y * H, 1 + p.r * 2, 0, 6.283); x.fill(); }
+    else if (fx === 'clouds' || fx === 'storm') { for (const p of pts) { p.x += 0.00003 * p.v; if (p.x > 1.2) p.x = -0.2; const cx = p.x * W, cy = (0.08 + p.y * 0.55) * H, rr = 40 + p.r * 90; x.globalAlpha = fx === 'storm' ? 0.16 : 0.08; x.fillStyle = fx === 'storm' ? '#8a96a8' : '#ffffff'; x.filter = 'blur(22px)'; x.beginPath(); for (let j = 0; j < 4; j++) { x.moveTo(cx + j * rr * 0.6 + rr, cy); x.arc(cx + j * rr * 0.6, cy + Math.sin(j) * rr * 0.2, rr * (0.7 + 0.2 * (j % 2)), 0, 6.283); } x.fill(); x.filter = 'none'; }
       if (fx === 'storm' && Math.random() < 0.002) { x.globalAlpha = 0.12; x.fillStyle = '#cfe0ff'; x.fillRect(0, 0, W, H); } }
     else if (fx === 'aurora') { for (const p of pts.slice(0, 60)) { x.globalAlpha = 0.5 * p.r; x.fillStyle = '#e8f0ff'; x.fillRect(p.x * W, p.y * H * 0.7, 1.2, 1.2); }
       for (let b = 0; b < 3; b++) { x.globalAlpha = 0.10; x.strokeStyle = ['#39ff88', '#2bd4c0', '#7a6bff'][b]; x.lineWidth = 60; x.beginPath(); for (let i = 0; i <= 40; i++) { const xx = i / 40 * W, yy = H * (0.22 + b * 0.07) + Math.sin(i / 5 + t * 0.3 + b) * 40 + Math.sin(i / 11 + t * 0.17) * 30; i ? x.lineTo(xx, yy) : x.moveTo(xx, yy); } x.stroke(); } }
@@ -1152,7 +1152,7 @@ header .fig.sink{animation:sink 1.6s ease 1 !important}
 @media (prefers-reduced-motion: reduce){#orbitFx span{animation:none}}
 /* owner Dec 27, 5:02 AM: THE NINJAS */
 header .fig.nj .njl{position:absolute;inset:0;transition:transform 1.8s cubic-bezier(.3,0,.2,1)}
-header .fig.nj img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:url(#njTint);transition:opacity .45s ease,transform .45s cubic-bezier(.6,0,.3,1)}
+header .fig.nj img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:url(#njTint);transition:opacity 1.5s ease,transform 1.5s cubic-bezier(.5,0,.3,1)}
 header .fig.nj img.gone{opacity:0;transform:scale(.55,1.25)}
 header .awy .fig{width:min(36vw,170px)!important}
 .lev img.bot{object-fit:contain;filter:url(#njTint) drop-shadow(0 0 14px var(--lgs))}
@@ -1168,7 +1168,7 @@ header .fig.nj canvas{position:absolute;left:-15%;top:0;width:130%;height:100%;p
   let rank = 0, cur = '', key = '', n = 0, col = [234, 241, 255], from = col, to = col, t0 = 0, busy = false, next = null, seen = false;
   const paint = c => { M.setAttribute('values', c.map(v => { v /= 255; return `${(1.1628 - 1.1628 * v).toFixed(4)} ${(1.1628 * v - 0.1628).toFixed(4)} 0 0 0`; }).join(' ') + ' 0 0 0 1 0'); };
   const load = m => new Promise(ok => { const i = new Image(); i.onload = i.onerror = () => ok(); i.src = DIR + m + (still ? '-still' : '') + '.webp'; });
-  async function go(m) { if (busy) { next = m; return; } if (m === cur) return; busy = true; await load(m); if (cur) { img.classList.add('gone'); window.LEVFX?.('ring', `rgb(${col.map(Math.round)})`); await new Promise(r => setTimeout(r, 460)); } img.src = DIR + m + (still ? '-still' : '') + '.webp'; cur = m; await img.decode?.().catch(() => {}); img.classList.remove('gone'); await new Promise(r => setTimeout(r, 500)); busy = false; if (next) { const x = next; next = null; go(x); } }
+  async function go(m) { if (busy) { next = m; return; } if (m === cur) return; busy = true; await load(m); if (cur) { img.classList.add('gone'); window.LEVFX?.('ring', `rgb(${col.map(Math.round)})`); await new Promise(r => setTimeout(r, 1550)); } img.src = DIR + m + (still ? '-still' : '') + '.webp'; cur = m; await img.decode?.().catch(() => {}); img.classList.remove('gone'); await new Promise(r => setTimeout(r, 500)); busy = false; if (next) { const x = next; next = null; go(x); } }
   window.NJ = {
     pose(k, fresh) { if (k === key && !fresh) return; const L = MOVES[k] || MOVES.pray; key = k; go(L[n++ % L.length]); },
     cap(mc) { if (!(mc > 0)) return; let r = 0; RANKS.forEach((x, i) => { if (mc >= x[0]) r = i; }); if (r === rank && seen) return; const up = r > rank; rank = r; seen = true; from = col; to = rgb(RANKS[r][2]); t0 = performance.now(); lay.style.transform = `translateY(${-r * 5}px)`; if (up) window.LEVFX?.('ring', '#' + RANKS[r][2]); },
@@ -1178,7 +1178,7 @@ header .fig.nj canvas{position:absolute;left:-15%;top:0;width:130%;height:100%;p
   let W = 0, H = 0; const size = () => { const b = B.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = Math.max(1, Math.round(B.clientWidth * d)); H = Math.max(1, Math.round(B.clientHeight * d)); for (const c of [B, F]) { c.width = W; c.height = H; } }; size(); addEventListener('resize', size);
   const bx = B.getContext('2d'), fx = F.getContext('2d'); let last = '';
   (function draw(now) { requestAnimationFrame(draw); if (document.hidden) return; const k = Math.min(1, (now - t0) / 2500); if (t0) { col = from.map((v, i) => v + (to[i] - v) * k); const s = col.map(Math.round).join(); if (s !== last) { last = s; paint(col); } }
-    bx.clearRect(0, 0, W, H); fx.clearRect(0, 0, W, H); const w = RANKS[rank][1], a0 = still ? -0.6 : now / 4200, step = 0.21, R = W * 0.36, cy = H * 0.60 - rank * 5 * (H / 600), c = `rgb(${col.map(v => Math.round(v + (255 - v) * 0.35))})`;
+    bx.clearRect(0, 0, W, H); fx.clearRect(0, 0, W, H); const w = RANKS[rank][1], a0 = still ? -0.6 : now / 11000, step = 0.21, R = W * 0.36, cy = H * 0.60 - rank * 5 * (H / 600), c = `rgb(${col.map(v => Math.round(v + (255 - v) * 0.35))})`;
     for (let q = 0; q < 2; q++) for (let i = 0; i < w.length; i++) { const a = a0 - (i - (w.length - 1) / 2) * step + q * Math.PI, z = Math.sin(a), g = z > 0 ? fx : bx, sc = 0.72 + 0.28 * z; g.save(); g.translate(W / 2 + Math.cos(a) * R, cy + z * H * 0.045 + Math.sin(a * 2 + now / 1500) * H * 0.006); g.scale(Math.max(0.12, Math.abs(z)) * sc, sc); g.globalAlpha = z > 0 ? 0.35 + 0.6 * z : 0.22; g.font = `800 ${Math.round(H * 0.040)}px system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = c; g.shadowBlur = H * 0.022; g.fillStyle = c; g.fillText(w[i], 0, 0); g.restore(); }
   })(performance.now());
 })();
@@ -1481,10 +1481,10 @@ function LEVQA() {
 .gdc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:center;margin:0 0 14px;padding:14px;border:1px solid #ff5a4d;border-radius:14px;background:linear-gradient(180deg,#0a0304,#1c0806);box-shadow:0 0 26px -8px #ff3528}
 .gate{position:relative;width:100%;aspect-ratio:640/300;overflow:hidden}
 .gate svg{position:absolute;inset:0;width:100%;height:100%}
-.gate img{position:absolute;bottom:-3%;height:88%;width:auto;aspect-ratio:7/10;object-fit:contain;filter:drop-shadow(0 0 12px rgba(255,60,40,.6));animation:grd 3.4s ease-in-out infinite alternate}
+.gate img{position:absolute;bottom:-3%;height:88%;width:auto;aspect-ratio:7/10;object-fit:contain;filter:drop-shadow(0 0 12px rgba(255,60,40,.6));animation:grd 7s ease-in-out infinite alternate}
 .gate .gl{left:1%}.gate .gr{right:1%;transform:scaleX(-1)}
-.gfire{transform-origin:320px 292px;animation:gfl 1.7s ease-in-out infinite alternate}
-.gtok g{animation:gtk 3s ease-in-out infinite alternate}.gtok g:nth-child(2){animation-delay:-1s}.gtok g:nth-child(3){animation-delay:-2s}
+.gfire{transform-origin:320px 292px;animation:gfl 4s ease-in-out infinite alternate}
+.gtok g{animation:gtk 7s ease-in-out infinite alternate}.gtok g:nth-child(2){animation-delay:-1s}.gtok g:nth-child(3){animation-delay:-2s}
 @keyframes grd{from{filter:drop-shadow(0 0 7px rgba(255,60,40,.45))}to{filter:drop-shadow(0 0 17px rgba(255,60,40,.85))}} /* they stand still, only the glow breathes */
 @keyframes gfl{0%{transform:scale(.93,.9);opacity:.8}50%{transform:scale(1.02,1.05);opacity:1}100%{transform:scale(.97,.98);opacity:.88}}
 @keyframes gtk{to{transform:translateY(-9px)}}
@@ -1516,13 +1516,16 @@ function LEVQA() {
 <style>
 /* owner Dec 27, 8:29 AM: THE NINJAS GO EVERYWHERE */
 .rnj{position:fixed;left:0;top:0;z-index:6;pointer-events:none;opacity:0}
-.rnj img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .38s ease,transform .38s cubic-bezier(.6,0,.3,1)}
+.rnj img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity 1.8s ease,transform 1.8s cubic-bezier(.5,0,.3,1)}
 
-.rnj.off img{opacity:0;transform:scale(.4,1.35)}
+.rnj.off img{opacity:0;transform:scale(.82,1.1)}
 .rnj::before{content:"";position:absolute;left:50%;top:50%;width:120%;aspect-ratio:1;margin:-60% 0 0 -60%;border-radius:50%;background:radial-gradient(circle,var(--rc,rgba(234,241,255,.75)),transparent 62%);opacity:0;transform:scale(.2)}
-.rnj.puff::before{animation:rpuff .55s ease-out}
+.rnj.grdn::after{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 300'%3E%3Cg fill='%23b3261c'%3E%3Cpath d='M42 96h18l4 196H34zM150 96h18l8 196h-30z'/%3E%3Crect x='24' y='92' width='162' height='13'/%3E%3Cpath d='M4 58Q105 80 206 58l-6 22Q105 96 10 80z'/%3E%3C/g%3E%3Cpath d='M0 50Q105 74 210 50l-4 11Q105 84 4 61z' fill='%23160403'/%3E%3Cg stroke='%231a0504' stroke-width='5'%3E%3Cpath d='M76 112v180M96 112v180M115 112v180M134 112v180M62 150h86M62 240h86'/%3E%3C/g%3E%3C/svg%3E") center bottom/contain no-repeat;opacity:.85;transition:opacity 1.8s ease}
+.rnj.grdn.off::after{opacity:0}
+.rnj.grdn img{transform-origin:50% 100%;scale:.86}
+.rnj.puff::before{animation:rpuff 2.4s ease-out}
 @keyframes rpuff{0%{opacity:0;transform:scale(.2)}30%{opacity:.85}100%{opacity:0;transform:scale(1.25)}}
-header .fig.nj{transition:opacity .35s}
+header .fig.nj{transition:opacity 1.6s}
 header .fig.nj.away{opacity:0!important}
 </style>
 <script>
@@ -1531,8 +1534,10 @@ header .fig.nj.away{opacity:0!important}
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = ms => new Promise(r => setTimeout(r, ms)), rnd = (a, b) => a + Math.random() * (b - a);
   const home = document.querySelector('header .fig.nj'), ext = still ? '-still.webp' : '.webp';
-  const ME = ['kick', 'flip', 'fight', 'crouch', 'stand', 'power', 'sit'], RED = ['fight-red', 'power-red'];
-  const team = [{ me: 1, set: ME }, { set: ME }, ...(innerWidth >= 900 ? [{ set: ME }, { set: ME }] : [])];
+  const ME = ['kick', 'flip', 'fight', 'crouch', 'stand', 'power', 'sit'];
+  const team = [{ me: 1 }, {}]; // owner Dec 27, 9:15 AM: only two at a time, and always two DIFFERENT ones (one DESHI + one guard now, more kinds as they unlock)
+  const top = () => window.NJOPEN ?? 0, seenEl = id => { const e = document.getElementById(id), b = e?.getBoundingClientRect(); return !!b && b.height > 0 && b.bottom > 0 && b.top < innerHeight; };
+  let deck = []; const kindFor = o => { const other = live.find(q => q !== o)?.kind; let P = [...Array(top() + 1).keys()]; if (!seenEl('guardCard') && !seenEl('burnStage')) P.push('G'); /* guards are already on the screen there */ P = P.filter(k => k !== other); if (!P.length) return null; deck = deck.filter(k => P.includes(k)); if (!deck.length) deck = P.sort(() => Math.random() - 0.5); return deck.pop(); };
   const C = 10, R = 8, seen = new Float32Array(C * R), live = window.ROAM = [];
   // where the words, buttons and boxes with numbers are on the screen right now
   const words = () => {
@@ -1556,25 +1561,25 @@ header .fig.nj.away{opacity:0!important}
       for (let k = 0; k < 90; k++) { const x = rnd(0, W - w), y = rnd(0, H - h); if (hit(B, x, y, w, h)) continue;
         let v = 0, c = 0; cells(x, y, w, h, i => { v += seen[i]; c++; }); const sc = -v / Math.max(1, c) + s * 0.9 + Math.random() * 0.4; if (!best || sc > best.sc) best = { sc, x, y, w, h }; } }
     return best; }
-  const load = m => new Promise(ok => { const i = new Image(); i.onload = i.onerror = () => ok(); i.src = 'nj/' + m + ext; });
-  // owner Dec 27, 8:45 AM: every unlocked level takes its turn on the screen, locked ones never show
-  let deck = []; const bag = () => { const n = (window.NJOPEN ?? 0) + 1; deck = deck.filter(i => i < n); if (!deck.length) deck = [...Array(n).keys()].sort(() => Math.random() - 0.5); return deck.pop(); };
+  const load = m => new Promise(ok => { const i = new Image(); i.onload = i.onerror = () => ok(); i.src = 'nj/' + m; });
   async function run(o, i) {
-    const el = document.createElement('div'), im = document.createElement('img'); el.className = 'rnj off' + (o.set === RED ? '' : ' t'); el.setAttribute('aria-hidden', 'true'); im.alt = ''; el.append(im); document.body.append(el); live.push(o); let last = '', hops = 0;
-    o.out = async () => { if (!o.box) return; o.box = null; el.classList.remove('puff'); void el.offsetWidth; el.classList.add('off', 'puff'); await wait(400); if (!o.box) { el.style.opacity = 0; el.classList.remove('puff'); } };
-    await wait(1500 + i * 1700);
+    const el = document.createElement('div'), im = document.createElement('img'); el.className = 'rnj off'; el.setAttribute('aria-hidden', 'true'); im.alt = ''; el.append(im); document.body.append(el); live.push(o); if (o.me && home) o.kind = top(); let last = '', hops = 0;
+    o.out = async () => { if (!o.box) return; o.box = null; el.classList.remove('puff'); void el.offsetWidth; el.classList.add('off', 'puff'); await wait(1900); if (!o.box) { el.style.opacity = 0; el.classList.remove('puff'); } };
+    await wait(9000 + i * 6000);
     for (;;) {
       if (document.hidden) { await wait(1500); continue; }
-      if (o.me && home) { const b = home.getBoundingClientRect(), vis = b.bottom > 40 && b.top < innerHeight; // the main ninja: a few places around the screen, then back home for a moment
-        if (hops >= 4 && vis) { hops = 0; home.classList.remove('away'); await wait(rnd(5000, 7500)); continue; }
-        if (!home.classList.contains('away')) { home.classList.add('away'); if (vis) window.LEVFX?.('ring', 'rgba(234,241,255,.9)'); await wait(380); } hops++; }
-      let m; do m = o.set[Math.floor(Math.random() * o.set.length)]; while (m === last && o.set.length > 1); last = m; await load(m); im.src = 'nj/' + m + ext; const lv = o.set === RED ? -1 : o.me ? (window.NJOPEN ?? 0) : bag(); im.style.filter = lv < 0 ? '' : `url(#njL${lv})`; await im.decode?.().catch(() => {});
-      const p = spot(o); if (!p) { if (o.me && home) home.classList.remove('away'); await wait(2500); continue; }
-      o.box = [p.x, p.y, p.w, p.h]; el.style.width = p.w + 'px'; el.style.height = p.h + 'px'; el.style.setProperty('--rc', o.set === RED ? 'rgba(255,60,40,.75)' : `#${window.NJLV[lv][2]}bb`); el.style.transform = `translate(${p.x}px,${p.y}px) scaleX(${p.x + p.w / 2 > innerWidth / 2 ? -1 : 1})`; el.style.opacity = 1; void el.offsetWidth; el.classList.remove('off'); el.classList.add('puff');
+      if (o.me && home) { const b = home.getBoundingClientRect(), vis = b.bottom > 40 && b.top < innerHeight, twin = live.find(q => q !== o)?.kind === top(); // the main ninja: a few places around the screen, then back home for a while
+        if (hops >= 2 && vis && !twin) { hops = 0; o.kind = top(); home.classList.remove('away'); await wait(rnd(30000, 45000)); continue; }
+        if (!home.classList.contains('away')) { home.classList.add('away'); if (vis) window.LEVFX?.('ring', 'rgba(234,241,255,.9)'); await wait(1700); } hops++; }
+      const kd = kindFor(o); if (kd === null) { o.kind = undefined; await wait(4000); continue; } o.kind = kd; const G = kd === 'G'; el.classList.toggle('grdn', G);
+      let m; do m = ME[Math.floor(Math.random() * ME.length)]; while (m === last); last = m; const src = G ? 'fight-red-still.webp' : m + ext; await load(src); im.src = 'nj/' + src; im.style.filter = G ? '' : `url(#njL${kd})`; await im.decode?.().catch(() => {});
+      const p = spot(o); if (!p) { o.kind = undefined; if (o.me && home) { o.kind = top(); home.classList.remove('away'); } await wait(6000); continue; }
+      o.box = [p.x, p.y, p.w, p.h]; el.style.width = p.w + 'px'; el.style.height = p.h + 'px'; el.style.setProperty('--rc', G ? 'rgba(255,60,40,.75)' : `#${window.NJLV[kd][2]}bb`); el.style.transform = `translate(${p.x}px,${p.y}px) scaleX(${p.x + p.w / 2 > innerWidth / 2 ? -1 : 1})`; el.style.opacity = 1; void el.offsetWidth; el.classList.remove('off'); el.classList.add('puff');
       cells(p.x, p.y, p.w, p.h, c => { seen[c] += 1; });
-      const t1 = performance.now() + (still ? 9000 : rnd(2600, 5200)); while (performance.now() < t1 && o.box) await wait(150);
-      await o.out(); await wait(rnd(150, 900)); } }
-  let sT = 0; const check = () => { if (sT) return; sT = setTimeout(() => { sT = 0; if (document.hidden) return; const B = words(); for (const o of live) if (o.box && hit(B, ...o.box)) o.out(); }, 60); };
+      const t1 = performance.now() + (still ? 9000 : rnd(16000, 28000)); while (performance.now() < t1 && o.box) await wait(150);
+      await o.out(); o.kind = undefined; await wait(rnd(4000, 9000)); } }
+  const quick = o => { const im = o.el?.firstChild; if (im) { im.style.transition = 'opacity .25s'; setTimeout(() => { im.style.transition = ''; }, 2100); } o.out(); };
+  let sT = 0; const check = () => { if (sT) return; sT = setTimeout(() => { sT = 0; if (document.hidden) return; const B = words(); for (const o of live) if (o.box && (hit(B, ...o.box) || o.kind === 'G' && (seenEl('guardCard') || seenEl('burnStage')))) quick(o); }, 60); };
   addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); setInterval(check, 1200);
   window.ROAMT = { words, hit, seen }; team.forEach(run);
 })();
