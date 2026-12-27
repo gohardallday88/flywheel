@@ -403,6 +403,7 @@ section.pg-hide{display:none}
     ['🪙 LEV token', 'AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc', 'token', 'the token itself: supply, holders, fee settings'],
     ['🏦 Treasury + ops wallet', 'AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU', 'account', 'collects the tax, holds the liquidity positions and the treasury. The bots run from it, so it is busy'],
     ['💧 LEV liquidity pool', 'CpbQeNEEhviJgE5nmQeq2qdkT4349da3A6s8jFsctmEe', 'account', 'the Meteora LEV/USDC pool everyone trades in', 'https://dexscreener.com/solana/CpbQeNEEhviJgE5nmQeq2qdkT4349da3A6s8jFsctmEe'],
+    ['🔒 Meteora pool vault', 'HLnpSz9h2S4hiLQ43rnSD9XkcUThA7B8hQMKmDaiTLcC', 'account', 'Meteora’s pool account. It holds the LEV and USDC inside the pool. It isn’t a person or a bot and it isn’t a holder: only trades move it'],
     ['📈 Treasury position', '4o3no6TB9wKcT4aiPDzotbaFmJ68MbTuXRVDHqVyYnzw', 'account', 'the treasury’s USDC/USDT position on Raydium']
   ];
   const box = document.querySelector('#wallets .wl'), sh = a => a.slice(0, 4) + '…' + a.slice(-4);
@@ -585,6 +586,21 @@ section.pg-hide{display:none}
     <li><b>The rest buys LEV on the chart</b>, a small buy every hour. The buys get bigger when volume picks up and go back down when it slows. The LEV pool's own fees pay for most of them.</li>
   </ul>
   <p><b>Why:</b> trading fees only come when people trade. The treasury earns even on quiet days, so there is always something pushing LEV up, a little at a time, forever. The bigger it gets, the bigger that push.</p>
+  <h3 style="margin-top:18px">Built to run forever</h3>
+  <p>The treasury's money earns from people trading dollar coins, and that trading never stops. It doesn't need anyone to trade LEV. Those earnings pay for the LEV buys, the pool and the rewards. Only two things set how fast it grows:</p>
+  <ul>
+    <li><b>How big the treasury is.</b> More money in the treasury = more earned every day.</li>
+    <li><b>The bot always running.</b> It's moving to a server that runs 24/7.</li>
+  </ul>
+  <p><b>The math</b> (if the treasury earns about 4% a year; the real rate moves up and down):</p>
+  <ul>
+    <li>The bot's network fees: about <b>$62 a year</b> (17¢ a day).</li>
+    <li>Treasury of <b>$1,550</b>: it pays all of its own costs, forever.</li>
+    <li>Treasury of <b>$11,000</b> (SOKE, the last level): about $440 a year, about $378 after costs, for LEV buys and rewards.</li>
+    <li>Every extra <b>$10,000</b> in the treasury = about <b>$400 a year</b> more pushing LEV up.</li>
+  </ul>
+  <p><b>The rules that keep it safe forever:</b> the treasury's main money is never spent, only what it earns · no more burns (the treasury's LEV is used for the pool and the 25% part of every Treasury Wallet buy) · the LEV pool is kept at 15 to 20% of the market cap as LEV grows, so it can take big sales.</p>
+  <p><b>The biggest wallets:</b> since the burn, three wallets hold about 9%, 5% and 5% of all LEV. If the 9% wallet sold everything at once into today's pool, the price would drop about 60%. That's why the one-time goal is getting them <a href="#bigBox">under 3%</a>, and why the pool stays deep while they're big.</p>
 </section>
 
 <section id="fund">
@@ -1406,6 +1422,7 @@ function LEVQA() {
     ['same tax every wallet discount reduction', 'The tax is the same for every wallet. The token has one tax setting, so it can\'t be lower for one wallet than for another.\n\nTwo things lower it, and both are open to everybody:\n• Buy by sending to the Treasury Wallet, and you never pay more than 2.9% tax on that buy.\n• The tax comes down for everyone as the Treasury unlocks the ninja levels, to 0% at SOKE.\n\n{TAX}', '#fees'],
     ['liquidity locked lock pool lp', 'The pool\'s liquidity isn\'t locked by a contract. The project\'s share of it is held by the Treasury Wallet, which the owner controls, and anyone can watch it on the blockchain.\n\nWhat is locked for good: no new LEV can ever be made, and nobody can freeze your LEV.', '#locked'],
     ['rug scam trust legit honeypot', 'Here\'s what you can check yourself.\n\nCan\'t happen: nobody can make more LEV, and nobody can freeze your wallet or stop you from selling.\n\nDepends on the owner: the tax setting, the Treasury, the project\'s LEV and its share of the pool. The bot is set to refuse any sale of the Treasury\'s LEV on the chart, and every wallet the project uses is public. The project hasn\'t had an outside audit.\n\nLEV is a very small token, so only put in what you can afford to lose.', '#locked'],
+    ['forever run sustain sustainable last long term future keep going', 'Levitate is built to run forever. The Treasury\'s money sits in a dollar-coin pool (USDC/USDT) and earns from people trading dollar coins, which never stops, even when nobody trades LEV. Those earnings pay for the LEV buys, the pool and the rewards. The main money is never spent.\n\nTwo things set how fast it grows: how big the Treasury is, and the bot running all the time.\n\nAt about 4% a year: a $1,550 Treasury pays all its own costs forever, and every extra $10,000 adds about $400 a year pushing LEV up.', '#treasury'],
     ['audit audited security review', 'No, an outside company hasn\'t audited Levitate. The token uses Solana\'s standard Token-2022 program, and you can check the supply, the tax and every project wallet on the blockchain.', '#locked'],
     ['listing listed big exchange binance coinbase kraken', 'LEV trades in its Meteora pool on Solana, so you can buy it from a Solana wallet. No listing on a big exchange has been announced.', '#listings'],
     ['which wallet app phantom solflare', 'Use a Solana wallet that you control, like Phantom, Solflare or Backpack. Don\'t send from an exchange account, because your LEV goes back to the wallet that sent the money.', '#fund'],
