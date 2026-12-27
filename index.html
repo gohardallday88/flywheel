@@ -255,9 +255,9 @@ section.pg-hide{display:none}
     <p style="margin:6px 0"><b>GENIN · $500:</b> holder rewards start, paid in USDC.</p>
     <p style="margin:6px 0"><b>CHUNIN · $1,600:</b> the Treasury earns enough to pay all of the project's running costs by itself, for good.</p>
     <p style="margin:6px 0"><b>JONIN to SHIHAN · $3,000 to $8,000:</b> every level means more earned each day, lower tax and bigger rewards.</p>
-    <p style="margin:6px 0"><b>SOKE · $11,000:</b> the tax reaches 0%. The Treasury carries the project: about $440 a year for LEV buys and rewards, and every extra $10,000 adds about $400 a year.</p>
+    <p style="margin:6px 0"><b>SOKE · $11,000:</b> the tax reaches 0%. The Treasury carries the project from here.</p>
     <p style="margin:6px 0"><b>At every level:</b> the LEV pool is kept at 15 to 20% of the market cap, and the bot is moving to a server that runs around the clock.</p>
-    <p class="m" style="margin:8px 0 0;font-size:13px">Figures assume the Treasury earns about 4% a year. Real rates move, so these are targets, not promises.</p>
+    <p class="m" style="margin:8px 0 0;font-size:13px">These are targets, not promises.</p>
   </div>
   <div class="ph" style="margin:14px 0"><div class="big" id="nlNow">…</div><div class="m" id="nlNext">Reading the Treasury…</div><div class="bar"><div class="fill" id="nlFill"></div></div></div>
   <div class="gdc" id="guardCard">
@@ -282,7 +282,7 @@ section.pg-hide{display:none}
       <p class="m">They're a special unlock. The Treasury unlocks the other 7, and these two never change the tax or the rewards. The ninjas glowing red are guards, not SHIHAN.</p></div>
   </div>
   <div class="nlg" id="nlGrid"></div>
-  <p class="m" style="font-size:14px;margin-top:14px"><b>How the numbers were picked:</b> the bot's network fees cost about 17¢ a day ($62 a year). The amounts are what the Treasury needs to cover that, with money left over for LEV buys and rewards, if it earns about 4% a year. It earns less than that right now, and costs and rates change, so these are goals, not promises.</p>
+  <p class="m" style="font-size:14px;margin-top:14px"><b>How the levels work:</b> each level is a size the Treasury grows to. The bigger it gets, the more of the project it carries, until at SOKE the project runs by itself. These are goals, not promises.</p>
 </section>
 
 <section id="burn"><!-- owner Dec 26, 5:48 AM + 6:14 AM: LEV tokens burn in the fire · (changed Dec 27, 9:40 AM: they only stand guard) · brighter and light it back up -->
@@ -602,13 +602,6 @@ section.pg-hide{display:none}
   <ul>
     <li><b>How big the treasury is.</b> More money in the treasury = more earned every day.</li>
     <li><b>The bot always running.</b> It's moving to a server that runs 24/7.</li>
-  </ul>
-  <p><b>The math</b> (if the treasury earns about 4% a year; the real rate moves up and down):</p>
-  <ul>
-    <li>The bot's network fees: about <b>$62 a year</b> (17¢ a day).</li>
-    <li>Treasury of <b>$1,550</b>: it pays all of its own costs, forever.</li>
-    <li>Treasury of <b>$11,000</b> (SOKE, the last level): about $440 a year, about $378 after costs, for LEV buys and rewards.</li>
-    <li>Every extra <b>$10,000</b> in the treasury = about <b>$400 a year</b> more pushing LEV up.</li>
   </ul>
   <p><b>The rules that keep it safe forever:</b> the treasury's main money is never spent, only what it earns · no more burns (the treasury's LEV is used for the pool and the 25% part of every Treasury Wallet buy) · the LEV pool is kept at 15 to 20% of the market cap as LEV grows, so it can take big sales.</p>
   <p><b>The biggest wallets:</b> since the burn, three wallets hold about 9%, 5% and 5% of all LEV. If the 9% wallet sold everything at once into today's pool, the price would drop about 60%. That's why the one-time goal is getting them <a href="#bigBox">under 3%</a>, and why the pool stays deep while they're big.</p>
@@ -1433,7 +1426,7 @@ function LEVQA() {
     ['same tax every wallet discount reduction', 'The tax is the same for every wallet. The token has one tax setting, so it can\'t be lower for one wallet than for another.\n\nTwo things lower it, and both are open to everybody:\n• Buy by sending to the Treasury Wallet, and you never pay more than 2.9% tax on that buy.\n• The tax comes down for everyone as the Treasury unlocks the ninja levels, to 0% at SOKE.\n\n{TAX}', '#fees'],
     ['liquidity locked lock pool lp', 'The pool\'s liquidity isn\'t locked by a contract. The project\'s share of it is held by the Treasury Wallet, which the owner controls, and anyone can watch it on the blockchain.\n\nWhat is locked for good: no new LEV can ever be made, and nobody can freeze your LEV.', '#locked'],
     ['rug scam trust legit honeypot', 'Here\'s what you can check yourself.\n\nCan\'t happen: nobody can make more LEV, and nobody can freeze your wallet or stop you from selling.\n\nDepends on the owner: the tax setting, the Treasury, the project\'s LEV and its share of the pool. The bot is set to refuse any sale of the Treasury\'s LEV on the chart, and every wallet the project uses is public. The project hasn\'t had an outside audit.\n\nLEV is a very small token, so only put in what you can afford to lose.', '#locked'],
-    ['forever run sustain sustainable last long term future keep going', 'Levitate is built to run forever. The Treasury\'s money sits in a dollar-coin pool (USDC/USDT) and earns from people trading dollar coins, which never stops, even when nobody trades LEV. Those earnings pay for the LEV buys, the pool and the rewards. The main money is never spent.\n\nTwo things set how fast it grows: how big the Treasury is, and the bot running all the time.\n\nAt about 4% a year: a $1,550 Treasury pays all its own costs forever, and every extra $10,000 adds about $400 a year pushing LEV up.', '#treasury'],
+    ['forever run sustain sustainable last long term future keep going', 'Levitate is built to run forever. The Treasury\'s money sits in a dollar-coin pool (USDC/USDT) and earns from people trading dollar coins, which never stops, even when nobody trades LEV. Those earnings pay for the LEV buys, the pool and the rewards. The main money is never spent.\n\nTwo things set how fast it grows: how big the Treasury is, and the bot running all the time.', '#treasury'],
     ['audit audited security review', 'No, an outside company hasn\'t audited Levitate. The token uses Solana\'s standard Token-2022 program, and you can check the supply, the tax and every project wallet on the blockchain.', '#locked'],
     ['listing listed big exchange binance coinbase kraken', 'LEV trades in its Meteora pool on Solana, so you can buy it from a Solana wallet. No listing on a big exchange has been announced.', '#listings'],
     ['which wallet app phantom solflare', 'Use a Solana wallet that you control, like Phantom, Solflare or Backpack. Don\'t send from an exchange account, because your LEV goes back to the wallet that sent the money.', '#fund'],
@@ -1591,7 +1584,7 @@ function LEVQA() {
 <svg width="0" height="0" style="position:absolute" id="njLvF" aria-hidden="true"></svg>
 <script>
 (() => { const LV = window.NJLV, g = document.getElementById('nlGrid'); if (!LV || !g) return;
-  const P = ['sit', 'stand', 'fight', 'crouch', 'kick', 'flip', 'power'], TX = ['9%', '7%', '5%', '3%', '2%', '1%', '0%'], RW = ['0%', '2%', '3%', '5%', '6%', '8%', '10%'], T = ['The start. Unlocked from day one.', "Covers about a third of the bot's bills.", "Covers all of the bot's bills, on its own.", 'Bills covered, plus about 16¢ a day left for LEV buys and rewards.', 'Bills covered, plus about 38¢ a day left for LEV buys and rewards.', 'Bills covered, plus about 70¢ a day left for LEV buys and rewards.', 'The last level. Bills covered, plus about $1 a day left for LEV buys and rewards. The project runs by itself.'];
+  const P = ['sit', 'stand', 'fight', 'crouch', 'kick', 'flip', 'power'], TX = ['9%', '7%', '5%', '3%', '2%', '1%', '0%'], RW = ['0%', '2%', '3%', '5%', '6%', '8%', '10%'], T = ['The start. Unlocked from day one.', "The Treasury starts covering the project's running costs.", "The Treasury covers all of the project's running costs by itself.", 'Running costs covered, with more left over for LEV buys and rewards.', 'More left over for LEV buys and rewards.', 'Even more left over for LEV buys and rewards.', 'The last level. The project runs by itself.'];
   // each level has its own color filter
   document.getElementById('njLvF').innerHTML = LV.map((l, i) => { const c = [0, 2, 4].map(k => parseInt(l[2].slice(k, k + 2), 16) / 255); return `<filter id="njL${i}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${c.map(v => `${(1.1628 - 1.1628 * v).toFixed(4)} ${(1.1628 * v - 0.1628).toFixed(4)} 0 0 0`).join(' ')} 0 0 0 1 0"/></filter>`; }).join('');
   const $m = v => '$' + v.toLocaleString('en-US', { maximumFractionDigits: 0 });
