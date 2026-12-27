@@ -263,7 +263,7 @@ section.pg-hide{display:none}
         <path d="M112 44Q320 76 528 44L518 82Q320 100 122 82Z" fill="url(#gtT)"/><path d="M104 32Q320 66 536 32L530 48Q320 80 110 48Z" fill="#160403"/>
         <rect x="262" y="76" width="116" height="42" rx="5" fill="#160403" stroke="#ffb52b" stroke-width="2"/><text x="320" y="103" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="17" letter-spacing="2" fill="#ffd9a8">THE BURN</text>
       </svg>
-      <img class="gl" src="nj/fight-red.webp" alt=""><img class="gr" src="nj/fight-red.webp" alt="">
+      <img class="gl" src="nj/fight-red-still.webp" alt=""><img class="gr" src="nj/fight-red-still.webp" alt="">
     </div>
     <div class="gtx"><b>THE BURN GUARDS</b><span class="tg">✅ Unlocked by the burn</span>
       <p>When we burned the LEV, the guards unlocked. They stand at this gate day and night, and <b>nothing that burned ever comes back out</b>: <span id="guardN">more than 832 million</span> LEV, gone forever.</p>
@@ -1481,17 +1481,18 @@ function LEVQA() {
 .gdc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:center;margin:0 0 14px;padding:14px;border:1px solid #ff5a4d;border-radius:14px;background:linear-gradient(180deg,#0a0304,#1c0806);box-shadow:0 0 26px -8px #ff3528}
 .gate{position:relative;width:100%;aspect-ratio:640/300;overflow:hidden}
 .gate svg{position:absolute;inset:0;width:100%;height:100%}
-.gate img{position:absolute;bottom:-3%;height:88%;width:auto;aspect-ratio:7/10;object-fit:contain;filter:drop-shadow(0 0 12px rgba(255,60,40,.6))}
+.gate img{position:absolute;bottom:-3%;height:88%;width:auto;aspect-ratio:7/10;object-fit:contain;filter:drop-shadow(0 0 12px rgba(255,60,40,.6));animation:grd 3.4s ease-in-out infinite alternate}
 .gate .gl{left:1%}.gate .gr{right:1%;transform:scaleX(-1)}
 .gfire{transform-origin:320px 292px;animation:gfl 1.7s ease-in-out infinite alternate}
 .gtok g{animation:gtk 3s ease-in-out infinite alternate}.gtok g:nth-child(2){animation-delay:-1s}.gtok g:nth-child(3){animation-delay:-2s}
+@keyframes grd{from{filter:drop-shadow(0 0 7px rgba(255,60,40,.45))}to{filter:drop-shadow(0 0 17px rgba(255,60,40,.85))}} /* they stand still, only the glow breathes */
 @keyframes gfl{0%{transform:scale(.93,.9);opacity:.8}50%{transform:scale(1.02,1.05);opacity:1}100%{transform:scale(.97,.98);opacity:.88}}
 @keyframes gtk{to{transform:translateY(-9px)}}
 .gtx b{font-size:20px;letter-spacing:2px;color:#ff6a5c}.gtx p b{font-size:inherit;letter-spacing:0;color:inherit}
 .gtx .tg{display:inline-block;margin:6px 0 0 8px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#ff6a5c;color:#160403}
 .gtx p{margin:8px 0 0;font-size:15px}
 @media (max-width:700px){.gdc{grid-template-columns:1fr}.gtx .tg{margin-left:0;display:table}}
-@media (prefers-reduced-motion: reduce){.gfire,.gtok g{animation:none}}
+@media (prefers-reduced-motion: reduce){.gfire,.gtok g,.gate img{animation:none}}
 .nlc.on{border-color:var(--c);box-shadow:0 0 22px -6px var(--c)}
 .nlc.on .tg{background:var(--c);color:#0A0E0B;border-color:var(--c)}
 .nlc.no img{filter:brightness(.05) drop-shadow(0 0 7px var(--c));opacity:.8}
