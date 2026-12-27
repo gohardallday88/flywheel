@@ -220,7 +220,7 @@ section.pg-hide{display:none}
     <div id="qaList" style="margin-top:10px"></div>
   </div>
   <nav>
-    <a href="#height">Levitate height</a><a href="#burn">The burn</a><a href="#poolhealth">Pool health</a><a href="#whymoves">Why the price swings</a><a href="#what">What it is</a><a href="#loop">How it works</a><a href="#fees">Fees</a><a href="#rewards">Rewards</a>
+    <a href="#height">Levitate height</a><a href="#levels">Ninja levels</a><a href="#burn">The burn</a><a href="#poolhealth">Pool health</a><a href="#whymoves">Why the price swings</a><a href="#what">What it is</a><a href="#loop">How it works</a><a href="#fees">Fees</a><a href="#rewards">Rewards</a>
     <a href="#supply">Supply</a><a href="#locked">What's locked</a><a href="#pool4">Why a 10% pool fee</a><a href="#treasury">Treasury</a><a href="#fund">Lower-tax buys</a><a href="#live">Live</a><a href="#dex">DexScreener fund</a><a href="#claim">Payouts</a>
   </nav>
 </header>
@@ -241,6 +241,15 @@ section.pg-hide{display:none}
   </div>
   <p class="m" style="font-size:14px">Each stage changes the bot: lift-off brings a coin orbit, levitating adds a pulsing aura, soaring and orbit grow it brighter, and the whole page reacts. When the pool reaches the 20% target, the bot is <b>fully charged</b> and its glow turns bright.</p>
   <p class="m" style="font-size:14px">Height: market cap from $100 to $10M (each line is 10×). Glow: the pool's share of market cap, full at the 20% target. <b>Every dollar added to the liquidity pool lifts Levitate higher.</b></p>
+</section>
+
+<section id="levels">
+  <h2>🥷 The ninja levels</h2>
+  <p>There are 7 ninja levels, and <b>the Treasury unlocks them</b>. Each time the Treasury reaches the next amount, a new ninja unlocks and joins the others all over this website. The last one, <b>SOKE</b>, unlocks when the Treasury is big enough to run the whole project by itself.</p>
+  <p><b>Every level also unlocks a lower tax and bigger rewards.</b> The token tax starts at 9% and goes down to <b>0%</b> at SOKE. The holders' share of what the Treasury earns starts at 0% and goes up to <b>10%</b>. Once a level is unlocked, the bot doesn't take it back.</p>
+  <div class="ph" style="margin:14px 0"><div class="big" id="nlNow">…</div><div class="m" id="nlNext">Reading the Treasury…</div><div class="bar"><div class="fill" id="nlFill"></div></div></div>
+  <div class="nlg" id="nlGrid"></div>
+  <p class="m" style="font-size:14px;margin-top:14px"><b>How the numbers were picked:</b> the bot's network fees cost about 17¢ a day ($62 a year). The amounts are what the Treasury needs to cover that, with money left over for LEV buys and rewards, if it earns about 4% a year. It earns less than that right now, and costs and rates change, so these are goals, not promises.</p>
 </section>
 
 <section id="burn"><!-- owner Dec 26, 5:48 AM + 6:14 AM: LEV tokens burn in the fire · red guards levitate and teleport around it, watching the tokens · when the flame dies down they glow redder and brighter and light it back up -->
@@ -336,7 +345,7 @@ section.pg-hide{display:none}
 
 <section id="road">
   <h2>🛤️ Road to self-running</h2>
-  <p>The tax goes by <b>trading volume</b>. When volume is low it is at its highest, 9%. As volume comes up, the bot lowers it <b>by itself</b>, step by step, down to <b>0%</b> once the volume carries the project. If volume dries up, it goes back up. Live from the blockchain, nobody types these numbers.</p>
+  <p>The tax goes by the <a href="#levels">ninja levels</a>, and the Treasury unlocks those. It starts at its highest, 9%. Each level the Treasury unlocks brings it down, <b>by itself</b>, all the way to <b>0%</b> at the last level, SOKE. Live from the blockchain.</p>
   <div class="ph" id="roadBox" style="text-align:left">
     <div class="big" id="roadTax">…</div>
     <div class="m" id="roadNext">checking…</div>
@@ -347,7 +356,7 @@ section.pg-hide{display:none}
 <script>
 (() => { // Road to self-running · tax read from the LEV token itself (Token-2022 transfer fee) · market cap + liquidity from DexScreener
   const MINT9 = 'AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc', POOL9 = 'CpbQeNEEhviJgE5nmQeq2qdkT4349da3A6s8jFsctmEe', RPC9 = 'https://solana-rpc.publicnode.com';
-  const STEPS = [['9%', 'under $500 a day', 900, 0], ['7%', 'from $500 a day', 700, 500], ['5%', 'from $1,000 a day', 500, 1000], ['3%', 'from $2,500 a day', 300, 2500], ['1%', 'from $5,000 a day', 100, 5000], ['0%', 'from $10,000 a day: the volume carries the project by itself', 0, 10000]]; // owner Dec 26, 6:57 AM: the tax goes by volume only
+  const STEPS = [['9%', 'DESHI · the start', 900, 0], ['7%', 'GENIN · $500 in the Treasury', 700, 500], ['5%', 'CHUNIN · $1,600 in the Treasury', 500, 1600], ['3%', 'JONIN · $3,000 in the Treasury', 300, 3000], ['2%', 'SENSEI · $5,000 in the Treasury', 200, 5000], ['1%', 'SHIHAN · $8,000 in the Treasury', 100, 8000], ['0%', 'SOKE · $11,000 in the Treasury', 0, 11000]]; // owner Dec 27, 8:47 AM: the tax goes by the ninja levels (the Treasury)
   const usd = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : v >= 1e3 ? '$' + (v / 1e3).toFixed(1) + 'K' : '$' + v.toFixed(0);
   const bar = (v, t) => `<span style="display:inline-block;width:110px;height:8px;border-radius:4px;background:rgba(255,255,255,.12);vertical-align:middle;margin:0 6px"><span style="display:block;height:8px;border-radius:4px;width:${Math.min(100, 100 * v / t).toFixed(0)}%;background:var(--g,#39ff88)"></span></span>`;
   async function go() { try {
@@ -356,7 +365,7 @@ section.pg-hide{display:none}
     const ext = (ai.result?.value?.data?.parsed?.info?.extensions || []).find(e => e.extension === 'transferFeeConfig')?.state || {}, bps = ext.newerTransferFee?.transferFeeBasisPoints, old = ext.olderTransferFee?.transferFeeBasisPoints;
     document.getElementById('roadTax').textContent = bps != null ? `Tax now: ${(bps / 100).toFixed(1)}%` + (old != null && old !== bps ? ` (changing from ${(old / 100).toFixed(1)}%)` : '') : 'Tax now: …';
     const cur = STEPS.reduce((x, st, i) => Math.abs(st[2] - (bps ?? 900)) < Math.abs(STEPS[x][2] - (bps ?? 900)) ? i : x, 0), nx = STEPS[cur + 1], v24 = p.volume?.h24 || 0;
-    document.getElementById('roadNext').innerHTML = nx ? `Next: <b>${nx[0]}</b> when volume averages ${usd(nx[3])} a day over 7 days<br>Volume in the last 24 hours ${usd(v24)} ${bar(v24, nx[3])}` : '🏁 No tax while volume stays this high';
+    document.getElementById('roadNext').innerHTML = nx ? `Next: <b>${nx[0]}</b> when the Treasury reaches $${nx[3].toLocaleString('en-US')}${window.TREAS9 > 0 ? `<br>In the Treasury now: $${Math.floor(window.TREAS9).toLocaleString('en-US')} ${bar(window.TREAS9, nx[3])}` : ''}` : '🏁 No tax: every level is unlocked';
     document.getElementById('roadSteps').innerHTML = STEPS.map((s, i) => `${i < cur ? '✅' : i === cur ? '👉' : '⬜'} <b>${s[0]}</b> · ${s[1]}`).join('<br>');
   } catch (e) {} }
   go(); setInterval(go, 60000);
@@ -410,7 +419,7 @@ section.pg-hide{display:none}
     <div class="big" id="goalPct">…</div>
     <div class="m" id="goalState">checking…</div>
     <div class="bar"><div class="fill" id="goalFill"></div></div>
-    <div class="lbl"><span>$0</span><span style="margin-left:auto">$2,500</span></div>
+    <div class="lbl"><span>$0</span><span style="margin-left:auto" id="goalTop">…</span></div>
   </div>
 </section>
 
@@ -438,7 +447,7 @@ section.pg-hide{display:none}
   <p>Levitate is a Solana token built around one idea: every day, value is put back into the token's own liquidity, and a share of trading fees goes to holders in LEV. It starts small on purpose and keeps going.</p>
   <div class="grid">
     <div class="stat"><small>Total supply now</small><b id="supNow">about 167.7 million</b><small>Started at 1 billion · no new tokens can ever be made</small></div>
-    <div class="stat"><small>Token tax</small><b>0%–9%</b><small>On every transfer; goes down as volume comes up</small></div>
+    <div class="stat"><small>Token tax</small><b>0%–9%</b><small>On every transfer; goes down as the ninja levels unlock</small></div>
     <div class="stat"><small>Rewards paid in</small><b>USDC</b><small>Sent to your wallet automatically</small></div>
     <div class="stat"><small>Main pool</small><b>Meteora</b><small>LEV / USDC</small></div>
   </div>
@@ -446,7 +455,7 @@ section.pg-hide{display:none}
 
 <section id="loop">
   <h2>How it works</h2>
-  <p>Every day, Levitate collects its trading fees, sets holder rewards aside in USDC from the treasury's earnings, and grows its treasury. <b>Everything runs through the treasury</b>: 5% of its earnings is the owner's cut in USDC, holders get their share when there is volume, and the rest goes to small LEV buys on the chart, every hour. The owner's tokens are never sold.</p>
+  <p>Every day, Levitate collects its trading fees, sets holder rewards aside in USDC from the treasury's earnings, and grows its treasury. <b>Everything runs through the treasury</b>: 5% of its earnings is the owner's cut in USDC, holders get their share as the ninja levels unlock, and the rest goes to small LEV buys on the chart, every hour. The owner's tokens are never sold.</p>
 </section>
 
 <section id="smart">
@@ -464,42 +473,46 @@ section.pg-hide{display:none}
 
 <section id="fees">
   <h2>The tax ladder</h2>
-  <p>The tax on buys, sells and transfers goes by volume (the average of the last 7 days). The more LEV trades, the lower it gets:</p>
+  <p>The tax on buys, sells and transfers goes by the <a href="#levels">ninja levels</a>. Each level the Treasury unlocks brings it down:</p>
   <ul>
-    <li data-bps="900"><b>Under $500 a day:</b> 9%, the highest it goes</li>
-    <li data-bps="700"><b>From $500 a day:</b> 7%</li>
-    <li data-bps="500"><b>From $1,000 a day:</b> 5%</li>
-    <li data-bps="300"><b>From $2,500 a day:</b> 3%</li>
-    <li data-bps="100"><b>From $5,000 a day:</b> 1%</li>
-    <li data-bps="0"><b>From $10,000 a day:</b> 0%, no tax</li>
+    <li data-bps="900"><b>DESHI (the start):</b> 9%, the highest it goes</li>
+    <li data-bps="700"><b>GENIN, $500 in the Treasury:</b> 7%</li>
+    <li data-bps="500"><b>CHUNIN, $1,600 in the Treasury:</b> 5%</li>
+    <li data-bps="300"><b>JONIN, $3,000 in the Treasury:</b> 3%</li>
+    <li data-bps="200"><b>SENSEI, $5,000 in the Treasury:</b> 2%</li>
+    <li data-bps="100"><b>SHIHAN, $8,000 in the Treasury:</b> 1%</li>
+    <li data-bps="0"><b>SOKE, $11,000 in the Treasury:</b> 0%, no tax</li>
   </ul>
   <div class="note" id="taxNow">Reading the tax from the token…</div>
   <h3>Why the tax starts at 9%</h3>
-  <p><b>Volume decides the tax.</b> While trading is quiet, the pool earns very little from fees and a single buy-and-dump can hurt every holder. The 9% rate protects the chart during that stage: it makes quick flips a losing trade, and the LEV it collects is kept for the pool.</p>
-  <p><b>As volume grows, the tax comes down.</b> More trading means more pool fees, so the project needs the tax less and less. At $10,000 a day the pool's own fees carry it and the tax is 0%. If volume falls, the tax goes back up to protect the chart again.</p>
+  <p><b>The Treasury decides the tax.</b> While the project is small, the pool earns very little from fees and a single buy-and-dump can hurt every holder. The 9% rate protects the chart during that stage: it makes quick flips a losing trade, and the LEV it collects is kept for the pool.</p>
+  <p><b>As the Treasury grows, the tax comes down.</b> A bigger Treasury earns more by itself, so the project needs the tax less and less. At the last level, SOKE, the Treasury carries the project and the tax is 0%.</p>
   <p><b>You don't have to pay 9%.</b> <a href="#fund">Send to the Treasury Wallet</a> and you never pay more than 2.9%, whatever the rate on the chart is.</p>
   <p class="m">The bot checks every hour. Each change takes about 4 days to take effect on Solana, so everybody can see it coming.</p>
   <h2>Where the fee goes</h2>
   <p>Every LEV transfer, including buys and sells, sends the current tax (see the ladder above) to the token's fee collector. The bot collects that LEV and <b>keeps it for the pool</b>. It isn't burned. Other money in the project works like this:</p>
   <ul>
-    <li><b>Holder rewards</b>: paid in USDC from the treasury's earnings, not from the tax. The share depends on trading volume (<a href="#rewards">see below</a>).</li>
+    <li><b>Holder rewards</b>: paid in USDC from the treasury's earnings, not from the tax. The share depends on the ninja level (<a href="#rewards">see below</a>).</li>
     <li><b>Pool trading fees (10% of every trade, see <a href="#pool4">why 10%</a>)</b>: Meteora keeps a fifth and the rest goes back into the LEV/USDC pool by itself, so every trade makes it deeper.</li>
     <li><b>The owner</b> gets 5% of the treasury's earnings in USDC. The Treasury Wallet never sells LEV.</li>
   </ul>
-  <div class="note">Plainly: the tax is kept for the pool, the pool fee builds the pool, and holder rewards come from what the treasury earns, once there is enough volume.</div>
+  <div class="note">Plainly: the tax is kept for the pool, the pool fee builds the pool, and holder rewards come from what the treasury earns, starting at the second ninja level.</div>
 </section>
 
 <section id="rewards">
   <h2>Holder rewards are paid in USDC</h2>
-  <p>Rewards are now paid in <b>USDC</b> to every qualifying holder. They come from what the treasury earns, and the share goes by trading volume (3-day average):</p>
+  <p>Rewards are now paid in <b>USDC</b> to every qualifying holder. They come from what the treasury earns, and the share goes by the <a href="#levels">ninja levels</a>:</p>
   <table>
-    <tr><th>Daily volume (3-day average)</th><th>Share of the treasury's earnings to holders</th></tr>
-    <tr><td>Under $1,000</td><td>0%</td></tr>
-    <tr><td>$1,000 – $2,500</td><td>2%</td></tr>
-    <tr><td>$2,500 – $5,000</td><td>5%</td></tr>
-    <tr><td>$5,000 and up</td><td>10% (the most it goes)</td></tr>
+    <tr><th>Ninja level</th><th>In the Treasury</th><th>Share of the treasury's earnings to holders</th></tr>
+    <tr><td>DESHI</td><td>Start</td><td>0%</td></tr>
+    <tr><td>GENIN</td><td>$500</td><td>2%</td></tr>
+    <tr><td>CHUNIN</td><td>$1,600</td><td>3%</td></tr>
+    <tr><td>JONIN</td><td>$3,000</td><td>5%</td></tr>
+    <tr><td>SENSEI</td><td>$5,000</td><td>6%</td></tr>
+    <tr><td>SHIHAN</td><td>$8,000</td><td>8%</td></tr>
+    <tr><td>SOKE</td><td>$11,000</td><td>10% (the most it goes)</td></tr>
   </table>
-  <p class="m">Under $1,000 there are no rewards: everything goes back into the project.</p>
+  <p class="m">At the first level there are no rewards yet: everything goes back into the project.</p>
   <h3>Minimum holding to qualify (by market cap)</h3>
   <table id="tierTable">
     <tr><th>Stage</th><th>Market cap</th><th>Minimum you must hold</th></tr>
@@ -550,7 +563,7 @@ section.pg-hide{display:none}
   <ul>
     <li><b>The main money stays in.</b> Only what the treasury earns is used. The treasury itself is not spent.</li>
     <li><b>Owner's cut: 5%</b> of the treasury's earnings, paid to the owner in USDC. Nothing is sold on the chart to pay it.</li>
-    <li><b>Holders get their share</b> in USDC when there is enough volume (see <a href="#rewards">rewards</a>).</li>
+    <li><b>Holders get their share</b> in USDC, starting at the second ninja level (see <a href="#rewards">rewards</a>).</li>
     <li><b>The rest buys LEV on the chart</b>, a small buy every hour. The buys get bigger when volume picks up and go back down when it slows. The LEV pool's own fees pay for most of them.</li>
   </ul>
   <p><b>Why:</b> trading fees only come when people trade. The treasury earns even on quiet days, so there is always something pushing LEV up, a little at a time, forever. The bigger it gets, the bigger that push.</p>
@@ -606,7 +619,7 @@ section.pg-hide{display:none}
     <div class="stat"><small>LEV price</small><b id="lvPrice">…</b><small id="lvMcap">Market cap …</small></div>
     <div class="stat"><small>LEV/USDC pool</small><b id="lvPool">…</b><small id="lvPoolAmt">…</small></div>
     <div class="stat"><small>Pool vs. market cap</small><b id="lvRatio">…</b><small>Target 15–20%</small></div>
-    <div class="stat"><small>Treasury (in Raydium's USDC/USDT pool)</small><b id="lvTreas">…</b><small>5% owner · holders by volume · the rest buys LEV</small></div>
+    <div class="stat"><small>Treasury (in Raydium's USDC/USDT pool)</small><b id="lvTreas">…</b><small>5% owner · holders by ninja level · the rest buys LEV</small></div>
   </div>
   <h3>Live volume: LEV + SOL</h3>
   <div id="moodTag"></div>
@@ -632,7 +645,7 @@ section.pg-hide{display:none}
 
 <section id="claim">
   <h2>Rewards go straight to your wallet</h2>
-  <p>There's nothing to claim and no button to press. Once a day, the bot sends USDC rewards straight to every qualifying wallet, whenever volume averages $1,000 a day or more over 3 days.</p>
+  <p>There's nothing to claim and no button to press. Once a day, the bot sends USDC rewards straight to every qualifying wallet, starting when the second ninja level, GENIN, is unlocked.</p>
   <p><b>Dump rule:</b> a wallet that sells 95% or more of its LEV within 24 hours (in one sell or several) loses its unpaid rewards (they go back into the rewards pile for everyone else). Holders who stay, get paid.</p>
   <div class="grid">
     <div class="stat"><small>Paid in</small><b>USDC</b><small>Shows up in your wallet</small></div>
@@ -714,8 +727,8 @@ async function live() {
     // the treasury = one USDC/USDT position on Raydium (Dec 26): its liquidity and range + the pool's price, read from the chain
     const tq = (await rpc("getMultipleAccounts", [[LIVE.TREASURY_LP, LIVE.TREASURY], { encoding: "base64" }])).value.map(a => new DataView(Uint8Array.from(atob(a.data[0]), c => c.charCodeAt(0)).buffer)), u9 = (v, o) => Number(v.getBigUint64(o, true)) + Number(v.getBigUint64(o + 8, true)) * 2 ** 64, sq9 = k => 1.0001 ** (k / 2);
     const lo9 = sq9(tq[0].getInt32(73, true)), hi9 = sq9(tq[0].getInt32(77, true)), L9 = u9(tq[0], 81), px9 = u9(tq[1], 253) / 2 ** 64, at9 = Math.min(hi9, Math.max(lo9, px9)), treas9 = L9 * (1 / at9 - 1 / hi9) / 1e6 + L9 * (at9 - lo9) / 1e6 / px9 ** 2;
-    $("lvTreas").textContent = "$" + fmt(treas9, 2);
-    try { const tv = treas9, G = 2500, gp = Math.min(100, 100 * tv / G); $("goalPct").textContent = "$" + fmt(tv, 2) + " of $" + fmt(G, 0); $("goalFill").style.width = gp + "%"; $("goalState").textContent = tv >= G ? "Goal reached: the treasury now pays for a LEV buy every day on its own." : `${gp.toFixed(1)}% of the way · $${fmt(G - tv, 0)} to go`; $("goalBox").classList.toggle("ok", tv >= G); } catch (e) {} // owner Dec 23, 1:48 PM: treasury goal, live
+    $("lvTreas").textContent = "$" + fmt(treas9, 2); window.TREAS9 = treas9; window.NJ?.cap(treas9); window.NJLEVELS?.(treas9);
+    try { const tv = treas9, LV9 = window.NJLV || [[0], [500, "GENIN"]], nx9 = LV9.find(x => x[0] > tv) || LV9[LV9.length - 1], G = nx9[0], gp = Math.min(100, 100 * tv / G); $("goalTop").textContent = "$" + fmt(G, 0) + " · " + nx9[1]; $("goalPct").textContent = "$" + fmt(tv, 2) + " of $" + fmt(G, 0); $("goalFill").style.width = gp + "%"; $("goalState").textContent = tv >= G ? "SOKE is unlocked: the last ninja level." : `${gp.toFixed(1)}% of the way to unlocking ${nx9[1]} · $${fmt(G - tv, 0)} to go`; $("goalBox").classList.toggle("ok", tv >= G); } catch (e) {} // owner Dec 23, 1:48 PM: treasury goal, live
   } catch (e) { console.log("live data error", e); }
 }
 // ----- levitate height: the bot rises with market cap (log scale $100 -> $10M), the glow grows with the pool ratio -----
@@ -806,7 +819,7 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
 // PAGES (owner Dec 21, 8:09 AM): the site reads as pages (tabs at the top + Back / Next) instead of one long scroll
 (function () {
   const PAGES = [
-    ['Home', ['height', 'burn', 'what', 'loop', 'smart']],
+    ['Home', ['height', 'levels', 'burn', 'what', 'loop', 'smart']],
     ['Liquidity pool', ['poolhealth', 'whymoves', 'pool4', 'fund']],
     ['Fees & rewards', ['fees', 'rewards', 'claim']],
     ['Treasury & buybacks', ['treasury', 'dex']],
@@ -1125,10 +1138,10 @@ header .awy .fig{width:min(36vw,170px)!important}
 header .fig.nj canvas{position:absolute;left:-15%;top:0;width:130%;height:100%;pointer-events:none}
 </style>
 <script>
-/* owner Dec 27, 5:02 AM: THE NINJAS · his COLOR is his rank (market cap) · his MOVE is what is happening in the pool right now · he disappears and comes back doing it · his rank name circles him as light · higher rank = he floats higher */
+/* owner Dec 27, 5:02 AM: THE NINJAS · his COLOR is his rank (the Treasury) · his MOVE is what is happening in the pool right now · he disappears and comes back doing it · his rank name circles him as light · higher rank = he floats higher */
 (() => {
   const img = document.getElementById('njImg'), box = img.closest('.fig'), lay = box.querySelector('.njl'), B = box.querySelector('.njb'), F = box.querySelector('.njf'), M = document.getElementById('njM'), DIR = 'nj/';
-  const RANKS = [[0, 'DESHI', 'eaf1ff'], [10e3, 'GENIN', 'ffd21f'], [25e3, 'CHUNIN', '2bff7a'], [100e3, 'JONIN', '2e9bff'], [500e3, 'SENSEI', 'a855ff'], [2.5e6, 'SHIHAN', 'ff3528'], [10e6, 'SOKE', 'ffb52b']];
+  const RANKS = window.NJLV = [[0, 'DESHI', 'eaf1ff'], [500, 'GENIN', 'ffd21f'], [1600, 'CHUNIN', '2bff7a'], [3000, 'JONIN', '2e9bff'], [5000, 'SENSEI', 'a855ff'], [8000, 'SHIHAN', 'ff3528'], [11000, 'SOKE', 'ffb52b']]; /* owner Dec 27, 8:45 AM: the levels unlock by how much is in the TREASURY (was market cap) · the last one = it runs the project by itself */
   const MOVES = { pray: ['sit', 'sit', 'stand'], wave: ['fight'], open: ['power'], up: ['kick', 'flip'], guard: ['crouch'] };
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, rgb = h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16));
   let rank = 0, cur = '', key = '', n = 0, col = [234, 241, 255], from = col, to = col, t0 = 0, busy = false, next = null, seen = false;
@@ -1179,7 +1192,7 @@ header .fig.nj canvas{position:absolute;left:-15%;top:0;width:130%;height:100%;p
   let solUsd = 1; // the pool's other side is USDC
   async function market() {
     try { const j = await (await fetch('https://api.dexscreener.com/latest/dex/pairs/solana/' + POOL)).json(); const p = (j.pairs || [])[0]; if (!p) return;
-      const mc = p.marketCap || p.fdv || 0; window.NJ?.cap(mc);
+      const mc = p.marketCap || p.fdv || 0; 
       if (mc && st.hiMc && mc > st.hiMc * 1.05) { toast('🎈 New high · market cap ' + usd(mc), 'up'); st.newHighAt = Date.now(); burst(60, true, '#b8f5c0'); anim('boost'); window.LEVPOSE('up', 120e3); window.LEVFX?.('ring', '#ffe08a'); }
       if (mc && (!st.hiMc || mc > st.hiMc)) { st.hiMc = mc; keep(); }
     } catch {}
@@ -1275,7 +1288,7 @@ li[data-bps].next{list-style:"⏳ "}li[data-bps].next::after{content:"  ← comi
       const pct = b => (b / 100).toFixed(1) + '%';
       const lis = [...document.querySelectorAll('li[data-bps]')], near = b => lis.reduce((x, li) => Math.abs(+li.dataset.bps - b) < Math.abs(+x.dataset.bps - b) ? li : x); const nL = near(nowF.transferFeeBasisPoints), pL = pend && near(pend.transferFeeBasisPoints); lis.forEach(li => { li.classList.toggle('now', li === nL); li.classList.toggle('next', li === pL && pL !== nL); });
       let t = `<b>Tax right now: ${pct(nowF.transferFeeBasisPoints)}</b> (read live from the token).`;
-      if (pend) { const left = (+pend.epoch - e) * ep.slotsInEpoch - ep.slotIndex, days = left * 0.4 / 86400; t += ` It changes to <b>${pct(pend.transferFeeBasisPoints)}</b> in about ${days < 1 ? Math.max(1, Math.round(days * 24)) + ' hours' : days.toFixed(1) + ' days'} (Solana epoch ${pend.epoch}), because the tax follows trading volume.`; }
+      if (pend) { const left = (+pend.epoch - e) * ep.slotsInEpoch - ep.slotIndex, days = left * 0.4 / 86400; t += ` It changes to <b>${pct(pend.transferFeeBasisPoints)}</b> in about ${days < 1 ? Math.max(1, Math.round(days * 24)) + ' hours' : days.toFixed(1) + ' days'} (Solana epoch ${pend.epoch}), because the tax follows the ninja levels.`; }
       else t += ' No change is waiting.';
       document.getElementById('taxNow').innerHTML = t;
     } catch {}
@@ -1292,11 +1305,12 @@ function LEVQA() {
   const BIGW = [['8m…kEsL', 'CpBGLXxJPdQ2PC6Eg14yGuNCZywVXLPS2B4aS5sUkrY5'], ['61…5LFD', 'CHD9MRrwxQ44LQZQVCFRoxCj1weDBRdo151LywGVWRx4'], ['AA…YYCr', '8SaT2FTHHTtf5LmsusfstKJUCsQsauzkyyhbo5afJ3sX'], ['5U…2aEy', 'F6WxuavoPMMYjaCx5vUSM9DHmVbHUKrqjMvcsnCjhDgr'], ['3i…Z8cX', '6BYPt2M32PPgpWtuSVHNesUzqEkagp9oUhPe2fDR9k3M'], ['FN…vWqs', 'F6m2aJFqLgBkEJNd17G78pQvrGLMUMhJAbPaMRcHmng']];
   // the news list: newest first · add a line here whenever something changes in the project
   const NEWS = [
+    ['Dec 27', 'The 7 ninja levels are here. The Treasury unlocks them. Every level brings the tax down and the rewards up, and the last one, SOKE, means the Treasury runs the project by itself.'],
     ['Dec 27', 'Buying through the Treasury Wallet: while the Treasury has spare LEV, 75% is bought on the chart and 25% comes from the Treasury. When it has none, 100% is bought on the chart.'],
     ['Dec 27', 'The goal is every wallet under 3%. The list of the biggest wallets is on the website and updates by itself.'],
     ['Dec 27', '46,997,982 more LEV burned. There are no more burns.'],
     ['Dec 26', '785,257,009 LEV burned, 78.5% of the supply.'],
-    ['Dec 26', 'LEV now trades in a LEV/USDC pool, and the tax goes by trading volume.'],
+    ['Dec 26', 'LEV now trades in a LEV/USDC pool, and the first big burn is done.'],
   ];
   const L = { CA: CA9, OPS: 'AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU', NEWS: NEWS.map(n => `• ${n[0]}: ${n[1]}`).join('\n') };
   const N = (v, d = 0) => v.toLocaleString('en-US', { maximumFractionDigits: d }), PC = v => v == null ? '…' : `${v >= 0 ? '+' : ''}${(+v).toFixed(1)}%`;
@@ -1331,11 +1345,11 @@ function LEVQA() {
     ['how long receive received arrive lev contribution tokens 24 hours waiting', 'Your LEV comes in small buys over about 24 hours, straight to the wallet that sent the money, and the tax over 2.9% comes back after the last buy. Nothing to claim.', '#fund'],
     ['exchange coinbase binance send from exchange cex', 'Please send from your own wallet (Phantom, Solflare, Backpack…), not from an exchange. The LEV goes back to the wallet that sent the money, and an exchange wallet isn\'t yours, so you wouldn\'t receive it.', '#fund'],
     ['minimum smallest amount least deposit', 'The minimum to send to the Treasury Wallet is $5 (in SOL, USDC or USDT on Solana). Smaller amounts are treated as a plain deposit.', '#fund'],
-    ['tax fee rate now current percent ladder', '{TAX} It goes by the average volume of the last 7 days: 9% under $500 a day, 7% from $500, 5% from $1,000, 3% from $2,500, 1% from $5,000 and 0% from $10,000 a day. It goes back up if volume drops.', '#fees'],
-    ['why tax high expensive change delay 4 days epoch', 'Volume decides the tax. While trading is quiet the pool earns little and one buy-and-dump can hurt every holder, so the 9% rate makes quick flips a losing trade, and the LEV it collects is kept for the pool. As volume grows, the pool fees carry the project and the tax comes down, to 0% at $10,000 a day. You can skip the high rate by sending to the Treasury Wallet: never more than 2.9%. Changes take about 4 days to start. {TAX}', '#fees'],
+    ['tax fee rate now current percent ladder', '{TAX} The tax goes by the ninja levels, and the Treasury unlocks those: 9% at DESHI, 7% at GENIN ($500), 5% at CHUNIN ($1,600), 3% at JONIN ($3,000), 2% at SENSEI ($5,000), 1% at SHIHAN ($8,000), 0% at SOKE ($11,000). The Treasury has {TREAS} right now.', '#levels'],
+    ['why tax high expensive change delay 4 days epoch', 'The Treasury decides the tax. While the project is small, the pool earns little and one buy-and-dump can hurt every holder, so the 9% rate makes quick flips a losing trade, and the LEV it collects is kept for the pool. As the Treasury grows, the ninja levels unlock and the tax comes down, to 0% at SOKE. You can skip the high rate by sending to the Treasury Wallet: never more than 2.9%. Changes take about 4 days to start. {TAX}', '#fees'],
     ['where fee go tax used split', 'The tax is collected in LEV and kept for the pool. It is not burned. Holder rewards are paid in USDC from the treasury\'s earnings. Separately, every trade pays a 10% pool fee: Meteora keeps a fifth and the rest goes back into the LEV/USDC pool.', '#fees'],
     ['10% pool fee meteora why expensive trading cost', 'The LEV/USDC pool on Meteora charges 10% on every buy and sell. Meteora keeps a fifth of it and the rest goes back into the pool by itself. The token tax comes on top, so trading LEV costs much more than a typical token.', '#pool4'],
-    ['rewards holders earn paid how get rewards claim', 'Holder rewards are paid in USDC, sent straight to your wallet once a day, nothing to claim. They come from the treasury\'s earnings and go by 3-day average volume: 0% under $1,000 a day, 2% from $1,000, 5% from $2,500 and 10% from $5,000 up. Anyone asking you to "claim" on another site is a scam.', '#rewards'],
+    ['rewards holders earn paid how get rewards claim', 'Holder rewards are paid in USDC, sent straight to your wallet once a day, nothing to claim. They come from the treasury\'s earnings, and the share goes by the ninja levels: 0% at DESHI, 2% at GENIN, 3% at CHUNIN, 5% at JONIN, 6% at SENSEI, 8% at SHIHAN, 10% at SOKE. The Treasury has {TREAS} right now. Anyone asking you to "claim" on another site is a scam.', '#rewards'],
     ['minimum hold qualify eligible rewards how much hold', 'To qualify for rewards you hold at least: $10 of LEV under $100K market cap, $25 from $100K to $1M, $50 from $1M to $10M, and $100 above $10M. Payouts are sent once you reach $0.50; smaller amounts carry over.', '#rewards'],
     ['dump rule sell lose rewards', 'Dump rule: a wallet that sells 95% or more of its LEV within 24 hours loses its unpaid rewards (they go back to everyone else). Holders who stay get paid.', '#claim'],
     ['claim connect wallet sign scam', 'There\'s nothing to claim and you never connect your wallet or sign anything to get rewards: the bot sends them automatically. Anyone asking you to "claim" Levitate rewards on another site is a scam.', '#claim'],
@@ -1347,10 +1361,10 @@ function LEVQA() {
     ['market cap mcap', 'Market cap right now: {MCAP}, at a price of {PRICE}.', '#live'],
     ['liquidity pool size how big deep pool health target 15 20', 'The liquidity pool has {POOL} right now, which is {RATIO} of the market cap. The target is 15–20%. {PH} 75/25 buys through the Treasury Wallet and every trade\'s pool fee make it deeper.', '#poolhealth'],
     ['price swing volatile move moves moving drop pump why chart jump crash', 'Right now LEV is {PRICE}: {CHG}. The price comes from the LEV/USDC pool. LEV is still a small token, so a $50 trade is a real piece of the pool and moves the price more than it would on a big coin. As the pool grows, each trade moves the price less. Every trade\'s pool fee makes it deeper.', '#whymoves'],
-    ['treasury what is how much worth earn', 'The treasury sits in dollars, in Raydium\'s USDC/USDT pool, and earns fees around the clock, whether LEV trades or not. 5% of its earnings is the owner\'s cut in USDC, holders get their share when there is volume, and the rest buys LEV on the chart. Right now it\'s worth {TREAS}.', '#treasury'],
+    ['treasury what is how much worth earn', 'The treasury sits in dollars, in Raydium\'s USDC/USDT pool, and earns fees around the clock, whether LEV trades or not. 5% of its earnings is the owner\'s cut in USDC, holders get their share as the ninja levels unlock, and the rest buys LEV on the chart. Right now it\'s worth {TREAS}.', '#treasury'],
     ['owner income cut paid how make money', 'The owner\'s only income is 5% of the treasury\'s earnings, paid in USDC, disclosed openly. Nothing is sold on the chart to pay it, and the owner never sells LEV.', '#treasury'],
     ['buyback buy back after sale sells', 'After sales, the bot buys LEV back with the buyback fund (half of the treasury\'s earnings in USDC). How much of each sale is bought back depends on the fund versus the day\'s sales. Buybacks only ever buy LEV. The bot also learns the best moment to buy back after a sale.', '#loop'],
-    ['bot what does bot do daily run automatic', 'The Levitate bot runs every day: it collects the tax, sets holder rewards aside in USDC when volume allows, grows the treasury, adds to the LEV/USDC pool, buys back after sales, makes the buys for people who send to the Treasury Wallet. It learns from results and adjusts to slow, fast and sideways markets.', '#smart'],
+    ['bot what does bot do daily run automatic', 'The Levitate bot runs every day: it collects the tax, sets holder rewards aside in USDC as the ninja levels unlock, grows the treasury, adds to the LEV/USDC pool, buys back after sales, makes the buys for people who send to the Treasury Wallet. It learns from results and adjusts to slow, fast and sideways markets.', '#smart'],
     ['learn learning smart ai adapt', 'The bot watches what happens after every move and adjusts: patient in slow markets, faster in busy ones, timing buys for dips in sideways markets, and choosing the best moment to buy back after a sale. What learning never changes: the promises on this site.', '#smart'],
     ['dexscreener listing fund enhanced info', 'Once buybacks cover all of a day\'s sales, extra money is saved for Levitate\'s DexScreener Enhanced Token Info ($299). Saved so far: {DS}.', '#dex'],
     ['stage levitate height lift off grounded orbit', 'The Levitate height rises with market cap: Grounded under $10K, Lift-off $10K+, Levitating $100K+, Soaring $1M+, Orbit $10M+. The glow grows with the pool and is "fully charged" at the 20% target.', '#height'],
@@ -1364,7 +1378,8 @@ function LEVQA() {
     ['update updates latest news new happening going status progress announcement today right now everything summary', 'RIGHT NOW ({TIME})\n{NOW}\n\nLATEST NEWS\n{NEWS}\n\nEvery post: t.me/Levitate_LEV', '#live'],
     ['chart doing volume trading trades buys sells activity 24 hours up down today', 'The chart right now: LEV is {PRICE}, {CHG}. {VOL}. Market cap {MCAP}. Pool {POOL}.', '#live'],
     ['biggest wallets whales whale large big holders list under 3 percent own', 'The biggest wallets right now:\n{BIG}\n\nThe goal is every wallet under 3%. The burn made the supply smaller, so their percent jumped. They can move some to another wallet, send some to the Treasury, or sell some. The Treasury Wallet, the pool and the founder\'s wallet aren\'t on this list.', '#bigBox'],
-    ['tax higher raise raised increase above over 9 max maximum highest limit cap go up', '9% is the most the bot will ever set the tax to. As trading volume grows it goes down, all the way to 0%. If volume drops it can go back up, but the bot never sets it over 9%. The tax setting is controlled by the project\'s Treasury Wallet, and any change shows on the blockchain days before it starts. {TAX}', '#fees'],
+    ['tax higher raise raised increase above over 9 max maximum highest limit cap go up', '9% is the most the bot will ever set the tax to. Each ninja level the Treasury unlocks brings it down, all the way to 0%. The bot never sets it over 9%. The tax setting is controlled by the project\'s Treasury Wallet, and any change shows on the blockchain days before it starts. {TAX}', '#fees'],
+    ['ninja ninjas level levels unlock rank deshi genin chunin jonin sensei shihan soke', 'The Treasury unlocks the 7 ninja levels. It has {TREAS} right now.\n\nDESHI · start · tax 9% · rewards 0%\nGENIN · $500 · tax 7% · rewards 2%\nCHUNIN · $1,600 · tax 5% · rewards 3%\nJONIN · $3,000 · tax 3% · rewards 5%\nSENSEI · $5,000 · tax 2% · rewards 6%\nSHIHAN · $8,000 · tax 1% · rewards 8%\nSOKE · $11,000 · tax 0% · rewards 10%\n\nRewards are the holders\' share of what the Treasury earns. Each ninja that unlocks joins the others all over the website. SOKE is the last: the Treasury is big enough to run the project by itself. These are goals, not promises.', '#levels'],
     ['burn burned burning fire supply gone', '{BURNED} LEV have been burned, and {SUPPLY} are left. There are no more burns: the LEV the tax collects is kept for the pool.', '#burn'],
     ['25 75 treasury lev split part comes from treasury tokens given spare', 'Normally 100% of your LEV is bought from the pool, on the chart. Only while the Treasury Wallet has spare LEV, 75% is bought on the chart and 25% comes from the Treasury, at the same price and with the same tax. The dollars from that 25% go into the pool with more LEV. We don\'t sell that LEV on the chart because it would push the price down for everybody.', '#treasury-lev'],
     ['telegram channel chat group twitter x social community join official links', 'News: t.me/Levitate_LEV\nChat and questions: t.me/Levitate_Chat\nX: x.com/HiighMr\nWebsite: gohardallday88.github.io/flywheel', '#listings'],
@@ -1385,6 +1400,7 @@ function LEVQA() {
   const DF = {}; IDX.forEach(s => s.forEach(w => DF[w] = (DF[w] || 0) + 1));
   // the common questions go straight to the right answer: [what they typed, how the answer's keywords start]
   const DIRECT = [
+    [/\bninjas?\b|\blevels?\b|\b(deshi|genin|chunin|jonin|sensei|shihan|soke)\b/i, 'ninja ninjas'],
     [/\b(what'?s|whats|anything|any|the|latest) (new|news|updates?|latest|happening|going on)\b|\bupdates?\b|\bgoing on\b|\bnews\b/i, 'update updates'],
     [/\b(tax|fee)e?s?\b.*\b(above|over|higher|raise|max|more than|increase|go up)\b|\b(raise|increase|max|highest)\b.*\b(tax|fee)/i, 'tax higher'],
     [/\bwhy\b.*\btax/i, 'why tax'], [/\btax(es)?\b.*\b(go|used?|spent)\b.*\bwhere\b|\bwhere\b.*\b(tax|fee)/i, 'where fee'], [/\b(what|whats|current|how much|now|down|lower)\b.*\btax/i, 'tax fee rate'], [/\btax(es)?\b.*\b(down|lower|now|right now|current)\b/i, 'tax fee rate'],
@@ -1430,10 +1446,41 @@ function LEVQA() {
 })();
 </script>
 <style>
+/* owner Dec 27, 8:45 AM: THE NINJA LEVELS */
+.nlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:10px}
+.nlc{--c:#eaf1ff;position:relative;border:1px solid var(--line);border-radius:14px;padding:12px 10px 14px;text-align:center;background:rgba(0,0,0,.35)}
+.nlc img{display:block;width:100%;height:150px;object-fit:contain;margin:0 auto 6px}
+.nlc b{display:block;color:var(--c);font-size:18px;letter-spacing:2px}
+.nlc .amt{font-size:17px;font-weight:700;margin:2px 0}
+.nlc .tr{font-size:14px;line-height:1.6;margin:6px 0 8px;padding:6px 4px;border-radius:8px;background:rgba(255,255,255,.05)}
+.nlc .tr b{display:inline;font-size:15px;letter-spacing:0}
+.nlc small{display:block;font-size:13px;line-height:1.4;opacity:.85}
+.nlc .tg{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+.nlc.on{border-color:var(--c);box-shadow:0 0 22px -6px var(--c)}
+.nlc.on .tg{background:var(--c);color:#0A0E0B;border-color:var(--c)}
+.nlc.no img{filter:brightness(.05) drop-shadow(0 0 7px var(--c));opacity:.8}
+</style>
+<svg width="0" height="0" style="position:absolute" id="njLvF" aria-hidden="true"></svg>
+<script>
+(() => { const LV = window.NJLV, g = document.getElementById('nlGrid'); if (!LV || !g) return;
+  const P = ['sit', 'stand', 'fight', 'crouch', 'kick', 'flip', 'power'], TX = ['9%', '7%', '5%', '3%', '2%', '1%', '0%'], RW = ['0%', '2%', '3%', '5%', '6%', '8%', '10%'], T = ['The start. Unlocked from day one.', "Covers about a third of the bot's bills.", "Covers all of the bot's bills, on its own.", 'Bills covered, plus about 16¢ a day left for LEV buys and rewards.', 'Bills covered, plus about 38¢ a day left for LEV buys and rewards.', 'Bills covered, plus about 70¢ a day left for LEV buys and rewards.', 'The last level. Bills covered, plus about $1 a day left for LEV buys and rewards. The project runs by itself.'];
+  // each level has its own color filter
+  document.getElementById('njLvF').innerHTML = LV.map((l, i) => { const c = [0, 2, 4].map(k => parseInt(l[2].slice(k, k + 2), 16) / 255); return `<filter id="njL${i}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${c.map(v => `${(1.1628 - 1.1628 * v).toFixed(4)} ${(1.1628 * v - 0.1628).toFixed(4)} 0 0 0`).join(' ')} 0 0 0 1 0"/></filter>`; }).join('');
+  const $m = v => '$' + v.toLocaleString('en-US', { maximumFractionDigits: 0 });
+  g.innerHTML = LV.map((l, i) => `<div class="nlc no" style="--c:#${l[2]}"><img src="nj/${P[i]}-still.webp" alt="" loading="lazy"><b>${l[1]}</b><div class="amt">${i ? $m(l[0]) : 'Start'}</div><div class="tr">🧾 Tax <b>${TX[i]}</b><br>🎁 Rewards <b>${RW[i]}</b></div><small>${T[i]}</small><span class="tg">🔒 Locked</span></div>`).join('');
+  let had = -1;
+  window.NJLEVELS = t => { let n = 0; LV.forEach((l, i) => { if (t >= l[0]) n = i; }); window.NJOPEN = n;
+    [...g.children].forEach((d, i) => { const on = i <= n; d.className = 'nlc ' + (on ? 'on' : 'no'); d.querySelector('img').style.filter = on ? `url(#njL${i})` : ''; d.querySelector('.tg').textContent = on ? '✅ Unlocked' : `🔒 ${$m(Math.ceil(l0(i) - t))} to go`; });
+    const nx = LV[n + 1]; document.getElementById('nlNow').textContent = `${$m(t)} in the Treasury · ${n + 1} of 7 unlocked`; document.getElementById('nlNext').textContent = nx ? `Next: ${nx[1]} at ${$m(nx[0])}` : 'Every ninja is unlocked. The Treasury runs the project by itself.'; document.getElementById('nlFill').style.width = (nx ? Math.min(100, 100 * t / nx[0]) : 100) + '%';
+    if (had >= 0 && n > had) window.LEVFX?.('ring', '#' + LV[n][2]); had = n; };
+  const l0 = i => LV[i][0]; if (window.TREAS9 > 0) window.NJLEVELS(window.TREAS9);
+})();
+</script>
+<style>
 /* owner Dec 27, 8:29 AM: THE NINJAS GO EVERYWHERE */
 .rnj{position:fixed;left:0;top:0;z-index:6;pointer-events:none;opacity:0}
 .rnj img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .38s ease,transform .38s cubic-bezier(.6,0,.3,1)}
-.rnj.t img{filter:url(#njTint)}
+
 .rnj.off img{opacity:0;transform:scale(.4,1.35)}
 .rnj::before{content:"";position:absolute;left:50%;top:50%;width:120%;aspect-ratio:1;margin:-60% 0 0 -60%;border-radius:50%;background:radial-gradient(circle,var(--rc,rgba(234,241,255,.75)),transparent 62%);opacity:0;transform:scale(.2)}
 .rnj.puff::before{animation:rpuff .55s ease-out}
@@ -1460,7 +1507,7 @@ header .fig.nj.away{opacity:0!important}
       if (/^(SECTION|TABLE|UL|OL|P|DETAILS)$/.test(n.tagName)) { const b = n.getBoundingClientRect(); if (b.bottom < -40 || b.top > H + 40 || !b.height) return NodeFilter.FILTER_REJECT; }
       return NodeFilter.FILTER_SKIP; } });
     const g = document.createRange(); let n; while ((n = w.nextNode())) { g.selectNodeContents(n); for (const r of g.getClientRects()) add(r, 5); }
-    for (const e of document.querySelectorAll('button,input,select,textarea,.btn,.ca,.lev,#burnStage,table,#pulse,a[style*="background"]')) add(e.getBoundingClientRect(), 4);
+    for (const e of document.querySelectorAll('button,input,select,textarea,.btn,.ca,.lev,.ph,.nlc,#burnStage,table,#pulse,a[style*="background"]')) add(e.getBoundingClientRect(), 4);
     if (home && !home.classList.contains('away')) add(home.getBoundingClientRect(), 0);
     return out; };
   const hit = (B, x, y, w, h) => B.some(b => x < b[2] && x + w > b[0] && y < b[3] && y + h > b[1]);
@@ -1473,7 +1520,8 @@ header .fig.nj.away{opacity:0!important}
         let v = 0, c = 0; cells(x, y, w, h, i => { v += seen[i]; c++; }); const sc = -v / Math.max(1, c) + s * 0.9 + Math.random() * 0.4; if (!best || sc > best.sc) best = { sc, x, y, w, h }; } }
     return best; }
   const load = m => new Promise(ok => { const i = new Image(); i.onload = i.onerror = () => ok(); i.src = 'nj/' + m + ext; });
-  const glow = () => getComputedStyle(document.documentElement).getPropertyValue('--lgs').trim() || 'rgba(234,241,255,.75)';
+  // owner Dec 27, 8:45 AM: every unlocked level takes its turn on the screen, locked ones never show
+  let deck = []; const bag = () => { const n = (window.NJOPEN ?? 0) + 1; deck = deck.filter(i => i < n); if (!deck.length) deck = [...Array(n).keys()].sort(() => Math.random() - 0.5); return deck.pop(); };
   async function run(o, i) {
     const el = document.createElement('div'), im = document.createElement('img'); el.className = 'rnj off' + (o.set === RED ? '' : ' t'); el.setAttribute('aria-hidden', 'true'); im.alt = ''; el.append(im); document.body.append(el); live.push(o); let last = '', hops = 0;
     o.out = async () => { if (!o.box) return; o.box = null; el.classList.remove('puff'); void el.offsetWidth; el.classList.add('off', 'puff'); await wait(400); if (!o.box) { el.style.opacity = 0; el.classList.remove('puff'); } };
@@ -1483,9 +1531,9 @@ header .fig.nj.away{opacity:0!important}
       if (o.me && home) { const b = home.getBoundingClientRect(), vis = b.bottom > 40 && b.top < innerHeight; // the main ninja: a few places around the screen, then back home for a moment
         if (hops >= 4 && vis) { hops = 0; home.classList.remove('away'); await wait(rnd(5000, 7500)); continue; }
         if (!home.classList.contains('away')) { home.classList.add('away'); if (vis) window.LEVFX?.('ring', 'rgba(234,241,255,.9)'); await wait(380); } hops++; }
-      let m; do m = o.set[Math.floor(Math.random() * o.set.length)]; while (m === last && o.set.length > 1); last = m; await load(m); im.src = 'nj/' + m + ext; await im.decode?.().catch(() => {});
+      let m; do m = o.set[Math.floor(Math.random() * o.set.length)]; while (m === last && o.set.length > 1); last = m; await load(m); im.src = 'nj/' + m + ext; const lv = o.set === RED ? -1 : o.me ? (window.NJOPEN ?? 0) : bag(); im.style.filter = lv < 0 ? '' : `url(#njL${lv})`; await im.decode?.().catch(() => {});
       const p = spot(o); if (!p) { if (o.me && home) home.classList.remove('away'); await wait(2500); continue; }
-      o.box = [p.x, p.y, p.w, p.h]; el.style.width = p.w + 'px'; el.style.height = p.h + 'px'; el.style.setProperty('--rc', o.set === RED ? 'rgba(255,60,40,.75)' : glow()); el.style.transform = `translate(${p.x}px,${p.y}px) scaleX(${p.x + p.w / 2 > innerWidth / 2 ? -1 : 1})`; el.style.opacity = 1; void el.offsetWidth; el.classList.remove('off'); el.classList.add('puff');
+      o.box = [p.x, p.y, p.w, p.h]; el.style.width = p.w + 'px'; el.style.height = p.h + 'px'; el.style.setProperty('--rc', o.set === RED ? 'rgba(255,60,40,.75)' : `#${window.NJLV[lv][2]}bb`); el.style.transform = `translate(${p.x}px,${p.y}px) scaleX(${p.x + p.w / 2 > innerWidth / 2 ? -1 : 1})`; el.style.opacity = 1; void el.offsetWidth; el.classList.remove('off'); el.classList.add('puff');
       cells(p.x, p.y, p.w, p.h, c => { seen[c] += 1; });
       const t1 = performance.now() + (still ? 9000 : rnd(2600, 5200)); while (performance.now() < t1 && o.box) await wait(150);
       await o.out(); await wait(rnd(150, 900)); } }
