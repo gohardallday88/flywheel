@@ -200,18 +200,18 @@ section.pg-hide{display:none}
     <b style="font-size:18px">🪷 Getting the biggest wallets down</b>
     <p class="m" style="font-size:14px;margin:6px 0 10px"><b>The burn caused this.</b> It took the supply from 1 billion LEV down to about 168 million, so every wallet's percent jumped up, even though nobody bought more. For example, the biggest wallet was about 2.4% before the burn and shows 14.5% now. These wallets did nothing wrong. We're fixing it because big percentages worry new buyers. <b>The goal is under 3% for each one.</b> The founder went first, from 14.6% to 4.0%.</p>
     <div id="bigList"></div>
-    <p class="m" style="font-size:14px;margin:10px 0 0"><b>Is one of these yours? Get it under 3%.</b> Any of these works: <b>move some to another wallet</b>, <b>send some to the Treasury Wallet</b> (kept for the pool), or <b>sell some</b>. As soon as it's under 3%, it's done.</p>
+    <p class="m" style="font-size:14px;margin:10px 0 0"><b>Is one of these yours? Get it under 3%.</b> Any of these works: <b>move some to another wallet</b>, <b>send some to the Treasury Wallet</b> (kept for the pool), or <b>sell some</b>. As soon as it's under 3%, it comes off this list.</p>
     <p style="font-size:14px;margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--g);background:rgba(76,194,90,.08);border-radius:0 8px 8px 0">A project doesn't grow on greed. It grows when everyone has a fair share. Many of these wallets got in very early, when LEV cost very little, so any one of these is a small step for them and a big help for everyone holding LEV.</p>
     <p class="m" style="font-size:14px;margin:10px 0 0"><b>Where the Treasury's LEV goes:</b> LEV sent to the Treasury isn't sold on the chart. When someone buys through the <a href="#fund">Treasury Wallet</a>, 75% of their LEV is bought on the chart and 25% comes from the Treasury. The dollars from that 25% go into the liquidity pool with more LEV, so the pool keeps getting deeper. If the Treasury has no spare LEV, 100% buys straight from the pool, on the chart. We never ask for your secret phrase.</p>
     <a href="https://t.me/levitate_lev_bot?start=done" target="_blank" rel="noopener" style="display:block;text-align:center;margin:12px 0 4px;background:var(--g);color:#0A0E0B;padding:13px 16px;border-radius:10px;font-weight:700;font-size:16px;text-decoration:none">✅ Confirm my wallet</a>
     <p class="m" style="font-size:13px;margin:4px 0 0;text-align:center">Opens our Telegram bot. Pick your wallet and tap what you did. You don't connect anything.</p>
-    <p class="m" style="font-size:13px;margin:8px 0 0">The Treasury Wallet, the pool and the founder's wallet aren't on this list. It reads the blockchain by itself: a wallet gets its ✅ as soon as it's under 3%, and <b>this whole section comes off the website as soon as every wallet is under 3%</b>.</p>
+    <p class="m" style="font-size:13px;margin:8px 0 0">The Treasury Wallet, the pool and the founder's wallet aren't on this list. It reads the blockchain by itself: a wallet <b>comes off this list as soon as it's under 3%</b>, and the whole section comes off the website once every wallet is under 3%.</p>
   </div>
   <script>(function () { // reads each wallet straight from the blockchain, nothing to update by hand
     const K = [['8m…kEsL', 'CpBGLXxJPdQ2PC6Eg14yGuNCZywVXLPS2B4aS5sUkrY5', 14.5], ['61…5LFD', 'CHD9MRrwxQ44LQZQVCFRoxCj1weDBRdo151LywGVWRx4', 9.0], ['AA…YYCr', '8SaT2FTHHTtf5LmsusfstKJUCsQsauzkyyhbo5afJ3sX', 8.6], ['5U…2aEy', 'F6WxuavoPMMYjaCx5vUSM9DHmVbHUKrqjMvcsnCjhDgr', 5.3], ['3i…Z8cX', '6BYPt2M32PPgpWtuSVHNesUzqEkagp9oUhPe2fDR9k3M', 4.3], ['FN…vWqs', 'F6m2aJFqLgBkEJNd17G78pQvrGLMUMhJAbPaMRcHmng', 4.2]], MINT = 'AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc', box = document.getElementById('bigBox'), L = document.getElementById('bigList');
     const u64 = (a, o) => { const b = Uint8Array.from(atob(a.data[0]), c => c.charCodeAt(0)); return Number(new DataView(b.buffer).getBigUint64(o, true)); };
     const go = () => fetch('https://solana-rpc.publicnode.com', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getMultipleAccounts', params: [[MINT, ...K.map(k => k[1])], { encoding: 'base64' }] }) }).then(r => r.json()).then(j => { const v = j.result.value, sup = u64(v[0], 36); if (!(sup > 0)) return; const R = K.map((k, i) => ({ n: k[0], from: k[2], now: v[i + 1] ? 100 * u64(v[i + 1], 64) / sup : 0 })); R.forEach(x => { x.done = x.now < 3; });
-      if (R.every(x => x.done)) { box.style.display = 'none'; return; } L.textContent = ''; for (const x of R) { const d = document.createElement('div'); d.style.cssText = 'display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.09);font-size:15px'; const a = document.createElement('span'); a.style.flex = '1'; a.textContent = (x.done ? '✅ ' : '⏳ ') + x.n; const b = document.createElement('b'); b.style.color = x.done ? '#4CC25A' : '#ffd27a'; b.textContent = Math.abs(x.from - x.now) >= 0.15 ? x.from.toFixed(1) + '% → ' + x.now.toFixed(1) + '%' : x.now.toFixed(1) + '%'; d.append(a, b); L.append(d); } box.style.display = 'block'; }).catch(() => {}); go(); setInterval(go, 120e3); })();</script>
+      if (R.every(x => x.done)) { box.style.display = 'none'; return; } L.textContent = ''; for (const x of R.filter(x => !x.done)) { /* owner Dec 27, 9:07 AM: under 3% = off the list */ const d = document.createElement('div'); d.style.cssText = 'display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.09);font-size:15px'; const a = document.createElement('span'); a.style.flex = '1'; a.textContent = (x.done ? '✅ ' : '⏳ ') + x.n; const b = document.createElement('b'); b.style.color = x.done ? '#4CC25A' : '#ffd27a'; b.textContent = Math.abs(x.from - x.now) >= 0.15 ? x.from.toFixed(1) + '% → ' + x.now.toFixed(1) + '%' : x.now.toFixed(1) + '%'; d.append(a, b); L.append(d); } box.style.display = 'block'; }).catch(() => {}); go(); setInterval(go, 120e3); })();</script>
   <div id="askBox" style="text-align:left;max-width:640px;margin:0 auto 22px;border:1px solid var(--g);border-radius:14px;padding:14px 16px;background:rgba(16,48,26,.55)">
     <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
       <div style="flex:1 1 260px"><b style="font-size:18px">💬 Have a question? Ask the Levitate bot</b><div class="m" style="font-size:14px">Answers in seconds about how Levitate works, the tax, sending to the Treasury Wallet, rewards and the live numbers.</div></div>
@@ -245,9 +245,30 @@ section.pg-hide{display:none}
 
 <section id="levels">
   <h2>🥷 The ninja levels</h2>
-  <p>There are 7 ninja levels, and <b>the Treasury unlocks them</b>. Each time the Treasury reaches the next amount, a new ninja unlocks and joins the others all over this website. The last one, <b>SOKE</b>, unlocks when the Treasury is big enough to run the whole project by itself.</p>
+  <p>There are <b>8 unlocks</b>. The burn unlocked the first special one, the Burn Guards. The other 7 are the ninja levels, and <b>the Treasury unlocks those</b>. Each time the Treasury reaches the next amount, a new ninja unlocks and joins the others all over this website. The last one, <b>SOKE</b>, unlocks when the Treasury is big enough to run the whole project by itself.</p>
   <p><b>Every level also unlocks a lower tax and bigger rewards.</b> The token tax starts at 9% and goes down to <b>0%</b> at SOKE. The holders' share of what the Treasury earns starts at 0% and goes up to <b>10%</b>. Once a level is unlocked, the bot doesn't take it back.</p>
   <div class="ph" style="margin:14px 0"><div class="big" id="nlNow">…</div><div class="m" id="nlNext">Reading the Treasury…</div><div class="bar"><div class="fill" id="nlFill"></div></div></div>
+  <div class="gdc" id="guardCard">
+    <div class="gate" role="img" aria-label="Two red ninja guards in front of a gate with a fire burning behind it">
+      <svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs>
+        <linearGradient id="gtR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a0f0a"/><stop offset=".45" stop-color="#d8362a"/><stop offset="1" stop-color="#4a0b08"/></linearGradient>
+        <linearGradient id="gtT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0807"/><stop offset=".5" stop-color="#c22d22"/><stop offset="1" stop-color="#5a0f0a"/></linearGradient>
+        <radialGradient id="gtF" cx="50%" cy="100%" r="75%"><stop offset="0" stop-color="#fff0b8"/><stop offset=".25" stop-color="#ffb52b"/><stop offset=".6" stop-color="#ff4d1c" stop-opacity=".8"/><stop offset="1" stop-color="#ff2a10" stop-opacity="0"/></radialGradient></defs>
+        <ellipse class="gfire" cx="320" cy="292" rx="120" ry="185" fill="url(#gtF)"/>
+        <g class="gtok" fill="#ffd9a8" stroke="#7a2a10" stroke-width="2" font-family="system-ui,sans-serif" font-weight="800" font-size="12" text-anchor="middle"><g><circle cx="286" cy="236" r="17"/><text x="286" y="240" fill="#7a2a10" stroke="none">LEV</text></g><g><circle cx="352" cy="222" r="17"/><text x="352" y="226" fill="#7a2a10" stroke="none">LEV</text></g><g><circle cx="320" cy="262" r="17"/><text x="320" y="266" fill="#7a2a10" stroke="none">LEV</text></g></g>
+        <g stroke="#1a0504" stroke-width="7" opacity=".85"><path d="M232 128V292M262 128V292M292 128V292M348 128V292M378 128V292M408 128V292"/><path d="M212 168H300M340 168H428M212 250H300M340 250H428" stroke-width="6"/></g>
+        <path d="M196 96L188 296H222L218 96Z" fill="url(#gtR)"/><path d="M444 96L452 296H418L422 96Z" fill="url(#gtR)"/>
+        <rect x="180" y="286" width="50" height="14" rx="3" fill="#1a0504"/><rect x="410" y="286" width="50" height="14" rx="3" fill="#1a0504"/>
+        <rect x="160" y="100" width="320" height="20" rx="3" fill="url(#gtT)"/>
+        <path d="M112 44Q320 76 528 44L518 82Q320 100 122 82Z" fill="url(#gtT)"/><path d="M104 32Q320 66 536 32L530 48Q320 80 110 48Z" fill="#160403"/>
+        <rect x="262" y="76" width="116" height="42" rx="5" fill="#160403" stroke="#ffb52b" stroke-width="2"/><text x="320" y="103" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="17" letter-spacing="2" fill="#ffd9a8">THE BURN</text>
+      </svg>
+      <img class="gl" src="nj/fight-red.webp" alt=""><img class="gr" src="nj/fight-red.webp" alt="">
+    </div>
+    <div class="gtx"><b>THE BURN GUARDS</b><span class="tg">✅ Unlocked by the burn</span>
+      <p>When we burned the LEV, the guards unlocked. They stand at this gate day and night, and <b>nothing that burned ever comes back out</b>: <span id="guardN">more than 832 million</span> LEV, gone forever.</p>
+      <p class="m">They're a special unlock. The Treasury unlocks the other 7, and these two never change the tax or the rewards. The ninjas glowing red are guards, not SHIHAN.</p></div>
+  </div>
   <div class="nlg" id="nlGrid"></div>
   <p class="m" style="font-size:14px;margin-top:14px"><b>How the numbers were picked:</b> the bot's network fees cost about 17¢ a day ($62 a year). The amounts are what the Treasury needs to cover that, with money left over for LEV buys and rewards, if it earns about 4% a year. It earns less than that right now, and costs and rates change, so these are goals, not promises.</p>
 </section>
@@ -688,7 +709,7 @@ const fmt = (n, d = 2) => n.toLocaleString(undefined, { maximumFractionDigits: d
 async function live() {
   try {
     const va = await rpc("getMultipleAccounts", [["C2Ey1gyjR7gqVdx5EoTye7aoDq796enzHxtHHAhQ7HXY", "GXZHpzGHPm1dftY5Sr1m6zToSJ8au8ZZeK7KYEzw9BJ5", CONFIG.MINT], { encoding: "jsonParsed" }]);
-    const usdc = va.value[0].data.parsed.info.tokenAmount.uiAmount, fly = va.value[1].data.parsed.info.tokenAmount.uiAmount, sup9 = +va.value[2].data.parsed.info.supply / 1e9, solUsd = 1, sol = usdc; // the pool is LEV + USDC now (Dec 26): everything below is in dollars
+    const usdc = va.value[0].data.parsed.info.tokenAmount.uiAmount, fly = va.value[1].data.parsed.info.tokenAmount.uiAmount, sup9 = window.SUP9 = +va.value[2].data.parsed.info.supply / 1e9, solUsd = 1, sol = usdc; // the pool is LEV + USDC now (Dec 26): everything below is in dollars
     let vol9 = 0; try { vol9 = ((await fetch("https://api.dexscreener.com/latest/dex/pairs/solana/" + LIVE.POOL).then(r => r.json())).pairs || [])[0]?.volume?.h24 || 0; } catch {} const p = { day: { volume: vol9, volumeFee: vol9 * 0.1 } };
     const price = usdc / fly, mcap = price * sup9, liq = usdc * 2;
     $("lvPrice").textContent = "$" + price.toPrecision(3);
@@ -727,7 +748,7 @@ async function live() {
     // the treasury = one USDC/USDT position on Raydium (Dec 26): its liquidity and range + the pool's price, read from the chain
     const tq = (await rpc("getMultipleAccounts", [[LIVE.TREASURY_LP, LIVE.TREASURY], { encoding: "base64" }])).value.map(a => new DataView(Uint8Array.from(atob(a.data[0]), c => c.charCodeAt(0)).buffer)), u9 = (v, o) => Number(v.getBigUint64(o, true)) + Number(v.getBigUint64(o + 8, true)) * 2 ** 64, sq9 = k => 1.0001 ** (k / 2);
     const lo9 = sq9(tq[0].getInt32(73, true)), hi9 = sq9(tq[0].getInt32(77, true)), L9 = u9(tq[0], 81), px9 = u9(tq[1], 253) / 2 ** 64, at9 = Math.min(hi9, Math.max(lo9, px9)), treas9 = L9 * (1 / at9 - 1 / hi9) / 1e6 + L9 * (at9 - lo9) / 1e6 / px9 ** 2;
-    $("lvTreas").textContent = "$" + fmt(treas9, 2); window.TREAS9 = treas9; window.NJ?.cap(treas9); window.NJLEVELS?.(treas9);
+    $("lvTreas").textContent = "$" + fmt(treas9, 2); window.TREAS9 = treas9; window.BURN9 = 1e9 - (window.SUP9 || 1e9); window.NJ?.cap(treas9); window.NJLEVELS?.(treas9);
     try { const tv = treas9, LV9 = window.NJLV || [[0], [500, "GENIN"]], nx9 = LV9.find(x => x[0] > tv) || LV9[LV9.length - 1], G = nx9[0], gp = Math.min(100, 100 * tv / G); $("goalTop").textContent = "$" + fmt(G, 0) + " · " + nx9[1]; $("goalPct").textContent = "$" + fmt(tv, 2) + " of $" + fmt(G, 0); $("goalFill").style.width = gp + "%"; $("goalState").textContent = tv >= G ? "SOKE is unlocked: the last ninja level." : `${gp.toFixed(1)}% of the way to unlocking ${nx9[1]} · $${fmt(G - tv, 0)} to go`; $("goalBox").classList.toggle("ok", tv >= G); } catch (e) {} // owner Dec 23, 1:48 PM: treasury goal, live
   } catch (e) { console.log("live data error", e); }
 }
@@ -1305,6 +1326,7 @@ function LEVQA() {
   const BIGW = [['8m…kEsL', 'CpBGLXxJPdQ2PC6Eg14yGuNCZywVXLPS2B4aS5sUkrY5'], ['61…5LFD', 'CHD9MRrwxQ44LQZQVCFRoxCj1weDBRdo151LywGVWRx4'], ['AA…YYCr', '8SaT2FTHHTtf5LmsusfstKJUCsQsauzkyyhbo5afJ3sX'], ['5U…2aEy', 'F6WxuavoPMMYjaCx5vUSM9DHmVbHUKrqjMvcsnCjhDgr'], ['3i…Z8cX', '6BYPt2M32PPgpWtuSVHNesUzqEkagp9oUhPe2fDR9k3M'], ['FN…vWqs', 'F6m2aJFqLgBkEJNd17G78pQvrGLMUMhJAbPaMRcHmng']];
   // the news list: newest first · add a line here whenever something changes in the project
   const NEWS = [
+    ['Dec 27', 'The Burn Guards are unlocked. The burn unlocked them, and they guard the gate to it.'],
     ['Dec 27', 'The 7 ninja levels are here. The Treasury unlocks them. Every level brings the tax down and the rewards up, and the last one, SOKE, means the Treasury runs the project by itself.'],
     ['Dec 27', 'Buying through the Treasury Wallet: while the Treasury has spare LEV, 75% is bought on the chart and 25% comes from the Treasury. When it has none, 100% is bought on the chart.'],
     ['Dec 27', 'The goal is every wallet under 3%. The list of the biggest wallets is on the website and updates by itself.'],
@@ -1321,7 +1343,7 @@ function LEVQA() {
     await Promise.all([
       (async () => { const v = (await call('getMultipleAccounts', [['C2Ey1gyjR7gqVdx5EoTye7aoDq796enzHxtHHAhQ7HXY', 'GXZHpzGHPm1dftY5Sr1m6zToSJ8au8ZZeK7KYEzw9BJ5', CA9, ...BIGW.map(w => w[1])], { encoding: 'jsonParsed' }])).value, am = a => +(a?.data?.parsed?.info?.tokenAmount?.uiAmount || 0), usdc = am(v[0]), lev = am(v[1]), mi = v[2].data.parsed.info, sup = +mi.supply / 10 ** mi.decimals, px = usdc / lev, cap = px * sup, liq = usdc * 2, r = 100 * liq / cap;
         L.PRICE = '$' + px.toFixed(8).replace(/0+$/, ''); L.MCAP = '$' + N(cap); L.POOL = `$${N(liq)} ($${N(usdc, 2)} USDC + ${N(lev)} LEV)`; L.RATIO = r.toFixed(1) + '%'; L.PH = r >= 20 ? 'It is at the full 20% target.' : r >= 15 ? 'It is at the target. Next: 20%.' : 'It is below the 15% target.'; L.SUPPLY = N(sup); L.BURNED = N(1e9 - sup);
-        L.BIG = BIGW.map((w, i) => { const p = 100 * am(v[i + 3]) / sup; return `${p < 3 ? '✅' : '⏳'} ${w[0]} · ${p.toFixed(1)}%`; }).join('\n');
+        L.BIG = BIGW.map((w, i) => [w[0], 100 * am(v[i + 3]) / sup]).filter(x => x[1] >= 3).map(x => `⏳ ${x[0]} · ${x[1].toFixed(1)}%`).join('\n') || 'Every wallet is under 3% now.';
         const fc = (mi.extensions || []).find(e => e.extension === 'transferFeeConfig')?.state, ep = await call('getEpochInfo', []), nw = fc.newerTransferFee, od = fc.olderTransferFee, on = ep.epoch >= nw.epoch ? nw : od, pf = b => +(b / 100).toFixed(1) + '%';
         const hrs = ((nw.epoch - ep.epoch - 1) * ep.slotsInEpoch + ep.slotsInEpoch - ep.slotIndex) * 0.4 / 3600;
         L.TAX = `The token tax is ${pf(on.transferFeeBasisPoints)} right now.${ep.epoch < nw.epoch && nw.transferFeeBasisPoints !== od.transferFeeBasisPoints ? ` It changes to ${pf(nw.transferFeeBasisPoints)} in about ${hrs >= 48 ? Math.round(hrs / 24) + ' days' : Math.max(1, Math.round(hrs)) + ' hours'}.` : ''}`; })().catch(() => {}),
@@ -1377,9 +1399,9 @@ function LEVQA() {
     ['vesting lock locked tokens', 'What\'s locked by code: no new tokens can ever be made, and nobody can freeze your LEV. See "What\'s locked" for exactly what is guaranteed and what the bot runs.', '#locked'],
     ['update updates latest news new happening going status progress announcement today right now everything summary', 'RIGHT NOW ({TIME})\n{NOW}\n\nLATEST NEWS\n{NEWS}\n\nEvery post: t.me/Levitate_LEV', '#live'],
     ['chart doing volume trading trades buys sells activity 24 hours up down today', 'The chart right now: LEV is {PRICE}, {CHG}. {VOL}. Market cap {MCAP}. Pool {POOL}.', '#live'],
-    ['biggest wallets whales whale large big holders list under 3 percent own', 'The biggest wallets right now:\n{BIG}\n\nThe goal is every wallet under 3%. The burn made the supply smaller, so their percent jumped. They can move some to another wallet, send some to the Treasury, or sell some. The Treasury Wallet, the pool and the founder\'s wallet aren\'t on this list.', '#bigBox'],
+    ['biggest wallets whales whale large big holders list under 3 percent own', 'The biggest wallets right now:\n{BIG}\n\nThe goal is every wallet under 3%. The burn made the supply smaller, so their percent jumped. They can move some to another wallet, send some to the Treasury, or sell some, and they come off the list as soon as they\'re under 3%. The Treasury Wallet, the pool and the founder\'s wallet aren\'t on this list.', '#bigBox'],
     ['tax higher raise raised increase above over 9 max maximum highest limit cap go up', '9% is the most the bot will ever set the tax to. Each ninja level the Treasury unlocks brings it down, all the way to 0%. The bot never sets it over 9%. The tax setting is controlled by the project\'s Treasury Wallet, and any change shows on the blockchain days before it starts. {TAX}', '#fees'],
-    ['ninja ninjas level levels unlock rank deshi genin chunin jonin sensei shihan soke', 'The Treasury unlocks the 7 ninja levels. It has {TREAS} right now.\n\nDESHI · start · tax 9% · rewards 0%\nGENIN · $500 · tax 7% · rewards 2%\nCHUNIN · $1,600 · tax 5% · rewards 3%\nJONIN · $3,000 · tax 3% · rewards 5%\nSENSEI · $5,000 · tax 2% · rewards 6%\nSHIHAN · $8,000 · tax 1% · rewards 8%\nSOKE · $11,000 · tax 0% · rewards 10%\n\nRewards are the holders\' share of what the Treasury earns. Each ninja that unlocks joins the others all over the website. SOKE is the last: the Treasury is big enough to run the project by itself. These are goals, not promises.', '#levels'],
+    ['ninja ninjas level levels unlock guard guards gate red rank deshi genin chunin jonin sensei shihan soke', 'There are 8 unlocks. THE BURN GUARDS are unlocked: two red ninjas who guard the gate to the burn, so the {BURNED} burned LEV never comes back. They unlocked when we burned it. The Treasury unlocks the other 7, the ninja levels. It has {TREAS} right now.\n\nDESHI · start · tax 9% · rewards 0%\nGENIN · $500 · tax 7% · rewards 2%\nCHUNIN · $1,600 · tax 5% · rewards 3%\nJONIN · $3,000 · tax 3% · rewards 5%\nSENSEI · $5,000 · tax 2% · rewards 6%\nSHIHAN · $8,000 · tax 1% · rewards 8%\nSOKE · $11,000 · tax 0% · rewards 10%\n\nRewards are the holders\' share of what the Treasury earns. Each ninja that unlocks joins the others all over the website. SOKE is the last: the Treasury is big enough to run the project by itself. These are goals, not promises.', '#levels'],
     ['burn burned burning fire supply gone', '{BURNED} LEV have been burned, and {SUPPLY} are left. There are no more burns: the LEV the tax collects is kept for the pool.', '#burn'],
     ['25 75 treasury lev split part comes from treasury tokens given spare', 'Normally 100% of your LEV is bought from the pool, on the chart. Only while the Treasury Wallet has spare LEV, 75% is bought on the chart and 25% comes from the Treasury, at the same price and with the same tax. The dollars from that 25% go into the pool with more LEV. We don\'t sell that LEV on the chart because it would push the price down for everybody.', '#treasury-lev'],
     ['telegram channel chat group twitter x social community join official links', 'News: t.me/Levitate_LEV\nChat and questions: t.me/Levitate_Chat\nX: x.com/HiighMr\nWebsite: gohardallday88.github.io/flywheel', '#listings'],
@@ -1400,7 +1422,7 @@ function LEVQA() {
   const DF = {}; IDX.forEach(s => s.forEach(w => DF[w] = (DF[w] || 0) + 1));
   // the common questions go straight to the right answer: [what they typed, how the answer's keywords start]
   const DIRECT = [
-    [/\bninjas?\b|\blevels?\b|\b(deshi|genin|chunin|jonin|sensei|shihan|soke)\b/i, 'ninja ninjas'],
+    [/\bninjas?\b|\blevels?\b|\bguards?\b|\bgate\b|\b(deshi|genin|chunin|jonin|sensei|shihan|soke)\b/i, 'ninja ninjas'],
     [/\b(what'?s|whats|anything|any|the|latest) (new|news|updates?|latest|happening|going on)\b|\bupdates?\b|\bgoing on\b|\bnews\b/i, 'update updates'],
     [/\b(tax|fee)e?s?\b.*\b(above|over|higher|raise|max|more than|increase|go up)\b|\b(raise|increase|max|highest)\b.*\b(tax|fee)/i, 'tax higher'],
     [/\bwhy\b.*\btax/i, 'why tax'], [/\btax(es)?\b.*\b(go|used?|spent)\b.*\bwhere\b|\bwhere\b.*\b(tax|fee)/i, 'where fee'], [/\b(what|whats|current|how much|now|down|lower)\b.*\btax/i, 'tax fee rate'], [/\btax(es)?\b.*\b(down|lower|now|right now|current)\b/i, 'tax fee rate'],
@@ -1456,6 +1478,20 @@ function LEVQA() {
 .nlc .tr b{display:inline;font-size:15px;letter-spacing:0}
 .nlc small{display:block;font-size:13px;line-height:1.4;opacity:.85}
 .nlc .tg{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+.gdc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:center;margin:0 0 14px;padding:14px;border:1px solid #ff5a4d;border-radius:14px;background:linear-gradient(180deg,#0a0304,#1c0806);box-shadow:0 0 26px -8px #ff3528}
+.gate{position:relative;width:100%;aspect-ratio:640/300;overflow:hidden}
+.gate svg{position:absolute;inset:0;width:100%;height:100%}
+.gate img{position:absolute;bottom:-3%;height:88%;width:auto;aspect-ratio:7/10;object-fit:contain;filter:drop-shadow(0 0 12px rgba(255,60,40,.6))}
+.gate .gl{left:1%}.gate .gr{right:1%;transform:scaleX(-1)}
+.gfire{transform-origin:320px 292px;animation:gfl 1.7s ease-in-out infinite alternate}
+.gtok g{animation:gtk 3s ease-in-out infinite alternate}.gtok g:nth-child(2){animation-delay:-1s}.gtok g:nth-child(3){animation-delay:-2s}
+@keyframes gfl{0%{transform:scale(.93,.9);opacity:.8}50%{transform:scale(1.02,1.05);opacity:1}100%{transform:scale(.97,.98);opacity:.88}}
+@keyframes gtk{to{transform:translateY(-9px)}}
+.gtx b{font-size:20px;letter-spacing:2px;color:#ff6a5c}.gtx p b{font-size:inherit;letter-spacing:0;color:inherit}
+.gtx .tg{display:inline-block;margin:6px 0 0 8px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#ff6a5c;color:#160403}
+.gtx p{margin:8px 0 0;font-size:15px}
+@media (max-width:700px){.gdc{grid-template-columns:1fr}.gtx .tg{margin-left:0;display:table}}
+@media (prefers-reduced-motion: reduce){.gfire,.gtok g{animation:none}}
 .nlc.on{border-color:var(--c);box-shadow:0 0 22px -6px var(--c)}
 .nlc.on .tg{background:var(--c);color:#0A0E0B;border-color:var(--c)}
 .nlc.no img{filter:brightness(.05) drop-shadow(0 0 7px var(--c));opacity:.8}
@@ -1471,8 +1507,8 @@ function LEVQA() {
   let had = -1;
   window.NJLEVELS = t => { let n = 0; LV.forEach((l, i) => { if (t >= l[0]) n = i; }); window.NJOPEN = n;
     [...g.children].forEach((d, i) => { const on = i <= n; d.className = 'nlc ' + (on ? 'on' : 'no'); d.querySelector('img').style.filter = on ? `url(#njL${i})` : ''; d.querySelector('.tg').textContent = on ? '✅ Unlocked' : `🔒 ${$m(Math.ceil(l0(i) - t))} to go`; });
-    const nx = LV[n + 1]; document.getElementById('nlNow').textContent = `${$m(t)} in the Treasury · ${n + 1} of 7 unlocked`; document.getElementById('nlNext').textContent = nx ? `Next: ${nx[1]} at ${$m(nx[0])}` : 'Every ninja is unlocked. The Treasury runs the project by itself.'; document.getElementById('nlFill').style.width = (nx ? Math.min(100, 100 * t / nx[0]) : 100) + '%';
-    if (had >= 0 && n > had) window.LEVFX?.('ring', '#' + LV[n][2]); had = n; };
+    const nx = LV[n + 1]; document.getElementById('nlNow').textContent = `${$m(t)} in the Treasury · ${n + 2} of 8 unlocked`; document.getElementById('nlNext').textContent = nx ? `Next: ${nx[1]} at ${$m(nx[0])}` : 'Every ninja is unlocked. The Treasury runs the project by itself.'; document.getElementById('nlFill').style.width = (nx ? Math.min(100, 100 * t / nx[0]) : 100) + '%';
+    if (had >= 0 && n > had) window.LEVFX?.('ring', '#' + LV[n][2]); had = n; const gn = document.getElementById('guardN'); if (gn && window.BURN9 > 0) gn.textContent = Math.floor(window.BURN9).toLocaleString('en-US'); };
   const l0 = i => LV[i][0]; if (window.TREAS9 > 0) window.NJLEVELS(window.TREAS9);
 })();
 </script>
@@ -1507,7 +1543,7 @@ header .fig.nj.away{opacity:0!important}
       if (/^(SECTION|TABLE|UL|OL|P|DETAILS)$/.test(n.tagName)) { const b = n.getBoundingClientRect(); if (b.bottom < -40 || b.top > H + 40 || !b.height) return NodeFilter.FILTER_REJECT; }
       return NodeFilter.FILTER_SKIP; } });
     const g = document.createRange(); let n; while ((n = w.nextNode())) { g.selectNodeContents(n); for (const r of g.getClientRects()) add(r, 5); }
-    for (const e of document.querySelectorAll('button,input,select,textarea,.btn,.ca,.lev,.ph,.nlc,#burnStage,table,#pulse,a[style*="background"]')) add(e.getBoundingClientRect(), 4);
+    for (const e of document.querySelectorAll('button,input,select,textarea,.btn,.ca,.lev,.ph,.nlc,.gdc,#burnStage,table,#pulse,a[style*="background"]')) add(e.getBoundingClientRect(), 4);
     if (home && !home.classList.contains('away')) add(home.getBoundingClientRect(), 0);
     return out; };
   const hit = (B, x, y, w, h) => B.some(b => x < b[2] && x + w > b[0] && y < b[3] && y + h > b[1]);
