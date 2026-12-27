@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Levitate ($LEV) · Liquidity Elevates Value</title>
 <meta name="description" content="Levitate ($LEV): how the token, fees, liquidity and holder rewards work.">
-<link rel="icon" href="logo-icon.png">
+<link rel="icon" type="image/png" href="nj/lev-tab.png">
 <style>
 :root{--bg:#0A0E0B;--card:rgba(16,24,18,.86);--line:#1f3324;--g:#4CC25A;--gd:#10301a;--t:#EAF7EC;--m:#9db3a2;--warn:#e8b04b}
 *{box-sizing:border-box}
@@ -14,7 +14,7 @@ a{color:var(--g)}
 .wrap{max-width:920px;margin:0 auto;padding:0 20px}
 header{text-align:center;padding:56px 0 28px}
 :root{--lg:#39ff88;--lt:#c8ffe0;--lgs:rgba(57,255,136,.5)}
-header .fig{display:block;margin:0 auto;width:150px;height:216px;overflow:visible;animation:hover 4.5s ease-in-out infinite;filter:drop-shadow(0 0 22px var(--lgs));transition:filter 3s ease}
+header .fig{display:block;position:relative;margin:0 auto;width:min(66vw,280px);height:auto;aspect-ratio:7/10;overflow:visible;animation:hover 4.5s ease-in-out infinite;filter:drop-shadow(0 0 22px var(--lgs));transition:filter 3s ease}
 header .fig *,.lev .bot *{transition:stop-color 3s,fill 3s,stroke 3s}
 .shadow{width:120px;height:16px;margin:4px auto 0;border-radius:50%;background:radial-gradient(var(--lgs,rgba(76,194,90,.45)),transparent 70%);animation:shadow 4.5s ease-in-out infinite}
 @keyframes hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
@@ -174,7 +174,8 @@ section.pg-hide{display:none}
 <div class="wrap">
 
 <header>
-  <svg class="fig" viewBox="200 70 624 900" role="img" aria-label="Levitate logo"><use href="#lvFig"/></svg>
+  <div class="fig nj" role="img" aria-label="Levitate ninja"><canvas class="njb"></canvas><div class="njl"><img id="njImg" alt="" width="420" height="600" decoding="async"></div><canvas class="njf"></canvas></div>
+  <svg width="0" height="0" style="position:absolute"><filter id="njTint" color-interpolation-filters="sRGB"><feColorMatrix id="njM" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter></svg>
   <div class="shadow"></div>
   <h1>Levitate</h1>
   <div class="tag">$LEV · <b>L</b>iquidity <b>E</b>levates <b>V</b>alue</div>
@@ -184,7 +185,7 @@ section.pg-hide{display:none}
     <a href="https://x.com/HiighMr" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:#fff;margin:4px;background:#000;border:1px solid #444">𝕏 Follow on X</a>
   </div>
   <div class="tag"><b>Send to the Treasury Wallet: 2.9% tax instead of up to 9%.</b></div>
-  <div class="m" style="font-size:18px;margin:-12px 0 20px">Quiet day on the chart? The treasury keeps earning and buying LEV every day, slow and steady. <span id="pulse" title="Live: the bars are trading volume (white = flat, green = price up, red = price down) for the last 5 min, 1 hour, 6 hours and 24 hours · the figure glows with the buys and the liquidity pool"><svg class="pfig" viewBox="200 70 624 900" aria-hidden="true"><use href="#lvFig"/></svg><span class="pbars"><i></i><i></i><i></i><i></i></span></span></div>
+  <div class="m" style="font-size:18px;margin:-12px 0 20px">Quiet day on the chart? The treasury keeps earning and buying LEV every day, slow and steady. <span id="pulse" title="Live: the bars are trading volume (white = flat, green = price up, red = price down) for the last 5 min, 1 hour, 6 hours and 24 hours · the figure glows with the buys and the liquidity pool"><span class="pfig" style="display:inline-block"><img src="nj/sit-mini.webp" alt="" style="display:block;width:100%;height:100%;object-fit:contain;filter:url(#njTint)"></span><span class="pbars"><i></i><i></i><i></i><i></i></span></span></div>
   <div style="text-align:left;max-width:640px;margin:0 auto 18px">
     <p style="margin:6px 0"><b>1. Send to the Treasury Wallet (lower tax)</b>: from your wallet, tap Send and send SOL, USDC or USDT ($5 or more, from your own wallet) to the Treasury Wallet. The bot buys LEV on the chart with all of it over about 24 hours and the LEV goes straight to your wallet. <b>You never pay more than 2.9% token tax</b>, even while the chart tax is 9%.</p>
     <div style="border:2px solid #ff3b3b;background:#2a0d0d;color:#ffb3b3;border-radius:10px;padding:12px 14px;margin:10px 0;font-size:15px;text-align:left;line-height:1.5"><b style="color:#ff5c5c;font-size:17px">⛔ SEND ONLY. Do not buy or swap this address.</b><br>This is a <b>wallet address, not a token</b>. Don't paste it in a Buy or Swap box: you could end up with the wrong token and <b>lose your money</b>. In your wallet, tap <b>Send</b>, pick SOL, USDC or USDT, and paste this address.</div>
@@ -228,7 +229,7 @@ section.pg-hide{display:none}
     <div class="marks" id="levMarks"></div>
     <div class="beam" id="levBeam" style="height:0"></div>
     <div class="halo" id="levHalo" style="bottom:20px"><div class="orbit" id="levOrbit"></div></div>
-    <svg class="bot" id="levBot" viewBox="200 70 624 900" style="bottom:60px"><use href="#lvFig"/></svg>
+    <img class="bot" id="levBot" src="nj/sit-still.webp" alt="" style="bottom:60px">
     <div class="read"><small class="m">Market cap</small><b id="levCap">…</b><small class="m">Pool</small><b id="levPool">…</b></div>
     <div class="ground"></div>
   </div>
@@ -243,9 +244,9 @@ section.pg-hide{display:none}
 <style>
 #burnStage{position:relative;isolation:isolate;height:430px;margin-top:14px;border-radius:12px;overflow:hidden;border:1px solid #4a1d18;background:radial-gradient(ellipse 62% 58% at 50% 92%,rgba(255,90,20,.24),transparent 70%),linear-gradient(180deg,#0a0506 0%,#170a0a 62%,#1f0e0b 100%)}
 #burnStage canvas{position:absolute;inset:0;width:100%;height:100%}
-#burnStage .bg1{position:absolute;width:104px;height:150px;margin:-75px 0 0 -52px;overflow:visible;transition:opacity .45s ease;will-change:left,top}
-#burnStage .bg1.far{width:74px;height:107px;margin:-53px 0 0 -37px}
-@media (max-width:560px){#burnStage .bg1{width:70px;height:101px;margin:-50px 0 0 -35px}#burnStage .bg1.far{width:54px;height:78px;margin:-39px 0 0 -27px}}
+#burnStage .bg1{object-fit:contain;position:absolute;width:136px;height:196px;margin:-98px 0 0 -68px;overflow:visible;transition:opacity .45s ease;will-change:left,top}
+#burnStage .bg1.far{width:100px;height:144px;margin:-72px 0 0 -50px}
+@media (max-width:560px){#burnStage .bg1{width:100px;height:144px;margin:-72px 0 0 -50px}#burnStage .bg1.far{width:78px;height:112px;margin:-56px 0 0 -39px}}
 #burnNum{position:absolute;left:0;right:0;top:16px;text-align:center;pointer-events:none;padding:0 14px;z-index:3}
 #burnNum b{display:block;font-size:clamp(24px,5.4vw,38px);line-height:1.15;color:#ffd9a8;text-shadow:0 0 22px rgba(255,130,40,.55);font-variant-numeric:tabular-nums}
 #burnNum span{font-size:14px;color:#dcb9ae}
@@ -253,23 +254,22 @@ section.pg-hide{display:none}
   <h2>The burn</h2>
   <p id="burnText"><b>The tokens in this fire are burned LEV, and burned means gone forever.</b> Nobody can get them back, sell them or use them again, and no new LEV can ever be made. Every burn leaves less LEV in the world.</p>
   <p>The guards make sure they never come back. They watch the tokens burn, and when the flame starts to die, they glow brighter and light it back up.</p>
-  <div id="burnStage" role="img" aria-label="Hooded guards glowing red levitate around a fire where LEV tokens burn. When the flame dies down they glow brighter and light it back up."><canvas id="burnFx"></canvas><div id="burnNum"><b id="burnBig">reading the supply…</b><span id="burnSub"></span></div></div>
+  <div id="burnStage" role="img" aria-label="Ninja guards glowing red levitate around a fire where LEV tokens burn. When the flame dies down they glow brighter and light it back up."><canvas id="burnFx"></canvas><div id="burnNum"><b id="burnBig">reading the supply…</b><span id="burnSub"></span></div></div>
   <p class="m" style="font-size:14px">This number comes from the token itself: 1,000,000,000 LEV were made, no more can ever be made, and whatever is missing from the supply was burned. <a href="https://solscan.io/token/AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc" target="_blank" rel="noopener">Check the supply on Solscan</a></p>
 <script>
 (() => {
   const stage = document.getElementById('burnStage'), cv = document.getElementById('burnFx'), x = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // the page's own figure, copied once in red (his colors live in shared gradients, so the copy gets its own)
-  const defs = document.getElementById('lvFig').parentNode, red = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); red.setAttribute('width', 0); red.setAttribute('height', 0); red.style.position = 'absolute'; red.setAttribute('aria-hidden', 'true');
-  red.innerHTML = defs.innerHTML.replace(/var\(--lg,\s*#39ff88\)|var\(--lg\)/g, 'var(--rg,#e23020)').replace(/var\(--lt,\s*#c8ffe0\)|var\(--lt\)/g, 'var(--rt,#ff9c86)').replace(/id="lv/g, 'id="bw').replace(/#lv(?=[a-zA-Z0-9]+[)"'])/g, '#bw'); document.body.appendChild(red);
+  // the guards are the ninjas, in red: ready while they watch, hands full of light when they bring the fire back
+  const red = document.createElement('i'), NJG = k => 'nj/' + k + (still ? '-red-still' : '-red') + '.webp'; for (const k of ['fight', 'power']) new Image().src = NJG(k);
   let W = 0, H = 0, on = true, amount = 0; const D = Math.min(2, devicePixelRatio || 1), size = () => { W = stage.clientWidth; H = stage.clientHeight; cv.width = W * D; cv.height = H * D; }; size(); addEventListener('resize', size);
-  const n = innerWidth < 560 ? 3 : 4, G = []; for (let i = 0; i < n; i++) { const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); e.setAttribute('viewBox', '200 70 624 900'); e.setAttribute('class', 'bg1'); e.innerHTML = '<use href="#bwFig"/>'; e.style.setProperty('--eyeo', '1'); stage.appendChild(e); G.push({ e, a: [0.4, 3.0, 4.1, 5.3][i], off: i * 1.7, next: 2500 + i * 1900, hide: 0 }); }
+  const n = innerWidth < 560 ? 3 : 4, G = []; for (let i = 0; i < n; i++) { const e = document.createElement('img'); e.alt = ''; e.className = 'bg1'; e.src = NJG('fight'); stage.appendChild(e); G.push({ e, a: [0.4, 3.0, 4.1, 5.3][i], off: i * 1.7, next: 2500 + i * 1900, hide: 0 }); }
   const fx = () => W / 2, fy = () => H - 74, F = [], S = [], R = [], E = [], C = [];
   // flame: 1 = full, 0 = nearly out · heat: how hard the guards glow
   let flame = 1, heat = 0, mode = 'burn', until = 5200, shown = -1;
   const mix = (a, b, k) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * k)) + ')';
   function mood() { const q = Math.round(heat * 6) / 6; if (q === shown) return; shown = q; const g = mix([205, 38, 26], [255, 52, 22], q), t = mix([255, 140, 118], [255, 236, 214], q);
     for (const el of [red, ...G.map(o => o.e)]) { el.style.setProperty('--rg', g); el.style.setProperty('--rt', t); }
-    for (const o of G) { o.e.style.setProperty('--eye', mix([255, 70, 45], [255, 250, 235], q)); o.e.style.setProperty('--eyef', `drop-shadow(0 0 ${(6 + 16 * q).toFixed(0)}px #ff2a10)`); o.e.style.filter = `drop-shadow(0 0 ${(9 + 17 * q).toFixed(0)}px rgba(255,${(40 + 25 * q).toFixed(0)},20,${(0.5 + 0.5 * q).toFixed(2)})) brightness(${(1 + 0.45 * q).toFixed(2)})`; for (const k of ['pray', 'up', 'open', 'wave']) o.e.style.setProperty('--pose-' + k, k === (q > 0.45 ? 'up' : 'open') ? 'inline' : 'none'); } }
+    for (const o of G) { o.e.style.setProperty('--eye', mix([255, 70, 45], [255, 250, 235], q)); o.e.style.setProperty('--eyef', `drop-shadow(0 0 ${(6 + 16 * q).toFixed(0)}px #ff2a10)`); o.e.style.filter = `drop-shadow(0 0 ${(9 + 17 * q).toFixed(0)}px rgba(255,${(40 + 25 * q).toFixed(0)},20,${(0.5 + 0.5 * q).toFixed(2)})) brightness(${(1 + 0.45 * q).toFixed(2)})`; const w9 = NJG(q > 0.45 ? 'power' : 'fight'); if (o.src9 !== w9) { o.src9 = w9; o.e.src = w9; } } }
   const place = (g, t) => { const rx = Math.min(W * (W < 420 ? 0.34 : 0.37), 300), c = Math.cos(g.a), s = Math.sin(g.a); g.x = fx() + c * rx; g.y = H * 0.56 + s * 46 + Math.sin(t / 900 + g.off) * 9; g.far = s < -0.25; g.e.style.left = g.x + 'px'; g.e.style.top = g.y + 'px'; g.e.classList.toggle('far', g.far); g.e.style.zIndex = g.far ? -1 : 2; };
   const front = g => Math.sin(g.a) > 0 && Math.abs(Math.cos(g.a)) < 0.62; // never stands in front of the fire: he teleports to the other side instead
   // a LEV coin · burn 0 = whole, 1 = black with glowing edges
@@ -1101,7 +1101,39 @@ header .fig.sink{animation:sink 1.6s ease 1 !important}
 @keyframes boost{0%{transform:translateY(0)}35%{transform:translateY(-60px) scale(1.08)}100%{transform:translateY(0)}}
 @keyframes sink{0%,100%{transform:translateY(0)}30%{transform:translateY(16px) rotate(-4deg)}60%{transform:translateY(6px) rotate(3deg)}}
 @media (prefers-reduced-motion: reduce){#orbitFx span{animation:none}}
+/* owner Dec 27, 5:02 AM: THE NINJAS */
+header .fig.nj .njl{position:absolute;inset:0;transition:transform 1.8s cubic-bezier(.3,0,.2,1)}
+header .fig.nj img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:url(#njTint);transition:opacity .45s ease,transform .45s cubic-bezier(.6,0,.3,1)}
+header .fig.nj img.gone{opacity:0;transform:scale(.55,1.25)}
+header .awy .fig{width:min(36vw,170px)!important}
+.lev img.bot{object-fit:contain;filter:url(#njTint) drop-shadow(0 0 14px var(--lgs))}
+header .fig.nj canvas{position:absolute;left:-15%;top:0;width:130%;height:100%;pointer-events:none}
 </style>
+<script>
+/* owner Dec 27, 5:02 AM: THE NINJAS · his COLOR is his rank (market cap) · his MOVE is what is happening in the pool right now · he disappears and comes back doing it · his rank name circles him as light · higher rank = he floats higher */
+(() => {
+  const img = document.getElementById('njImg'), box = img.closest('.fig'), lay = box.querySelector('.njl'), B = box.querySelector('.njb'), F = box.querySelector('.njf'), M = document.getElementById('njM'), DIR = 'nj/';
+  const RANKS = [[0, 'DESHI', 'eaf1ff'], [10e3, 'GENIN', 'ffd21f'], [25e3, 'CHUNIN', '2bff7a'], [100e3, 'JONIN', '2e9bff'], [500e3, 'SENSEI', 'a855ff'], [2.5e6, 'SHIHAN', 'ff3528'], [10e6, 'SOKE', 'ffb52b']];
+  const MOVES = { pray: ['sit', 'sit', 'stand'], wave: ['fight'], open: ['power'], up: ['kick', 'flip'], guard: ['crouch'] };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, rgb = h => [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16));
+  let rank = 0, cur = '', key = '', n = 0, col = [234, 241, 255], from = col, to = col, t0 = 0, busy = false, next = null, seen = false;
+  const paint = c => { M.setAttribute('values', c.map(v => { v /= 255; return `${(1.1628 - 1.1628 * v).toFixed(4)} ${(1.1628 * v - 0.1628).toFixed(4)} 0 0 0`; }).join(' ') + ' 0 0 0 1 0'); };
+  const load = m => new Promise(ok => { const i = new Image(); i.onload = i.onerror = () => ok(); i.src = DIR + m + (still ? '-still' : '') + '.webp'; });
+  async function go(m) { if (busy) { next = m; return; } if (m === cur) return; busy = true; await load(m); if (cur) { img.classList.add('gone'); window.LEVFX?.('ring', `rgb(${col.map(Math.round)})`); await new Promise(r => setTimeout(r, 460)); } img.src = DIR + m + (still ? '-still' : '') + '.webp'; cur = m; await img.decode?.().catch(() => {}); img.classList.remove('gone'); await new Promise(r => setTimeout(r, 500)); busy = false; if (next) { const x = next; next = null; go(x); } }
+  window.NJ = {
+    pose(k, fresh) { if (k === key && !fresh) return; const L = MOVES[k] || MOVES.pray; key = k; go(L[n++ % L.length]); },
+    cap(mc) { if (!(mc > 0)) return; let r = 0; RANKS.forEach((x, i) => { if (mc >= x[0]) r = i; }); if (r === rank && seen) return; const up = r > rank; rank = r; seen = true; from = col; to = rgb(RANKS[r][2]); t0 = performance.now(); lay.style.transform = `translateY(${-r * 5}px)`; if (up) window.LEVFX?.('ring', '#' + RANKS[r][2]); },
+    get rank() { return RANKS[rank][1]; }
+  };
+  img.src = DIR + 'sit-still.webp'; cur = ''; paint(col); key = 'pray'; go('sit');
+  let W = 0, H = 0; const size = () => { const b = B.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = Math.max(1, Math.round(B.clientWidth * d)); H = Math.max(1, Math.round(B.clientHeight * d)); for (const c of [B, F]) { c.width = W; c.height = H; } }; size(); addEventListener('resize', size);
+  const bx = B.getContext('2d'), fx = F.getContext('2d'); let last = '';
+  (function draw(now) { requestAnimationFrame(draw); if (document.hidden) return; const k = Math.min(1, (now - t0) / 2500); if (t0) { col = from.map((v, i) => v + (to[i] - v) * k); const s = col.map(Math.round).join(); if (s !== last) { last = s; paint(col); } }
+    bx.clearRect(0, 0, W, H); fx.clearRect(0, 0, W, H); const w = RANKS[rank][1], a0 = still ? -0.6 : now / 4200, step = 0.21, R = W * 0.36, cy = H * 0.60 - rank * 5 * (H / 600), c = `rgb(${col.map(v => Math.round(v + (255 - v) * 0.35))})`;
+    for (let q = 0; q < 2; q++) for (let i = 0; i < w.length; i++) { const a = a0 - (i - (w.length - 1) / 2) * step + q * Math.PI, z = Math.sin(a), g = z > 0 ? fx : bx, sc = 0.72 + 0.28 * z; g.save(); g.translate(W / 2 + Math.cos(a) * R, cy + z * H * 0.045 + Math.sin(a * 2 + now / 1500) * H * 0.006); g.scale(Math.max(0.12, Math.abs(z)) * sc, sc); g.globalAlpha = z > 0 ? 0.35 + 0.6 * z : 0.22; g.font = `800 ${Math.round(H * 0.040)}px system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = c; g.shadowBlur = H * 0.022; g.fillStyle = c; g.fillText(w[i], 0, 0); g.restore(); }
+  })(performance.now());
+})();
+</script>
 <script>
 // the living page (owner Dec 21, 9:12 AM): what happens in the pool shows up around the levitating logo and coins
 // · learns what counts as a nice / big trade for Levitate from the trades it has seen (kept in this browser)
@@ -1121,10 +1153,10 @@ header .fig.sink{animation:sink 1.6s ease 1 !important}
   (function draw() { x.clearRect(0, 0, W, H); for (const p of P) { p.x += p.vx; p.y += p.vy; p.a *= 0.992; x.globalAlpha = p.a; x.fillStyle = p.col; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill(); } for (let i = P.length - 1; i >= 0; i--) if (P[i].y < -30 || P[i].y > H + 30 || P[i].a < 0.03) P.splice(i, 1); x.globalAlpha = 1; requestAnimationFrame(draw); })();
   const toast = (t, c) => { const d = document.createElement('div'); d.className = 'toast ' + c; d.textContent = t; document.getElementById('toasts').appendChild(d); setTimeout(() => d.remove(), 6200); };
   // POSES WITH A REASON (owner Dec 23, 5:00 – 5:03 AM): he meditates when nothing is going on · arms up / open, waving and glowing eyes only when something good happens (new market-cap high, big buy, pool growing, new holders, strong buying) · when bad things happen he just stays calm
-  const PS = ['pray', 'up', 'open', 'wave']; let poseUntil = 0, poseHold = 'pray';
-  const setPose = (k, good) => { if (!img) return; for (const q of PS) img.style.setProperty('--pose-' + q, q === k ? 'inline' : 'none'); img.style.setProperty('--eye', good ? '#ffffff' : 'var(--lg,#39ff88)'); img.style.setProperty('--eyeo', good ? '1' : '0.55'); img.style.setProperty('--eyef', good ? 'drop-shadow(0 0 6px #fff)' : 'none'); };
-  window.LEVPOSE = (k, ms) => { const pr = { up: 3, open: 2, wave: 1, pray: 0 }; if (Date.now() < poseUntil && pr[k] < pr[poseHold]) return; poseHold = k; poseUntil = Date.now() + ms; setPose(k, k !== 'pray'); };
-  window.LEVPOSENOW = () => { if (Date.now() < poseUntil) return poseHold; const m = window.LEVMOOD; return m && m.buy && m.k > 0.65 ? 'open' : 'pray'; };
+  const PS = ['pray', 'up', 'open', 'wave', 'guard']; let poseUntil = 0, poseHold = 'pray';
+  const setPose = (k, good) => { if (!img) return; window.NJ?.pose(k); for (const q of PS) img.style.setProperty('--pose-' + q, q === k ? 'inline' : 'none'); img.style.setProperty('--eye', good ? '#ffffff' : 'var(--lg,#39ff88)'); img.style.setProperty('--eyeo', good ? '1' : '0.55'); img.style.setProperty('--eyef', good ? 'drop-shadow(0 0 6px #fff)' : 'none'); };
+  window.LEVPOSE = (k, ms) => { const pr = { up: 3, open: 2, guard: 2, wave: 1, pray: 0 }; if (Date.now() < poseUntil && pr[k] < pr[poseHold]) return; poseHold = k; poseUntil = Date.now() + ms; setPose(k, k !== 'pray'); };
+  window.LEVPOSENOW = () => { if (Date.now() < poseUntil) return poseHold; const m = window.LEVMOOD; return m && m.k > 0.65 ? (m.buy ? 'open' : 'guard') : m && m.k > 0.3 ? (m.buy ? 'wave' : 'guard') : 'pray'; };
   setInterval(() => { if (Date.now() >= poseUntil) { const k = window.LEVPOSENOW(); setPose(k, k !== 'pray'); } }, 5000);
   const anim = c => { if (!img) return; img.classList.remove('boost', 'sink'); void img.offsetWidth; img.classList.add(c); setTimeout(() => img.classList.remove(c), 1700); };
   const usd = v => '$' + (v >= 1000 ? (v / 1000).toFixed(1) + 'K' : v.toFixed(v < 10 ? 2 : 0));
@@ -1132,7 +1164,7 @@ header .fig.sink{animation:sink 1.6s ease 1 !important}
   let solUsd = 1; // the pool's other side is USDC
   async function market() {
     try { const j = await (await fetch('https://api.dexscreener.com/latest/dex/pairs/solana/' + POOL)).json(); const p = (j.pairs || [])[0]; if (!p) return;
-      const mc = p.marketCap || p.fdv || 0;
+      const mc = p.marketCap || p.fdv || 0; window.NJ?.cap(mc);
       if (mc && st.hiMc && mc > st.hiMc * 1.05) { toast('🎈 New high · market cap ' + usd(mc), 'up'); st.newHighAt = Date.now(); burst(60, true, '#b8f5c0'); anim('boost'); window.LEVPOSE('up', 120e3); window.LEVFX?.('ring', '#ffe08a'); }
       if (mc && (!st.hiMc || mc > st.hiMc)) { st.hiMc = mc; keep(); }
     } catch {}
@@ -1148,7 +1180,7 @@ header .fig.sink{animation:sink 1.6s ease 1 !important}
         if (v >= 0.5) {
           if (ds > 0 && dl > 0) { toast('💧 The pool just got deeper · +' + usd(v * 2), 'pool'); burst(25, true, '#4aa3df'); window.LEVPOSE('open', 45e3); window.LEVFX?.('ring', '#7cc8ff'); }
           else if (ds > 0) { const B = big(), N = nice(); if (v >= B) { toast('🚀 Big buy · ' + usd(v), 'up'); burst(50, true, '#4CC25A'); anim('boost'); window.LEVPOSE('up', 45e3); window.LEVFX?.('ring', '#ffffff'); } else if (v >= N) { toast('🟢 Nice buy · ' + usd(v), 'up'); burst(18, true, '#4CC25A'); window.LEVPOSE('wave', 20e3); window.LEVFX?.('ring', '#d8f5ff'); } else burst(6, true, '#4CC25A'); st.sizes.push(v); }
-          else if (ds < 0 && dl > 0) { const B = big(), N = nice(); if (v >= B) { toast('🔻 Big sell · ' + usd(v) + ' · buyback follows', 'down'); burst(30, false, '#c0392b'); anim('sink'); window.LEVPOSE('pray', 30e3); } else if (v >= N) { toast('🔴 Sell · ' + usd(v), 'down'); burst(10, false, '#c0392b'); } else burst(4, false, '#c0392b'); st.sizes.push(v); }
+          else if (ds < 0 && dl > 0) { const B = big(), N = nice(); if (v >= B) { toast('🔻 Big sell · ' + usd(v) + ' · buyback follows', 'down'); burst(30, false, '#c0392b'); anim('sink'); window.LEVPOSE('guard', 40e3); } else if (v >= N) { toast('🔴 Sell · ' + usd(v), 'down'); burst(10, false, '#c0392b'); } else burst(4, false, '#c0392b'); st.sizes.push(v); }
           st.sizes = st.sizes.slice(-150); keep();
         }
       }
@@ -1174,7 +1206,7 @@ header .fig.sink{animation:sink 1.6s ease 1 !important}
     img.parentNode.insertBefore(home, img); home.appendChild(wr); wr.appendChild(img); if (sh) wr.appendChild(sh); const ob = document.getElementById('orbitFx'); if (ob) { wr.appendChild(ob); ob.style.top = '108px'; } // the season ornaments travel with him
     home.style.minHeight = home.offsetHeight + 'px'; // the header keeps his spot while he is away
     let away = false;
-    const span = () => away ? 50 : Math.max(0, Math.min(innerWidth * 0.32, 340));
+    const span = () => away ? 50 : Math.max(0, Math.min((innerWidth - (document.querySelector('header .fig.nj')?.offsetWidth || 260)) / 2 + 10, 340));
     const moves = [
       () => 'translate(0,0)',
       () => `translate(${-span()}px,10px) rotate(-6deg)`,
@@ -1192,10 +1224,10 @@ header .fig.sink{animation:sink 1.6s ease 1 !important}
       if (n % 2 === 1) { // he disappears and reappears somewhere else on the screen
         wr.style.opacity = 0;
         setTimeout(() => {
-          away = away ? Math.random() < 0.7 : true;
-          if (away) { const w = wr.offsetWidth || 150, h = wr.offsetHeight || 240; wr.style.position = 'fixed'; wr.style.left = Math.round(Math.random() * Math.max(0, innerWidth - w)) + 'px'; wr.style.top = Math.round(Math.random() * Math.max(0, innerHeight - h)) + 'px'; }
+          away = scrollY < 260 ? false : away ? Math.random() < 0.7 : true;
+          wr.classList.toggle('awy', away); if (away) { const w = wr.offsetWidth || 150, h = wr.offsetHeight || 240; wr.style.position = 'fixed'; wr.style.left = Math.round(Math.random() * Math.max(0, innerWidth - w)) + 'px'; wr.style.top = Math.round(Math.random() * Math.max(0, innerHeight - h)) + 'px'; }
           else { wr.style.position = 'relative'; wr.style.left = wr.style.top = ''; }
-          { const pk = window.LEVPOSENOW ? window.LEVPOSENOW() : 'pray'; for (const q of ['pray', 'up', 'open', 'wave']) img.style.setProperty('--pose-' + q, q === pk ? 'inline' : 'none'); } // owner Dec 23, 5:03 AM: he reappears in the pose that has a reason (meditating when nothing is going on)
+          { const pk = window.LEVPOSENOW ? window.LEVPOSENOW() : 'pray'; window.NJ?.pose(pk, true); for (const q of ['pray', 'up', 'open', 'wave']) img.style.setProperty('--pose-' + q, q === pk ? 'inline' : 'none'); } // owner Dec 23, 5:03 AM: he reappears in the pose that has a reason (meditating when nothing is going on)
           wr.style.transition = 'opacity 1.6s ease'; wr.style.transform = 'translate(0,0)'; void wr.offsetWidth; wr.style.transition = 'transform 6s cubic-bezier(.45,0,.25,1),opacity 1.6s ease'; wr.style.opacity = 1;
         }, 1700);
       } else wr.style.transform = t;
