@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Levitate ($LEV) Whitepaper</title>
+<meta name="description" content="How Levitate (LEV) works: the token, the pool, the tax, the Treasury, the ninja levels, rewards and risks.">
+<link rel="icon" type="image/png" href="nj/lev-tab.png">
+<style>
+:root{--g:#15803d;--ink:#14201a;--mut:#51605a;--line:#d5dfd9;--soft:#f0f6f2}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Poppins,"Segoe UI",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{max-width:800px;margin:0 auto;padding:0 20px 60px}
+.cover{background:#05090a;color:#fff;text-align:center;padding:56px 20px 48px}
+.cover img{width:260px;height:260px;border-radius:50%;display:block;margin:0 auto 28px}
+.cover h1{font-size:52px;line-height:1.1;margin:0;color:#fff}
+.cover .s{font-size:20px;color:#8fe3a4;margin:8px 0 0}
+.cover .d{color:#b4c4ba;margin:26px 0 0;font-size:15px}
+.cover a{color:#8fe3a4}
+.dl{display:inline-block;margin-top:22px;background:#4cc25a;color:#05140a!important;font-weight:600;padding:11px 22px;border-radius:10px;text-decoration:none}
+h2{font-size:25px;line-height:1.25;margin:46px 0 10px;color:var(--g);break-after:avoid}
+h3{font-size:17px;margin:24px 0 4px;break-after:avoid}
+p,li{orphans:3;widows:3}p{margin:0 0 12px}ul,ol{break-inside:avoid}ul,ol{margin:0 0 14px;padding-left:22px}li{margin:0 0 6px}
+a{color:var(--g);overflow-wrap:anywhere}
+.t{overflow-x:auto;margin:14px 0 18px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;color:var(--mut);font-weight:600;border-bottom:2px solid var(--g);padding:7px 10px 7px 0}
+td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}
+tr{break-inside:avoid}
+th.n+th:not(.n),td.n+td:not(.n){padding-left:18px}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+td.a{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:12.5px;overflow-wrap:anywhere}
+.box{background:var(--soft);border-radius:10px;padding:14px 18px;margin:16px 0;break-inside:avoid}
+.box p:last-child{margin:0}
+.bar{display:flex;height:34px;border-radius:7px;overflow:hidden;margin:14px 0 6px}
+.m{color:var(--mut);font-size:14px}
+.k i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:9px;vertical-align:-1px}
+@page{size:Letter;margin:17mm 17mm 18mm}
+@page:first{margin:0}
+@media print{body{font-size:11.2pt;line-height:1.52}main{max-width:none;padding:0}.cover{height:279mm;padding-top:62mm;break-after:page}.cover img{width:88mm;height:88mm}.dl{display:none}h2{margin-top:30px;font-size:19pt}h3{font-size:12.5pt}table{font-size:10.4pt}td.a{font-size:9pt}.m{font-size:10pt}.t{overflow:visible;break-inside:avoid}.first{margin-top:0}}
+@media(max-width:560px){.cover h1{font-size:40px}.cover img{width:200px;height:200px}h2{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="cover">
+  <img src="lev-logo.png" alt="Levitate LEV logo">
+  <h1>Levitate</h1>
+  <p class="s">$LEV · Liquidity Elevates Value</p>
+  <p class="d">Whitepaper, version 1.0 · December 27, 2026<br><a href="https://gohardallday88.github.io/flywheel/">gohardallday88.github.io/flywheel</a></p>
+  <a class="dl" href="Levitate-Whitepaper.pdf">Download the PDF</a>
+</header>
+<main>
+
+<h2 class="first">1. What Levitate is</h2>
+<p>Levitate (LEV) is a Solana token built around one idea: value should keep going back into the token's own liquidity pool. A deeper pool means each trade moves the price less, so big sells do less damage.</p>
+<p>Three things work together:</p>
+<ul>
+  <li><b>The pool.</b> LEV trades against USDC. Every trade pays a pool fee, and most of it stays in the pool.</li>
+  <li><b>The Treasury.</b> It sits in dollars and earns fees day and night, even when nobody is trading LEV. Its earnings buy LEV and pay holders.</li>
+  <li><b>The bot.</b> It does the daily work on the blockchain, where anyone can check it.</li>
+</ul>
+<p>As the Treasury grows, it unlocks <b>ninja levels</b>. Each one brings the token tax down and the holders' share up. At the last level, the tax is 0% and the Treasury is meant to carry the project by itself.</p>
+<p>LEV used to be called Flywheel (FLY). The name changed in December 2026. The contract stayed the same, and nobody had to swap anything.</p>
+
+<h2>2. The problem it works on</h2>
+<p>Most small tokens have a thin pool. One big sell can crash the price, and when trading goes quiet, nothing is holding the chart up. Projects that pay for everything from trading fees also run dry when volume does.</p>
+<p>Levitate's answer is to put fees back into the pool, keep a Treasury in dollars that earns without LEV volume, and use a tax that makes quick flips a poor deal while the project is still small.</p>
+
+<h2>3. The token</h2>
+<div class="t"><table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Name and symbol</td><td>Levitate, LEV</td></tr>
+<tr><td>Blockchain</td><td>Solana, Token-2022 standard, 9 decimals</td></tr>
+<tr><td>Contract</td><td class="a">AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc</td></tr>
+<tr><td>Supply at the start</td><td>1,000,000,000 LEV</td></tr>
+<tr><td>Burned</td><td>832,254,990 LEV (83.2%)</td></tr>
+<tr><td>Supply now</td><td>167,745,010 LEV</td></tr>
+<tr><td>New tokens</td><td>None can ever be made. The mint authority is removed.</td></tr>
+<tr><td>Freezing wallets</td><td>Not possible. There is no freeze authority.</td></tr>
+</table></div>
+<h3>The burn</h3>
+<p>The project burned 785,257,009 LEV from its own wallet on December 26, 2026, and another 46,997,982 on December 27. No more burns are planned. LEV collected by the tax is kept for the pool.</p>
+<h3>Who holds LEV</h3>
+<div class="bar" role="img" aria-label="Treasury Wallet 43.4 percent, liquidity pool 15.0 percent, founder 4.0 percent, everyone else 37.5 percent"><span style="width:43.4%;background:#15803d"></span><span style="width:15%;background:#4cc25a"></span><span style="width:4%;background:#d99a1c"></span><span style="width:37.6%;background:#9fb3a8"></span></div>
+<div class="t"><table class="k">
+<tr><th>Holder</th><th class="n">LEV</th><th class="n">Share</th></tr>
+<tr><td><i style="background:#15803d"></i>Treasury Wallet</td><td class="n">about 72.9 million</td><td class="n">43.4%</td></tr>
+<tr><td><i style="background:#4cc25a"></i>Liquidity pool</td><td class="n">about 25.2 million</td><td class="n">15.0%</td></tr>
+<tr><td><i style="background:#d99a1c"></i>Founder's wallet</td><td class="n">about 6.7 million</td><td class="n">4.0%</td></tr>
+<tr><td><i style="background:#9fb3a8"></i>Everyone else</td><td class="n">about 63.0 million</td><td class="n">37.5%</td></tr>
+</table></div>
+<p class="m">Read from the blockchain on the morning of December 27, 2026. These change with every trade.</p>
+<p>The LEV in the Treasury Wallet is either promised to contributors or kept for the pool. Section 6 explains how it gets there. There's no limit on how much LEV anyone can hold.</p>
+
+<h2>4. The liquidity pool</h2>
+<p>LEV trades in one main pool on Meteora: LEV/USDC. Pairing with USDC means SOL going up or down doesn't move LEV's price.</p>
+<p><b>Every buy and sell pays a 10% pool fee.</b> Meteora keeps a fifth, and the rest stays in the pool. On a $100 trade that's $10: $2 to Meteora and $8 back into the pool. This is built into the pool, so it happens even if Levitate's bot is off.</p>
+<p>The goal is a pool worth 15% to 20% of the market cap. On December 27, 2026 it held about $2,038, or 30% of a market cap of about $6,788.</p>
+<div class="box"><p><b>LEV costs a lot more to trade than most tokens.</b> You pay the 10% pool fee plus the token tax when you buy, and again when you sell. LEV has to rise a good amount before a buyer breaks even. It's built for holding, not quick flips.</p></div>
+
+<h2>5. The token tax</h2>
+<p>LEV has a tax on transfers, including buys and sells. It's collected in LEV and kept for the pool. It isn't burned.</p>
+<p>The tax starts high because the project is small, and one buy-and-dump can hurt every holder. A 9% tax makes quick flips a poor deal. It comes down as the Treasury unlocks each ninja level.</p>
+<p>On December 27, 2026 the tax was 5.9%, with a change to 9% already set for about December 28. Solana makes every tax change wait before it starts, usually 2 to 4 days, so everybody can see it coming.</p>
+<p>The bot is set to never go over 9%. That limit is a rule in the bot, not in the token contract. The Treasury Wallet controls the tax setting.</p>
+
+<h2>6. Two ways to buy</h2>
+<div class="t"><table>
+<tr><th></th><th>On the chart</th><th>Through the Treasury Wallet</th></tr>
+<tr><td>How</td><td>Swap for LEV using the contract address</td><td>Send SOL, USDC or USDT ($5 or more) from your own wallet</td></tr>
+<tr><td>Token tax</td><td>The full current tax, up to 9%</td><td>Never more than 2.9%. Anything over is sent back in LEV after the last buy</td></tr>
+<tr><td>Pool fee</td><td>10%</td><td>10%</td></tr>
+<tr><td>When you get it</td><td>Right away</td><td>Over about 24 hours, in up to 24 small buys</td></tr>
+</table></div>
+<p>The Treasury Wallet way spreads one big buy into small ones, so the chart gets a day of steady buying instead of one spike. The price can move either way during those 24 hours.</p>
+<h3>The 75/25 split</h3>
+<p>Normally, all of the LEV is bought from the pool. While the Treasury has spare LEV, 75% is bought from the pool and 25% comes from the Treasury, at the same price and with the same tax. The dollars from that 25% go into the pool, matched with more Treasury LEV.</p>
+<p>This lets the Treasury use its LEV to make the pool deeper without selling it on the chart. When the spare LEV runs out, it goes back to 100% from the pool.</p>
+
+<h2>7. The Treasury</h2>
+<p>The Treasury sits in the USDC/USDT pool on Raydium. Both sides are dollar coins, so it doesn't ride SOL or LEV up and down. It earns a share of that pool's trading fees. The main money stays in, and only the earnings are used:</p>
+<ul>
+  <li><b>5% to the owner</b>, in USDC. This is the owner's only income from the project.</li>
+  <li><b>0% to 10% to holders</b>, in USDC, depending on the ninja level.</li>
+  <li><b>The rest buys LEV</b>, in small buys, including buybacks after sales.</li>
+</ul>
+<p>On December 27, 2026 the Treasury was worth about $208. At that size it earns less than a penny a day, and the bot's network fees are about 17¢ a day. The Treasury has to grow a lot before it can carry the project. The levels below show how much.</p>
+
+<h2>8. The ninja levels</h2>
+<div class="t"><table>
+<tr><th>Level</th><th class="n">Treasury</th><th class="n">Token tax</th><th class="n">Holders' share</th><th>What it's meant to cover</th></tr>
+<tr><td><b>DESHI</b> (now)</td><td class="n">Start</td><td class="n">9%</td><td class="n">0%</td><td>The start</td></tr>
+<tr><td><b>GENIN</b></td><td class="n">$500</td><td class="n">7%</td><td class="n">2%</td><td>About a third of the bot's bills</td></tr>
+<tr><td><b>CHUNIN</b></td><td class="n">$1,600</td><td class="n">5%</td><td class="n">3%</td><td>All of the bot's bills</td></tr>
+<tr><td><b>JONIN</b></td><td class="n">$3,000</td><td class="n">3%</td><td class="n">5%</td><td>Bills, plus about 16¢ a day</td></tr>
+<tr><td><b>SENSEI</b></td><td class="n">$5,000</td><td class="n">2%</td><td class="n">6%</td><td>Bills, plus about 38¢ a day</td></tr>
+<tr><td><b>SHIHAN</b></td><td class="n">$8,000</td><td class="n">1%</td><td class="n">8%</td><td>Bills, plus about 70¢ a day</td></tr>
+<tr><td><b>SOKE</b></td><td class="n">$11,000</td><td class="n">0%</td><td class="n">10%</td><td>Bills, plus about $1 a day. The project runs by itself</td></tr>
+</table></div>
+<p>The holders' share is a share of what the Treasury earns, not of the Treasury itself. Once a level is unlocked, the bot doesn't take it back.</p>
+<p>There's also a special unlock, the <b>Burn Guards</b>. The burn unlocked them. They don't change the tax or the rewards.</p>
+<div class="box"><p><b>These are goals, not promises.</b> The amounts assume the Treasury earns about 4% a year. It earns less than that today, and costs and rates change.</p></div>
+
+<h2>9. Holder rewards</h2>
+<p>Rewards start when the second level, GENIN, unlocks. They're paid in USDC and sent straight to your wallet once a day. There's nothing to claim, and you never connect your wallet or sign anything.</p>
+<div class="t"><table>
+<tr><th>Market cap</th><th class="n">LEV you need to hold</th></tr>
+<tr><td>Under $100K</td><td class="n">$10 worth</td></tr>
+<tr><td>$100K to $1M</td><td class="n">$25 worth</td></tr>
+<tr><td>$1M to $10M</td><td class="n">$50 worth</td></tr>
+<tr><td>Over $10M</td><td class="n">$100 worth</td></tr>
+</table></div>
+<ul>
+  <li>Payouts go out once you've reached $0.50. Smaller amounts carry over.</li>
+  <li>A wallet that sells 95% or more of its LEV within 24 hours loses its unpaid rewards. They go to the other holders.</li>
+  <li>Rewards depend on what the Treasury earns. They'll be small while the Treasury is small, and they aren't guaranteed.</li>
+</ul>
+
+<h2>10. The bot</h2>
+<p>The Levitate bot collects the tax, adds to the pool, makes the buys for people who send to the Treasury Wallet, buys LEV with the Treasury's earnings, pays rewards and changes the tax when a level unlocks.</p>
+<p>It also learns. It checks what happened after each move and adjusts its timing for slow, busy and sideways markets. Learning only changes how it carries out the rules in this paper, not the rules.</p>
+<p>The bot is set to refuse any sale of LEV on the chart from the Treasury Wallet.</p>
+
+<h2>11. What's locked, and what depends on people</h2>
+<div class="t"><table>
+<tr><th>Locked in the token</th><th>Depends on the owner and the bot</th></tr>
+<tr><td>No new LEV can ever be made</td><td>The tax rate, including the 9% limit</td></tr>
+<tr><td>Nobody can freeze your LEV</td><td>The Treasury, and the LEV in the Treasury Wallet</td></tr>
+<tr><td>Burned LEV is gone for good</td><td>The project's share of the liquidity pool</td></tr>
+<tr><td></td><td>Buys, buybacks, rewards and level unlocks</td></tr>
+<tr><td></td><td>The token's name, picture and links</td></tr>
+</table></div>
+<p>Everything on the right happens on the blockchain in public, but it depends on the owner running the bot and keeping to the rules.</p>
+
+<h2>12. Risks</h2>
+<ul>
+  <li><b>You could lose everything you put in.</b> LEV is a very small token, and small tokens often go to zero.</li>
+  <li><b>The price moves fast.</b> The pool is small, so even a $50 trade can move it about 10%.</li>
+  <li><b>Trading is expensive.</b> The pool fee and the tax both apply when you buy and when you sell.</li>
+  <li><b>One owner runs it.</b> The owner controls the Treasury Wallet, which holds about 43% of all LEV, the Treasury and the tax setting. If that wallet were ever compromised, holders could be hurt.</li>
+  <li><b>The Treasury may not reach its goals.</b> The levels may take a long time or never unlock.</li>
+  <li><b>It hasn't been audited.</b> No outside company has reviewed the bot or the project.</li>
+  <li><b>It depends on others.</b> Solana, Meteora, Raydium, USDC and USDT can all have problems. Laws about tokens can change too.</li>
+</ul>
+
+<h2>13. Where it's going</h2>
+<ol>
+  <li><b>Done:</b> new name, the burn, the LEV/USDC pool, the ninja levels and the question-and-answer bot.</li>
+  <li><b>Now:</b> grow the Treasury to $500 for GENIN. That's when holder rewards start and the tax drops to 7%.</li>
+  <li><b>Next:</b> $1,600 for CHUNIN, when the Treasury is meant to cover all of the bot's bills.</li>
+  <li><b>The goal:</b> $11,000 for SOKE, with 0% tax and a project that runs by itself.</li>
+</ol>
+<p>There are no dates, because it depends on how fast the Treasury grows.</p>
+
+<h2>14. Check it yourself</h2>
+<div class="t"><table>
+<tr><th>What</th><th>Address on Solana</th></tr>
+<tr><td>LEV token contract</td><td class="a"><a href="https://solscan.io/token/AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc">AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc</a></td></tr>
+<tr><td>Treasury Wallet</td><td class="a"><a href="https://solscan.io/account/AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU">AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU</a></td></tr>
+<tr><td>LEV/USDC pool</td><td class="a"><a href="https://dexscreener.com/solana/CpbQeNEEhviJgE5nmQeq2qdkT4349da3A6s8jFsctmEe">CpbQeNEEhviJgE5nmQeq2qdkT4349da3A6s8jFsctmEe</a></td></tr>
+<tr><td>Treasury's Raydium position</td><td class="a"><a href="https://solscan.io/account/4o3no6TB9wKcT4aiPDzotbaFmJ68MbTuXRVDHqVyYnzw">4o3no6TB9wKcT4aiPDzotbaFmJ68MbTuXRVDHqVyYnzw</a></td></tr>
+</table></div>
+<p>Website with live numbers: <a href="https://gohardallday88.github.io/flywheel/">gohardallday88.github.io/flywheel</a><br>
+News: <a href="https://t.me/Levitate_LEV">t.me/Levitate_LEV</a> · Chat: <a href="https://t.me/Levitate_Chat">t.me/Levitate_Chat</a> · X: <a href="https://x.com/HiighMr">x.com/HiighMr</a></p>
+<p><b>Stay safe:</b> Levitate will never ask for your secret phrase or ask you to connect your wallet to get rewards. Always copy addresses from the website.</p>
+<p class="m">This paper explains how Levitate works. It isn't financial, legal or tax advice, and it isn't an offer or a promise of profit. Numbers are from December 27, 2026 and will change. When this paper changes, the version number and date change with it.</p>
+</main>
+</body>
+</html>

@@ -184,6 +184,7 @@ section.pg-hide{display:none}
     <a href="https://t.me/Levitate_LEV" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:#fff;margin:4px;background:#229ED9">✈️ Telegram channel</a>
     <a href="https://t.me/Levitate_Chat" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:#fff;margin:4px;background:#1b7fb0">💬 Telegram chat</a>
     <a href="https://x.com/HiighMr" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:#fff;margin:4px;background:#000;border:1px solid #444">𝕏 Follow on X</a>
+    <a href="whitepaper.html" style="display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:#fff;margin:4px;background:#1b5e2a;border:1px solid #4cc25a">📄 Whitepaper</a>
   </div>
   <div class="tag"><b>Send to the Treasury Wallet: 2.9% tax instead of up to 9%.</b></div>
   <div class="m" style="font-size:18px;margin:-12px 0 20px">Quiet day on the chart? The treasury keeps earning and buying LEV every day, slow and steady. <span id="pulse" title="Live: the bars are trading volume (white = flat, green = price up, red = price down) for the last 5 min, 1 hour, 6 hours and 24 hours · the figure glows with the buys and the liquidity pool"><span class="pfig" style="display:inline-block"><img src="nj/sit-mini.webp" alt="" style="display:block;width:100%;height:100%;object-fit:contain;filter:url(#njTint)"></span><span class="pbars"><i></i><i></i><i></i><i></i></span></span></div>
@@ -220,7 +221,7 @@ section.pg-hide{display:none}
     <div id="qaList" style="margin-top:10px"></div>
   </div>
   <nav>
-    <a href="#height">Levitate height</a><a href="#levels">Ninja levels</a><a href="#burn">The burn</a><a href="#poolhealth">Pool health</a><a href="#whymoves">Why the price swings</a><a href="#what">What it is</a><a href="#loop">How it works</a><a href="#fees">Fees</a><a href="#rewards">Rewards</a>
+    <a href="whitepaper.html">Whitepaper</a><a href="#height">Levitate height</a><a href="#levels">Ninja levels</a><a href="#burn">The burn</a><a href="#poolhealth">Pool health</a><a href="#whymoves">Why the price swings</a><a href="#what">What it is</a><a href="#loop">How it works</a><a href="#fees">Fees</a><a href="#rewards">Rewards</a>
     <a href="#supply">Supply</a><a href="#locked">What's locked</a><a href="#pool4">Why a 10% pool fee</a><a href="#treasury">Treasury</a><a href="#fund">Lower-tax buys</a><a href="#live">Live</a><a href="#dex">DexScreener fund</a><a href="#claim">Payouts</a>
   </nav>
 </header>
@@ -461,7 +462,7 @@ section.pg-hide{display:none}
 
 <section id="what">
   <h2>What Levitate is</h2>
-  <p>Levitate is a Solana token built around one idea: every day, value is put back into the token's own liquidity, and a share of trading fees goes to holders in LEV. It starts small on purpose and keeps going.</p>
+  <p>Levitate is a Solana token built around one idea: every day, value is put back into the token's own liquidity, and holders get a share of what the Treasury earns, in USDC, as the ninja levels unlock. It starts small on purpose and keeps going.</p>
   <div class="grid">
     <div class="stat"><small>Total supply now</small><b id="supNow">about 167.7 million</b><small>Started at 1 billion · no new tokens can ever be made</small></div>
     <div class="stat"><small>Token tax</small><b>0%–9%</b><small>On every transfer; goes down as the ninja levels unlock</small></div>
@@ -1324,6 +1325,7 @@ function LEVQA() {
   const BIGW = [['61…5LFD', 'CHD9MRrwxQ44LQZQVCFRoxCj1weDBRdo151LywGVWRx4'], ['5U…2aEy', 'F6WxuavoPMMYjaCx5vUSM9DHmVbHUKrqjMvcsnCjhDgr'], ['3i…Z8cX', '6BYPt2M32PPgpWtuSVHNesUzqEkagp9oUhPe2fDR9k3M']];
   // the news list: newest first · add a line here whenever something changes in the project
   const NEWS = [
+    ['Dec 27', 'The Levitate whitepaper is out. It explains the whole project: gohardallday88.github.io/flywheel/whitepaper.html'],
     ['Dec 27', 'The Burn Guards are unlocked. The burn unlocked them, and they guard the gate to it.'],
     ['Dec 27', 'The 7 ninja levels are here. The Treasury unlocks them. Every level brings the tax down and the rewards up, and the last one, SOKE, means the Treasury runs the project by itself.'],
     ['Dec 27', 'Buying through the Treasury Wallet: while the Treasury has spare LEV, 75% is bought on the chart and 25% comes from the Treasury. When it has none, 100% is bought on the chart.'],
@@ -1355,7 +1357,7 @@ function LEVQA() {
   const fill = s => s.replace(/\{(\w+)\}/g, (m, k) => L[k] || SEE);
   // [keywords, answer, page link]
   const QA = [
-    ['what is levitate lev project about explain idea website site token coin overview', 'Levitate ($LEV) is a Solana token built around one idea: every day, value is put back into the token\'s own liquidity, and a share of trading fees goes to holders in LEV. A bot runs it every day: it collects fees, builds the LEV/USDC pool, grows a treasury and buys back after sales.', '#what'],
+    ['what is levitate lev project about explain idea website site token coin overview', 'Levitate ($LEV) is a Solana token built around one idea: every day, value is put back into the token\'s own liquidity, and holders get a share of what the Treasury earns, in USDC, as the ninja levels unlock. A bot runs it every day: it collects fees, builds the LEV/USDC pool, grows a treasury and buys back after sales.', '#what'],
     ['how buy lev purchase get chart exchange phantom', 'Two ways: (1) Send to the Treasury Wallet, the lower-tax way (it is a wallet address, so tap Send, never Buy or Swap): send SOL, USDC or USDT ($5+) from your own wallet to the Treasury Wallet {OPS}. Over about 24 hours, 75% of it buys LEV on the chart and 25% comes from the Treasury\'s own LEV at the same price. It goes straight to you, and you never pay more than 2.9% token tax. (2) On the chart: paste the token contract {CA} into your wallet and swap. You get all your LEV right away and pay the current tax.', '#fund'],
     ['contract address ca mint token address', 'The token contract (mint) is {CA}. Use it to buy on the chart. Never send SOL, USDC or USDT to it: it isn\'t a wallet and anything sent there is lost.', ''],
     ['treasury wallet ops wallet address send where deposit address', 'The Treasury Wallet is {OPS}. Send SOL, USDC or USDT ($5 or more, on Solana, from your own wallet, not an exchange) there and the bot buys LEV for you at a lower tax. It\'s the only address to send to. It is a wallet, not a token: tap Send, never Buy or Swap.', '#fund'],
@@ -1400,6 +1402,7 @@ function LEVQA() {
     ['biggest wallets whales whale large big holders list under 3 percent own max maximum limit hold', '{BIG}', ''],
     ['tax higher raise raised increase above over 9 max maximum highest limit cap go up', '9% is the most the bot will ever set the tax to. Each ninja level the Treasury unlocks brings it down, all the way to 0%. The bot never sets it over 9%. The tax setting is controlled by the project\'s Treasury Wallet, and any change shows on the blockchain days before it starts. {TAX}', '#fees'],
     ['ninja ninjas level levels unlock guard guards gate red rank deshi genin chunin jonin sensei shihan soke', 'There are 8 unlocks. THE BURN GUARDS are unlocked: two red ninjas who guard the gate to the burn, so the {BURNED} burned LEV never comes back. They unlocked when we burned it. The Treasury unlocks the other 7, the ninja levels. It has {TREAS} right now.\n\nDESHI · start · tax 9% · rewards 0%\nGENIN · $500 · tax 7% · rewards 2%\nCHUNIN · $1,600 · tax 5% · rewards 3%\nJONIN · $3,000 · tax 3% · rewards 5%\nSENSEI · $5,000 · tax 2% · rewards 6%\nSHIHAN · $8,000 · tax 1% · rewards 8%\nSOKE · $11,000 · tax 0% · rewards 10%\n\nRewards are the holders\' share of what the Treasury earns. Each ninja that unlocks joins the others all over the website. SOKE is the last: the Treasury is big enough to run the project by itself. These are goals, not promises.', '#levels'],
+    ['whitepaper white paper document pdf docs documentation litepaper', 'Yes, the whitepaper explains the whole project: the token, the pool, the tax, the Treasury, the ninja levels, rewards and the risks.\n\nRead it: https://gohardallday88.github.io/flywheel/whitepaper.html\nPDF: https://gohardallday88.github.io/flywheel/Levitate-Whitepaper.pdf', ''],
     ['burn burned burning fire supply gone', '{BURNED} LEV have been burned, and {SUPPLY} are left. There are no more burns: the LEV the tax collects is kept for the pool.', '#burn'],
     ['25 75 treasury lev split part comes from treasury tokens given spare', 'Normally 100% of your LEV is bought from the pool, on the chart. Only while the Treasury Wallet has spare LEV, 75% is bought on the chart and 25% comes from the Treasury, at the same price and with the same tax. The dollars from that 25% go into the pool with more LEV. We don\'t sell that LEV on the chart because it would push the price down for everybody.', '#treasury-lev'],
     ['telegram channel chat group twitter x social community join official links', 'News: t.me/Levitate_LEV\nChat and questions: t.me/Levitate_Chat\nX: x.com/HiighMr\nWebsite: gohardallday88.github.io/flywheel', '#listings'],
@@ -1420,6 +1423,7 @@ function LEVQA() {
   const DF = {}; IDX.forEach(s => s.forEach(w => DF[w] = (DF[w] || 0) + 1));
   // the common questions go straight to the right answer: [what they typed, how the answer's keywords start]
   const DIRECT = [
+    [/\b(white ?paper|lite ?paper|docs|documentation|pdf)\b/i, 'whitepaper white'],
     [/\bninjas?\b|\blevels?\b|\bguards?\b|\bgate\b|\b(deshi|genin|chunin|jonin|sensei|shihan|soke)\b/i, 'ninja ninjas'],
     [/\b(what'?s|whats|anything|any|the|latest) (new|news|updates?|latest|happening|going on)\b|\bupdates?\b|\bgoing on\b|\bnews\b/i, 'update updates'],
     [/\b(tax|fee)e?s?\b.*\b(above|over|higher|raise|max|more than|increase|go up)\b|\b(raise|increase|max|highest)\b.*\b(tax|fee)/i, 'tax higher'],
