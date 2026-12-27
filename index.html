@@ -1429,5 +1429,70 @@ function LEVQA() {
   });
 })();
 </script>
+<style>
+/* owner Dec 27, 8:29 AM: THE NINJAS GO EVERYWHERE */
+.rnj{position:fixed;left:0;top:0;z-index:6;pointer-events:none;opacity:0}
+.rnj img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .38s ease,transform .38s cubic-bezier(.6,0,.3,1)}
+.rnj.t img{filter:url(#njTint)}
+.rnj.off img{opacity:0;transform:scale(.4,1.35)}
+.rnj::before{content:"";position:absolute;left:50%;top:50%;width:120%;aspect-ratio:1;margin:-60% 0 0 -60%;border-radius:50%;background:radial-gradient(circle,var(--rc,rgba(234,241,255,.75)),transparent 62%);opacity:0;transform:scale(.2)}
+.rnj.puff::before{animation:rpuff .55s ease-out}
+@keyframes rpuff{0%{opacity:0;transform:scale(.2)}30%{opacity:.85}100%{opacity:0;transform:scale(1.25)}}
+header .fig.nj{transition:opacity .35s}
+header .fig.nj.away{opacity:0!important}
+</style>
+<script>
+/* owner Dec 27, 8:29 AM: 'he needs to be able to go all over the screen, anywhere, except over the words · appear, teleport, top, bottom, right, everywhere · touch every part of the screen 24/7 · all the ninjas'
+   each hop looks at where the words are right now and only lands on empty space · picks the parts of the screen visited the least · if words scroll under him he vanishes at once */
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = ms => new Promise(r => setTimeout(r, ms)), rnd = (a, b) => a + Math.random() * (b - a);
+  const home = document.querySelector('header .fig.nj'), ext = still ? '-still.webp' : '.webp';
+  const ME = ['kick', 'flip', 'fight', 'crouch', 'stand', 'power', 'sit'], RED = ['fight-red', 'power-red'];
+  const team = [{ me: 1, set: ME }, { set: ME }, ...(innerWidth >= 900 ? [{ set: RED }, { set: ME }] : [])];
+  const C = 10, R = 8, seen = new Float32Array(C * R), live = window.ROAM = [];
+  // where the words, buttons and boxes with numbers are on the screen right now
+  const words = () => {
+    const out = [], H = innerHeight, W = innerWidth;
+    const add = (r, p) => { if (r.width > 1 && r.height > 1 && r.bottom > -40 && r.top < H + 40 && r.right > 0 && r.left < W) out.push([r.left - p, r.top - p, r.right + p, r.bottom + p]); };
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: n => {
+      if (n.nodeType === 3) return n.data.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      if (/^(SCRIPT|STYLE|SVG|CANVAS)$/i.test(n.tagName) || n.classList.contains('rnj') || n.classList.contains('pg-hide')) return NodeFilter.FILTER_REJECT;
+      if (/^(SECTION|TABLE|UL|OL|P|DETAILS)$/.test(n.tagName)) { const b = n.getBoundingClientRect(); if (b.bottom < -40 || b.top > H + 40 || !b.height) return NodeFilter.FILTER_REJECT; }
+      return NodeFilter.FILTER_SKIP; } });
+    const g = document.createRange(); let n; while ((n = w.nextNode())) { g.selectNodeContents(n); for (const r of g.getClientRects()) add(r, 5); }
+    for (const e of document.querySelectorAll('button,input,select,textarea,.btn,.ca,.lev,#burnStage,table,#pulse,a[style*="background"]')) add(e.getBoundingClientRect(), 4);
+    if (home && !home.classList.contains('away')) add(home.getBoundingClientRect(), 0);
+    return out; };
+  const hit = (B, x, y, w, h) => B.some(b => x < b[2] && x + w > b[0] && y < b[3] && y + h > b[1]);
+  const cells = (x, y, w, h, f) => { const W = innerWidth / C, H = innerHeight / R; for (let i = Math.max(0, Math.floor(x / W)); i <= Math.min(C - 1, Math.floor((x + w) / W)); i++) for (let j = Math.max(0, Math.floor(y / H)); j <= Math.min(R - 1, Math.floor((y + h) / H)); j++) f(j * C + i); };
+  function spot(self) {
+    const B = words(); for (const o of live) if (o !== self && o.box) B.push([o.box[0], o.box[1], o.box[0] + o.box[2], o.box[1] + o.box[3]]);
+    const W = document.documentElement.clientWidth, H = innerHeight, big = Math.min(300, H * 0.36, W * 0.5); let best = null;
+    for (const s of [1, 0.8, 0.62, 0.48, 0.36, 0.27]) { const h = big * s * rnd(0.9, 1.1), w = h * 0.7; if (h < 50) break;
+      for (let k = 0; k < 90; k++) { const x = rnd(0, W - w), y = rnd(0, H - h); if (hit(B, x, y, w, h)) continue;
+        let v = 0, c = 0; cells(x, y, w, h, i => { v += seen[i]; c++; }); const sc = -v / Math.max(1, c) + s * 0.9 + Math.random() * 0.4; if (!best || sc > best.sc) best = { sc, x, y, w, h }; } }
+    return best; }
+  const load = m => new Promise(ok => { const i = new Image(); i.onload = i.onerror = () => ok(); i.src = 'nj/' + m + ext; });
+  const glow = () => getComputedStyle(document.documentElement).getPropertyValue('--lgs').trim() || 'rgba(234,241,255,.75)';
+  async function run(o, i) {
+    const el = document.createElement('div'), im = document.createElement('img'); el.className = 'rnj off' + (o.set === RED ? '' : ' t'); el.setAttribute('aria-hidden', 'true'); im.alt = ''; el.append(im); document.body.append(el); live.push(o); let last = '', hops = 0;
+    o.out = async () => { if (!o.box) return; o.box = null; el.classList.remove('puff'); void el.offsetWidth; el.classList.add('off', 'puff'); await wait(400); if (!o.box) { el.style.opacity = 0; el.classList.remove('puff'); } };
+    await wait(1500 + i * 1700);
+    for (;;) {
+      if (document.hidden) { await wait(1500); continue; }
+      if (o.me && home) { const b = home.getBoundingClientRect(), vis = b.bottom > 40 && b.top < innerHeight; // the main ninja: a few places around the screen, then back home for a moment
+        if (hops >= 4 && vis) { hops = 0; home.classList.remove('away'); await wait(rnd(5000, 7500)); continue; }
+        if (!home.classList.contains('away')) { home.classList.add('away'); if (vis) window.LEVFX?.('ring', 'rgba(234,241,255,.9)'); await wait(380); } hops++; }
+      let m; do m = o.set[Math.floor(Math.random() * o.set.length)]; while (m === last && o.set.length > 1); last = m; await load(m); im.src = 'nj/' + m + ext; await im.decode?.().catch(() => {});
+      const p = spot(o); if (!p) { if (o.me && home) home.classList.remove('away'); await wait(2500); continue; }
+      o.box = [p.x, p.y, p.w, p.h]; el.style.width = p.w + 'px'; el.style.height = p.h + 'px'; el.style.setProperty('--rc', o.set === RED ? 'rgba(255,60,40,.75)' : glow()); el.style.transform = `translate(${p.x}px,${p.y}px) scaleX(${p.x + p.w / 2 > innerWidth / 2 ? -1 : 1})`; el.style.opacity = 1; void el.offsetWidth; el.classList.remove('off'); el.classList.add('puff');
+      cells(p.x, p.y, p.w, p.h, c => { seen[c] += 1; });
+      const t1 = performance.now() + (still ? 9000 : rnd(2600, 5200)); while (performance.now() < t1 && o.box) await wait(150);
+      await o.out(); await wait(rnd(150, 900)); } }
+  let sT = 0; const check = () => { if (sT) return; sT = setTimeout(() => { sT = 0; if (document.hidden) return; const B = words(); for (const o of live) if (o.box && hit(B, ...o.box)) o.out(); }, 60); };
+  addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); setInterval(check, 1200);
+  window.ROAMT = { words, hit, seen }; team.forEach(run);
+})();
+</script>
 </body>
 </html>
