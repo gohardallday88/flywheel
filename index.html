@@ -279,6 +279,7 @@ section.pg-hide{display:none}
     </div>
     <div class="gtx"><b>THE BURN GUARDS</b><span class="tg">✅ Unlocked by the burn</span>
       <p>When we burned the LEV, the guards unlocked. They stand at this gate day and night, and <b>nothing that burned ever comes back out</b>: <span id="guardN">more than 832 million</span> LEV, gone forever.</p>
+      <p><b>What they're for:</b> they show up when somebody <b>sells LEV</b> and when LEV gets <b>burned</b>, here on the website and in the Telegram chat. The other unlocked ninjas show up for the buys.</p>
       <p class="m">They're a special unlock. The Treasury unlocks the other 7, and these two never change the tax or the rewards. The ninjas glowing red are guards, not SHIHAN.</p></div>
   </div>
   <div class="nlg" id="nlGrid"></div>
@@ -298,8 +299,8 @@ section.pg-hide{display:none}
 </style>
   <h2>The burn</h2>
   <p id="burnText"><b>The tokens in this fire are burned LEV, and burned means gone forever.</b> Nobody can get them back, sell them or use them again, and no new LEV can ever be made. Every burn leaves less LEV in the world.</p>
-  <p>The fire burns by itself. The guards just stand there and guard the burned tokens, so they never come back. When more LEV gets burned, the guards glow brighter.</p>
-  <div id="burnStage" role="img" aria-label="Red ninja guards stand around a fire where LEV tokens burn. They only guard it, and they glow brighter when more LEV gets burned."><canvas id="burnFx"></canvas><div id="burnNum"><b id="burnBig">reading the supply…</b><span id="burnSub"></span></div></div>
+  <p>The fire burns by itself. The guards just stand there and guard the burned tokens, so they never come back. When somebody sells or more LEV gets burned, the guards light up.</p>
+  <div id="burnStage" role="img" aria-label="Red ninja guards stand around a fire where LEV tokens burn. They only guard it, and they light up when somebody sells or more LEV gets burned."><canvas id="burnFx"></canvas><div id="burnNum"><b id="burnBig">reading the supply…</b><span id="burnSub"></span></div></div>
   <p class="m" style="font-size:14px">This number comes from the token itself: 1,000,000,000 LEV were made, no more can ever be made, and whatever is missing from the supply was burned. <a href="https://solscan.io/token/AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc" target="_blank" rel="noopener">Check the supply on Solscan</a></p>
 <script>
 (() => {
@@ -1246,9 +1247,9 @@ header .fig.nj canvas{position:absolute;left:-15%;top:0;width:130%;height:100%;p
       if (last && solUsd) {
         const ds = s - last.s, dl = l - last.l, v = Math.abs(ds) * solUsd;
         if (v >= 0.5) {
-          if (ds > 0 && dl > 0) { toast('💧 The pool just got deeper · +' + usd(v * 2), 'pool'); burst(25, true, '#4aa3df'); window.LEVPOSE('open', 45e3); window.LEVFX?.('ring', '#7cc8ff'); }
-          else if (ds > 0) { const B = big(), N = nice(); if (v >= B) { toast('🚀 Big buy · ' + usd(v), 'up'); burst(50, true, '#4CC25A'); anim('boost'); window.LEVPOSE('up', 45e3); window.LEVFX?.('ring', '#ffffff'); } else if (v >= N) { toast('🟢 Nice buy · ' + usd(v), 'up'); burst(18, true, '#4CC25A'); window.LEVPOSE('wave', 20e3); window.LEVFX?.('ring', '#d8f5ff'); } else burst(6, true, '#4CC25A'); st.sizes.push(v); }
-          else if (ds < 0 && dl > 0) { const B = big(), N = nice(); if (v >= B) { toast('🔻 Big sell · ' + usd(v) + ' · buyback follows', 'down'); burst(30, false, '#c0392b'); anim('sink'); window.LEVPOSE('guard', 40e3); } else if (v >= N) { toast('🔴 Sell · ' + usd(v), 'down'); burst(10, false, '#c0392b'); } else burst(4, false, '#c0392b'); st.sizes.push(v); }
+          if (ds > 0 && dl > 0) { toast('💧 The pool just got deeper · +' + usd(v * 2), 'pool'); burst(25, true, '#4aa3df'); window.LEVPOSE('open', 45e3); window.LEVFX?.('ring', '#7cc8ff'); window.NJREACT?.('buy', 2); }
+          else if (ds > 0) { const B = big(), N = nice(); window.NJREACT?.('buy', v >= B ? 3 : v >= N ? 2 : 1); if (v >= B) { toast('🚀 Big buy · ' + usd(v), 'up'); burst(50, true, '#4CC25A'); anim('boost'); window.LEVPOSE('up', 45e3); window.LEVFX?.('ring', '#ffffff'); } else if (v >= N) { toast('🟢 Nice buy · ' + usd(v), 'up'); burst(18, true, '#4CC25A'); window.LEVPOSE('wave', 20e3); window.LEVFX?.('ring', '#d8f5ff'); } else burst(6, true, '#4CC25A'); st.sizes.push(v); }
+          else if (ds < 0 && dl > 0) { const B = big(), N = nice(); window.NJREACT?.('sale', v >= B ? 3 : v >= N ? 2 : 1); if (v >= B) { toast('🔻 Big sell · ' + usd(v) + ' · buyback follows', 'down'); burst(30, false, '#c0392b'); anim('sink'); window.LEVPOSE('guard', 40e3); } else if (v >= N) { toast('🔴 Sell · ' + usd(v), 'down'); burst(10, false, '#c0392b'); } else burst(4, false, '#c0392b'); st.sizes.push(v); }
           st.sizes = st.sizes.slice(-150); keep();
         }
       }
@@ -1345,6 +1346,7 @@ function LEVQA() {
   const BIGW = [['61…5LFD', 'CHD9MRrwxQ44LQZQVCFRoxCj1weDBRdo151LywGVWRx4'], ['5U…2aEy', 'F6WxuavoPMMYjaCx5vUSM9DHmVbHUKrqjMvcsnCjhDgr'], ['3i…Z8cX', '6BYPt2M32PPgpWtuSVHNesUzqEkagp9oUhPe2fDR9k3M']];
   // the news list: newest first · add a line here whenever something changes in the project
   const NEWS = [
+    ['Dec 28', 'The Burn Guards have a job: they show up for every sale and every burn, on the website and in the Telegram chat. The unlocked ninjas show up for the buys, and their abilities light up with the chart.'],
     ['Dec 27', 'The Levitate whitepaper is out. It explains the whole project: gohardallday88.github.io/flywheel/whitepaper.html'],
     ['Dec 27', 'The Burn Guards are unlocked. The burn unlocked them, and they guard the gate to it.'],
     ['Dec 27', 'The 7 ninja levels are here. The Treasury unlocks them. Every level brings the tax down and the rewards up, and the last one, SOKE, means the Treasury runs the project by itself.'],
@@ -1421,7 +1423,7 @@ function LEVQA() {
     ['chart doing volume trading trades buys sells activity 24 hours up down today', 'The chart right now: LEV is {PRICE}, {CHG}. {VOL}. Market cap {MCAP}. Pool {POOL}.', '#live'],
     ['biggest wallets whales whale large big holders list under 3 percent own max maximum limit hold', '{BIG}', ''],
     ['tax higher raise raised increase above over 9 max maximum highest limit cap go up', '9% is the most the bot will ever set the tax to. Each ninja level the Treasury unlocks brings it down, all the way to 0%. The bot never sets it over 9%. The tax setting is controlled by the project\'s Treasury Wallet, and any change shows on the blockchain days before it starts. {TAX}', '#fees'],
-    ['ninja ninjas level levels unlock guard guards gate red rank deshi genin chunin jonin sensei shihan soke', 'There are 8 unlocks. THE BURN GUARDS are unlocked: two red ninjas who guard the gate to the burn, so the {BURNED} burned LEV never comes back. They unlocked when we burned it. The Treasury unlocks the other 7, the ninja levels. It has {TREAS} right now.\n\nDESHI · start · tax 9% · rewards 0%\nGENIN · $500 · tax 7% · rewards 2%\nCHUNIN · $1,600 · tax 5% · rewards 3%\nJONIN · $3,000 · tax 3% · rewards 5%\nSENSEI · $5,000 · tax 2% · rewards 6%\nSHIHAN · $8,000 · tax 1% · rewards 8%\nSOKE · $11,000 · tax 0% · rewards 10%\n\nRewards are the holders\' share of what the Treasury earns. Each ninja that unlocks joins the others all over the website. SOKE is the last: the Treasury is big enough to run the project by itself. These are goals, not promises.', '#levels'],
+    ['ninja ninjas level levels unlock guard guards gate red rank deshi genin chunin jonin sensei shihan soke', 'There are 8 unlocks. THE BURN GUARDS are unlocked: two red ninjas who guard the gate to the burn, so the {BURNED} burned LEV never comes back. They unlocked when we burned it, and they show up when somebody sells or LEV gets burned. The other unlocked ninjas show up for the buys. The Treasury unlocks the other 7, the ninja levels. It has {TREAS} right now.\n\nDESHI · start · tax 9% · rewards 0%\nGENIN · $500 · tax 7% · rewards 2%\nCHUNIN · $1,600 · tax 5% · rewards 3%\nJONIN · $3,000 · tax 3% · rewards 5%\nSENSEI · $5,000 · tax 2% · rewards 6%\nSHIHAN · $8,000 · tax 1% · rewards 8%\nSOKE · $11,000 · tax 0% · rewards 10%\n\nRewards are the holders\' share of what the Treasury earns. Each ninja that unlocks joins the others all over the website. SOKE is the last: the Treasury is big enough to run the project by itself. These are goals, not promises.', '#levels'],
     // owner Dec 27, 10:01 AM: 'the bot has to answer any and every question the best way it can' (a holder asked if those wallets get a lower tax)
     ['same tax every wallet discount reduction', 'The tax is the same for every wallet. The token has one tax setting, so it can\'t be lower for one wallet than for another.\n\nTwo things lower it, and both are open to everybody:\n• Buy by sending to the Treasury Wallet, and you never pay more than 2.9% tax on that buy.\n• The tax comes down for everyone as the Treasury unlocks the ninja levels, to 0% at SOKE.\n\n{TAX}', '#fees'],
     ['liquidity locked lock pool lp', 'The pool\'s liquidity isn\'t locked by a contract. The project\'s share of it is held by the Treasury Wallet, which the owner controls, and anyone can watch it on the blockchain.\n\nWhat is locked for good: no new LEV can ever be made, and nobody can freeze your LEV.', '#locked'],
@@ -1623,7 +1625,7 @@ header .fig.nj.away~.shadow{opacity:0!important;animation:none}
   const ME = ['kick', 'flip', 'fight', 'crouch', 'stand', 'power', 'sit'];
   const team = [{ me: 1 }, {}, ...(innerWidth >= 900 ? [{}, {}] : [])]; // owner Dec 27, 9:25 AM: a group again (4 on a computer, 2 on a phone), all the unlocked kinds, never more than one guard walking
   const top = () => window.NJOPEN ?? 0, seenEl = id => { const e = document.getElementById(id), b = e?.getBoundingClientRect(); return !!b && b.height > 0 && b.bottom > 0 && b.top < innerHeight; };
-  const kindFor = o => { const used = live.filter(q => q !== o && q.kind !== undefined).map(q => q.kind), P = [...Array(top() + 1).keys()]; if (!used.includes('G') && !seenEl('guardCard') && !seenEl('burnStage')) P.push('G'); const n = k => used.filter(u => u === k).length, low = Math.min(...P.map(n)), L = P.filter(k => n(k) === low); return L[Math.floor(Math.random() * L.length)]; }; // the kinds that are showing the least go first
+  const kindFor = o => { if (o.want === 'G') { o.want = null; if (!seenEl('guardCard') && !seenEl('burnStage')) return 'G'; } const used = live.filter(q => q !== o && q.kind !== undefined).map(q => q.kind), P = [...Array(top() + 1).keys()]; if (!used.includes('G') && !seenEl('guardCard') && !seenEl('burnStage')) P.push('G'); const n = k => used.filter(u => u === k).length, low = Math.min(...P.map(n)), L = P.filter(k => n(k) === low); return L[Math.floor(Math.random() * L.length)]; }; // the kinds that are showing the least go first
   const C = 10, R = 8, seen = new Float32Array(C * R), live = window.ROAM = [];
   // where the words, buttons and boxes with numbers are on the screen right now
   const words = () => {
@@ -1649,7 +1651,7 @@ header .fig.nj.away~.shadow{opacity:0!important;animation:none}
     return best; }
   const load = m => new Promise(ok => { const i = new Image(); i.onload = i.onerror = () => ok(); i.src = 'nj/' + m; });
   async function run(o, i) {
-    const el = document.createElement('div'), im = document.createElement('img'); el.className = 'rnj off'; el.setAttribute('aria-hidden', 'true'); im.alt = ''; el.append(im); document.body.append(el); live.push(o); if (o.me && home) o.kind = top(); let last = '', hops = 0;
+    const el = document.createElement('div'), im = document.createElement('img'); el.className = 'rnj off'; el.setAttribute('aria-hidden', 'true'); im.alt = ''; el.append(im); document.body.append(el); live.push(o); o.el = el; if (o.me && home) o.kind = top(); let last = '', hops = 0;
     o.out = async () => { if (!o.box) return; o.box = null; el.classList.remove('puff'); void el.offsetWidth; el.classList.add('off', 'puff'); await wait(2900); if (!o.box) { el.style.opacity = 0; el.classList.remove('puff'); } };
     await wait(9000 + i * 6000);
     for (;;) {
@@ -1663,11 +1665,60 @@ header .fig.nj.away~.shadow{opacity:0!important;animation:none}
       o.box = [p.x, p.y, p.w, p.h]; el.style.width = p.w + 'px'; el.style.height = p.h + 'px'; el.style.setProperty('--rc', G ? 'rgba(255,60,40,.75)' : `#${window.NJLV[kd][2]}bb`); el.style.transform = `translate(${p.x}px,${p.y}px) scaleX(${p.x + p.w / 2 > innerWidth / 2 ? -1 : 1})`; el.style.opacity = 1; void el.offsetWidth; el.classList.remove('off'); el.classList.add('puff');
       cells(p.x, p.y, p.w, p.h, c => { seen[c] += 1; });
       const t1 = performance.now() + rnd(26000, 42000); while (performance.now() < t1 && o.box) await wait(150);
-      await o.out(); o.kind = undefined; await wait(rnd(7000, 14000)); } }
+      await o.out(); o.kind = undefined; const t2 = performance.now() + rnd(7000, 14000); while (performance.now() < t2 && !o.want) await wait(200); } }
   const quick = o => { const im = o.el?.firstChild; if (im) { im.style.transition = 'opacity .25s'; setTimeout(() => { im.style.transition = ''; }, 2100); } o.out(); };
   let sT = 0; const check = () => { if (sT) return; sT = setTimeout(() => { sT = 0; if (document.hidden) return; const B = words(); for (const o of live) if (o.box && (hit(B, ...o.box) || o.kind === 'G' && (seenEl('guardCard') || seenEl('burnStage')))) quick(o); }, 60); };
   addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); setInterval(check, 1200);
   window.ROAMT = { words, hit, seen }; team.forEach(run);
+})();
+</script>
+<style>
+/* owner Dec 28, 5:27 AM: THE ABILITIES REACT TO THE CHART · a buy lights up the unlocked ninjas in their own colors · a sale or a burn lights up the Burn Guards */
+#njBack{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 100%,var(--bc),transparent 68%)}
+#njBack.go{animation:njback var(--bt,7s) ease-in-out}
+@keyframes njback{0%,100%{opacity:0}18%{opacity:var(--bo,.3)}38%{opacity:calc(var(--bo,.3)*.45)}58%{opacity:var(--bo,.3)}}
+.abl{position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;opacity:0;color:var(--ac);animation:ablin var(--at,7s) ease-in-out forwards}
+.abl svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 5px currentColor)}
+.abl .au{animation:ablau 2.4s ease-in-out infinite alternate;transform-origin:100px 100px}
+.abl .wd{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:62 138;animation:ablwd 3.2s linear infinite}
+.abl .wd:nth-of-type(2n){animation-duration:4.4s;animation-direction:reverse}
+.abl .bo{fill:none;stroke:#fff;stroke-width:1.7;stroke-linejoin:round;opacity:0;animation:ablbo 2.6s ease-out infinite}
+.abl .bo.b2{animation-delay:1.3s}
+.abl .fl{transform-origin:100px 178px;animation:ablfl 1.5s ease-in-out infinite alternate}.abl .fl.f2{animation-duration:1.1s}
+@keyframes ablin{0%,100%{opacity:0}14%,78%{opacity:1}}
+@keyframes ablau{from{transform:scale(.86);opacity:.45}to{transform:scale(1.06);opacity:.95}}
+@keyframes ablwd{to{stroke-dashoffset:-200}}
+@keyframes ablbo{0%,62%{opacity:0}68%{opacity:.95}100%{opacity:0}}
+@keyframes ablfl{from{transform:scale(.94,.84)}to{transform:scale(1.05,1.08)}}
+.gdc{transition:box-shadow 1.2s,border-color 1.2s}.gdc.hot{border-color:#ffb52b;box-shadow:0 0 60px 4px #ff3528}
+.gdc.hot .gfire{animation-duration:1.4s}.gdc.hot .gate img{animation-duration:1.6s}
+@media (prefers-reduced-motion: reduce){.abl .au,.abl .wd,.abl .bo,.abl .fl{animation:none}#njBack.go{animation:none}}
+</style>
+<div id="njBack" aria-hidden="true"></div>
+<script>
+(() => {
+  const back = document.getElementById('njBack'), RED = '#ff4a32', home = document.querySelector('header .fig.nj');
+  const seen = id => { const b = document.getElementById(id)?.getBoundingClientRect(); return !!b && b.height > 0 && b.bottom > 0 && b.top < innerHeight; };
+  let uid = 0;
+  const art = fire => { const g = 'abg' + (++uid); return `<svg viewBox="0 0 200 200"><defs><radialGradient id="${g}"><stop offset="0" stop-color="currentColor" stop-opacity=".6"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient><radialGradient id="${g}f" cx="50%" cy="100%" r="90%"><stop offset="0" stop-color="#fff0b8"/><stop offset=".3" stop-color="#ffb52b"/><stop offset=".7" stop-color="#ff4d1c" stop-opacity=".75"/><stop offset="1" stop-color="#ff2a10" stop-opacity="0"/></radialGradient></defs><circle class="au" cx="100" cy="100" r="84" fill="url(#${g})"/>` +
+    (fire ? `<path class="fl" fill="url(#${g}f)" d="M34 178C40 140 56 150 58 112C76 132 78 122 86 84C98 112 106 104 114 76C122 116 134 124 142 106C146 142 160 142 166 178Z"/><path class="fl f2" fill="url(#${g}f)" d="M60 178C64 152 78 156 82 126C94 144 104 136 110 116C118 146 132 150 140 178Z"/>` : '') +
+    [48, 82, 116, 150].map((y, i) => `<ellipse class="wd" pathLength="200" cx="100" cy="${y}" rx="${46 + i * 7}" ry="${8 + i * 1.6}" style="animation-delay:-${i * 0.7}s"/>`).join('') +
+    `<path class="bo" d="M40 78L28 68L22 84L8 74"/><path class="bo b2" d="M160 92L172 80L180 98L194 86"/></svg>`; };
+  const light = (el, col, s, fire) => { if (!el) return; el.querySelector(':scope > .abl')?.remove(); const i = document.createElement('i'); i.className = 'abl'; i.style.setProperty('--ac', col); i.style.setProperty('--at', 5 + s * 2 + 's'); i.innerHTML = art(fire); el.append(i); setTimeout(() => i.remove(), 5000 + s * 2000); };
+  const glow = (col, s) => { back.classList.remove('go'); void back.offsetWidth; back.style.setProperty('--bc', col); back.style.setProperty('--bo', 0.14 + s * 0.08); back.style.setProperty('--bt', 5 + s * 2 + 's'); back.classList.add('go'); };
+  const rank = k => '#' + window.NJLV[k ?? window.NJOPEN ?? 0][2], L = () => window.ROAM || [];
+  let hotT = 0;
+  // s: 1 = small, 2 = nice, 3 = big
+  window.NJREACT = (kind, s = 1) => { if (document.hidden) return;
+    if (kind === 'buy') { glow(rank(), s); if (home && !home.classList.contains('away')) light(home, rank(), s, false); for (const o of L()) if (o.box && o.kind !== 'G') light(o.el, rank(o.kind), s, false); return; }
+    glow(RED, s); const card = document.getElementById('guardCard'), st = document.getElementById('burnStage');
+    if (card) { card.classList.add('hot'); clearTimeout(hotT); hotT = setTimeout(() => card.classList.remove('hot'), 6000 + s * 3000); }
+    if (kind === 'sale') st?.dispatchEvent(new CustomEvent('more', { detail: { sale: 1 } }));
+    if (seen('guardCard') || seen('burnStage')) return; // he is already on the screen there
+    const g = L().find(o => o.box && o.kind === 'G'); if (g) return light(g.el, RED, s, true);
+    const o = L().find(o => !o.me && o.box) || L().find(o => !o.me); if (!o) return; // nobody guarding on the screen: one comes in
+    o.want = 'G'; if (o.box) o.out(); let n = 0; const w = setInterval(() => { if (o.box && o.kind === 'G') { clearInterval(w); light(o.el, RED, s, true); } else if (++n > 60) { clearInterval(w); o.want = null; } }, 250); };
+  document.getElementById('burnStage')?.addEventListener('more', e => { if (!e.detail?.sale) window.NJREACT('burn', 3); });
 })();
 </script>
 </body>
