@@ -10,7 +10,7 @@
 <style>
 :root{--bg:#0A0E0B;--card:rgba(16,24,18,.86);--line:#1f3324;--g:#4CC25A;--gd:#10301a;--t:#EAF7EC;--m:#9db3a2;--warn:#e8b04b}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% 110%,#123a1c 0%,var(--bg) 55%) fixed,var(--bg);color:var(--t);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 a{color:var(--g)}
 .wrap{max-width:920px;margin:0 auto;padding:0 20px}
 header{text-align:center;padding:56px 0 28px}
@@ -103,6 +103,8 @@ section.pg-hide{display:none}
 
 .nlc.soon,.nlc.fresh{position:relative}.nlc.soon::after,.nlc.fresh::after{content:attr(data-lk);position:absolute;top:8px;right:10px;font-size:30px;z-index:3;pointer-events:none}.nlc.soon{animation:njS 1.6s ease-in-out infinite}.nlc.soon::after{animation:njK 1.6s ease-in-out infinite}.nlc.fresh{animation:njF 2.4s ease-out 3}.nlc.fresh::after{animation:njO 2.4s ease-out 3}
 @keyframes njS{50%{box-shadow:0 0 26px #ffd21faa}}@keyframes njK{0%,60%,100%{transform:rotate(0)}70%,90%{transform:rotate(-14deg)}80%{transform:rotate(14deg)}}@keyframes njF{0%{box-shadow:0 0 0 #ffd21f}25%{box-shadow:0 0 60px #ffd21f}100%{box-shadow:0 0 0 #ffd21f00}}@keyframes njO{0%{transform:scale(.4)}25%{transform:scale(1.9) rotate(-12deg)}100%{transform:none}}@media (prefers-reduced-motion:reduce){.nlc.soon,.nlc.fresh,.nlc.soon::after,.nlc.fresh::after{animation:none}}
+/* owner Dec 28, 3:27 PM: the LEV night: moon, red gate, still water. Fixed behind the page, darkened so the text stays easy to read */
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:#06100f url(lev-bg-wide.webp) center/cover no-repeat}body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:rgba(4,10,10,.5)}@media (max-aspect-ratio:1/1){body::before{background-image:url(lev-bg-phone.webp)}}
 </style>
 </head>
 <body>
