@@ -1377,7 +1377,9 @@ function LEVQA() {
     if (L.PRICE) at = t0; L.TIME = new Date().toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' }) + ' Central';
     L.NOW = [`💰 Price ${L.PRICE || SEE}${L.CHG ? ` (${L.CHG})` : ''}`, `📊 Market cap ${L.MCAP || SEE}`, L.VOL ? `🔁 ${L.VOL}` : '', `💧 Liquidity pool ${L.POOL || SEE}${L.RATIO ? `, ${L.RATIO} of the market cap` : ''}`, L.TAX ? `🧾 ${L.TAX}` : '', L.SUPPLY ? `🔥 Supply ${L.SUPPLY} LEV, ${L.BURNED} burned` : '', L.TREAS ? `🏦 Treasury ${L.TREAS}` : ''].filter(Boolean).join('\n');
     return L; })().finally(() => { going = null; })));
-  const fill = s => s.replace(/\{(\w+)\}/g, (m, k) => L[k] || SEE);
+  /* owner Dec 28, 6:01 AM: any answer that shows an address shows BOTH, named TOKEN and TREASURY, with the tax on each */
+  const both = () => { const t = String(L.TAX || '').match(/([\d.]+)%/), n = t ? +t[1] : null; return `\n\n📈 TOKEN address · ${n == null ? 'the current' : n + '%'} tax (buy on the chart)\nAeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc\n\n🏦 TREASURY address · ${n == null ? 2.9 : Math.min(2.9, n)}% tax (tap Send, not Swap)\nAmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU`; };
+  const fill = s => { const o = s.replace(/\{(\w+)\}/g, (m, k) => k === 'CA' ? '(below)' : k === 'OPS' ? '(below)' : L[k] || SEE); return /\{(CA|OPS)\}/.test(s) ? o + both() : o; };
   // [keywords, answer, page link]
   const QA = [
     ['what is levitate lev project about explain idea website site token coin overview', 'Levitate ($LEV) is a Solana token built around one idea: every day, value is put back into the token\'s own liquidity, and holders get a share of what the Treasury earns, in USDC, as the ninja levels unlock. A bot runs it every day: it collects fees, builds the LEV/USDC pool, grows a treasury and buys back after sales.', '#what'],
