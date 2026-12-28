@@ -101,6 +101,8 @@ section.pg-hide{display:none}
 .ph .mk{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--t);opacity:.7}
 .ph .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--m)}
 
+.nlc.soon,.nlc.fresh{position:relative}.nlc.soon::after,.nlc.fresh::after{content:attr(data-lk);position:absolute;top:8px;right:10px;font-size:30px;z-index:3;pointer-events:none}.nlc.soon{animation:njS 1.6s ease-in-out infinite}.nlc.soon::after{animation:njK 1.6s ease-in-out infinite}.nlc.fresh{animation:njF 2.4s ease-out 3}.nlc.fresh::after{animation:njO 2.4s ease-out 3}
+@keyframes njS{50%{box-shadow:0 0 26px #ffd21faa}}@keyframes njK{0%,60%,100%{transform:rotate(0)}70%,90%{transform:rotate(-14deg)}80%{transform:rotate(14deg)}}@keyframes njF{0%{box-shadow:0 0 0 #ffd21f}25%{box-shadow:0 0 60px #ffd21f}100%{box-shadow:0 0 0 #ffd21f00}}@keyframes njO{0%{transform:scale(.4)}25%{transform:scale(1.9) rotate(-12deg)}100%{transform:none}}@media (prefers-reduced-motion:reduce){.nlc.soon,.nlc.fresh,.nlc.soon::after,.nlc.fresh::after{animation:none}}
 </style>
 </head>
 <body>
@@ -480,7 +482,7 @@ section.pg-hide{display:none}
     <div class="stat"><small>Total supply now</small><b id="supNow">about 167.7 million</b><small>Started at 1 billion · no new tokens can ever be made</small></div>
     <div class="stat"><small>Token tax</small><b>0%–9%</b><small>On every transfer; goes down as the ninja levels unlock</small></div>
     <div class="stat"><small>Rewards paid in</small><b>USDC</b><small>Sent to your wallet automatically</small></div>
-    <div class="stat"><small>Main pool</small><b>Meteora</b><small>LEV / USDC</small></div>
+    <div class="stat"><small>Main pool</small><b>Meteora</b><small>LEV / USDT</small></div>
   </div>
 </section>
 
@@ -733,7 +735,7 @@ async function live() {
     $("lvPrice").textContent = "$" + price.toPrecision(3);
     $("lvMcap").textContent = "Market cap $" + fmt(mcap, 0);
     $("lvPool").textContent = "$" + fmt(liq, 0);
-    $("lvPoolAmt").textContent = `$${fmt(sol, 2)} USDC + ${fmt(fly, 0)} LEV`;
+    $("lvPoolAmt").textContent = `$${fmt(sol, 2)} USDT + ${fmt(fly, 0)} LEV`;
     $("lvRatio").textContent = (100 * liq / mcap).toFixed(1) + "%";
     levSet(mcap, liq / mcap);
     // ----- why trades move the price (owner Dec 21, 8:08 AM): live examples, today vs at the 15% / 20% pool targets -----
@@ -753,9 +755,9 @@ async function live() {
       $("phPct").textContent = pct.toFixed(1) + "% of market cap";
       $("phState").textContent = ok ? (pct >= 20 ? "At the 20% target: fully charged." : "At target (15%+). Next: 20%.") : "Below the 15% target.";
       $("phFill").style.width = Math.min(100, pct / 20 * 100) + "%";
-      $("phPool").textContent = "$" + fmt(liq, 0); $("phPool2").textContent = `$${fmt(sol, 2)} USDC + ${fmt(fly, 0)} LEV`;
+      $("phPool").textContent = "$" + fmt(liq, 0); $("phPool2").textContent = `$${fmt(sol, 2)} USDT + ${fmt(fly, 0)} LEV`;
       const need = t => Math.max(0, t * mcap - liq), fees = (p.day?.volumeFee || 0) * 0.8, vol = p.day?.volume || 0;
-      const say = (id, idb, t) => { const n = need(t); $(id).textContent = n > 0 ? "+$" + fmt(n, 0) : "reached ✓"; $(idb).textContent = n > 0 ? `≈ $${fmt(n / 2, 0)} USDC + matching LEV · today's pool would be ${t * 100}% at a $${fmt(liq / t, 0)} market cap` : "the pool is past this level"; }; // owner Dec 23, 5:40 AM: also the market cap where today's pool is 15% / 20%
+      const say = (id, idb, t) => { const n = need(t); $(id).textContent = n > 0 ? "+$" + fmt(n, 0) : "reached ✓"; $(idb).textContent = n > 0 ? `≈ $${fmt(n / 2, 0)} USDT + matching LEV · today's pool would be ${t * 100}% at a $${fmt(liq / t, 0)} market cap` : "the pool is past this level"; }; // owner Dec 23, 5:40 AM: also the market cap where today's pool is 15% / 20%
       say("ph15", "ph15b", 0.15); say("ph20", "ph20b", 0.20);
       const n15 = need(0.15), n20 = need(0.20);
       $("phEta").textContent = n20 <= 0 ? "The pool is at the full 20% target." : n20 / Math.max(fees, 1e-9) > 3650 ? `Trading is quiet right now ($${fmt(vol, 0)} in the last 24 hours), so fees alone fill the pool slowly. Every trade's pool fee makes it deeper.` :
@@ -1230,7 +1232,7 @@ header .fig.nj canvas{position:absolute;left:-15%;top:0;width:130%;height:100%;p
   const anim = c => { if (!img) return; img.classList.remove('boost', 'sink'); void img.offsetWidth; img.classList.add(c); setTimeout(() => img.classList.remove(c), 1700); };
   const usd = v => '$' + (v >= 1000 ? (v / 1000).toFixed(1) + 'K' : v.toFixed(v < 10 ? 2 : 0));
   // market: SOL price, market cap, new highs
-  let solUsd = 1; // the pool's other side is USDC
+  let solUsd = 1; // the pool's other side is USDT
   async function market() {
     try { const j = await (await fetch('https://api.dexscreener.com/latest/dex/pairs/solana/' + POOL)).json(); const p = (j.pairs || [])[0]; if (!p) return;
       const mc = p.marketCap || p.fdv || 0; 
@@ -1348,6 +1350,7 @@ function LEVQA() {
   const NEWS = [
     ['Dec 28', '90% of the LEV liquidity is now LOCKED FOREVER, in a new LEV/USDT pool. Nobody can ever pull it out. Proof: https://solscan.io/tx/5LgCnSPR7Nrvhag3CQmGBkCuh96RPviRggHrRK4UfZspGY2KUGcjVt6TKJf8kijLFmMthHhkxRNG4SnuCqkzxxbC'],
     ['Dec 28', 'DexScreener now shows our new name: Levitate (LEV). The contract is the same.'],
+    ['Dec 28', 'Every ninja has his own part of the project in the Telegram chat. Ask a question and the right one answers. A ninja who is about to unlock shows a shaking lock here, and it springs open when he unlocks.'],
     ['Dec 28', 'The Lock Guards have a job: they stand in front of the locked gate, and they show up for every sale, on the website and in the Telegram chat. The unlocked ninjas show up for the buys, and their abilities light up with the chart.'],
     ['Dec 27', 'The Levitate whitepaper is out. It explains the whole project: gohardallday88.github.io/flywheel/whitepaper.html'],
     ['Dec 27', 'The guards are unlocked. They are the Lock Guards now, and they guard the locked liquidity.'],
@@ -1635,7 +1638,7 @@ function LEVQA() {
   g.innerHTML = LV.map((l, i) => `<div class="nlc no" style="--c:#${l[2]}"><img src="nj/${P[i]}-still.webp" alt="" loading="lazy"><b>${l[1]}</b><div class="amt">${i ? $m(l[0]) : 'Start'}</div><div class="tr">🧾 Tax <b>${TX[i]}</b><br>🎁 Rewards <b>${RW[i]}</b></div><small>${T[i]}</small><span class="tg">🔒 Locked</span></div>`).join('');
   let had = -1;
   window.NJLEVELS = t => { let n = 0; LV.forEach((l, i) => { if (t >= l[0]) n = i; }); window.NJOPEN = n;
-    [...g.children].forEach((d, i) => { const on = i <= n; d.className = 'nlc ' + (on ? 'on' : 'no'); d.querySelector('img').style.filter = on ? `url(#njL${i})` : ''; d.querySelector('.tg').textContent = on ? '✅ Unlocked' : `🔒 ${$m(Math.ceil(l0(i) - t))} to go`; });
+    let fresh = window.NJFRESH; if (fresh === undefined) { fresh = false; try { const o = localStorage.getItem('njSeen'); fresh = o !== null && +o < n; localStorage.setItem('njSeen', n); } catch {} window.NJFRESH = fresh; } /* owner Dec 28: about to unlock = the lock shakes over him · unlocked since the last visit = it springs open */ [...g.children].forEach((d, i) => { const on = i <= n; d.className = 'nlc ' + (on ? 'on' : 'no'); d.querySelector('img').style.filter = on ? `url(#njL${i})` : ''; const sn = i === n + 1 && t >= l0(i) * 0.9, fr = i === n && i > 0 && fresh; if (sn) d.classList.add('soon'); if (fr) d.classList.add('fresh'); d.dataset.lk = sn ? '🔒' : fr ? '🔓' : ''; d.querySelector('.tg').textContent = on ? (fr ? '🔓 Just unlocked' : '✅ Unlocked') : (sn ? `🔒 About to unlock · ${$m(Math.ceil(l0(i) - t))} to go` : `🔒 ${$m(Math.ceil(l0(i) - t))} to go`); });
     const nx = LV[n + 1]; document.getElementById('nlNow').textContent = `${$m(t)} in the Treasury · ${n + 2} of 8 unlocked`; document.getElementById('nlNext').textContent = nx ? `Next: ${nx[1]} at ${$m(nx[0])}` : 'Every ninja is unlocked. The Treasury runs the project by itself.'; document.getElementById('nlFill').style.width = (nx ? Math.min(100, 100 * t / nx[0]) : 100) + '%';
     if (had >= 0 && n > had) window.LEVFX?.('ring', '#' + LV[n][2]); had = n; const gn = document.getElementById('guardN'); if (gn && window.BURN9 > 0) gn.textContent = Math.floor(window.BURN9).toLocaleString('en-US'); };
   const l0 = i => LV[i][0]; if (window.TREAS9 > 0) window.NJLEVELS(window.TREAS9);
