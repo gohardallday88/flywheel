@@ -1066,7 +1066,7 @@ $("copyCa").onclick = () => { if (CONFIG.MINT) navigator.clipboard.writeText(CON
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const SC = {
-    moon:   { get g() { return `linear-gradient(rgba(4,10,10,.5),rgba(4,10,10,.5)),#06100f url(${innerWidth > innerHeight ? 'lev-bg-wide' : 'lev-bg-phone'}.webp) center/cover no-repeat`; }, fx: 'stars', n: 55 }, // owner Dec 28, 3:35 PM: the LEV night (moon, red gate, still water) is the background now
+    moon:   { get g() { return `linear-gradient(rgba(2,7,8,.52),rgba(2,7,8,.74) 24%,rgba(2,7,8,.70)),#06100f url(${innerWidth > innerHeight ? 'lev-bg-wide' : 'lev-bg-phone'}.webp) center/cover no-repeat`; }, fx: 'stars', n: 55 }, // owner Dec 28, 3:35 PM: the LEV night (moon, red gate, still water) is the background now
     space:  { g: 'radial-gradient(ellipse at 20% 30%,rgba(120,60,200,.35),transparent 55%),radial-gradient(ellipse at 80% 70%,rgba(40,120,220,.30),transparent 55%),linear-gradient(180deg,#05040f,#0b0a24 60%,#120c2c)', fx: 'stars', n: 260 },
     night:  { g: 'linear-gradient(180deg,#040814,#0a1630 70%,#0f2238)', fx: 'stars', n: 160 },
     aurora: { g: 'linear-gradient(180deg,#02070a,#04131a 60%,#06201c)', fx: 'aurora', n: 90 },
