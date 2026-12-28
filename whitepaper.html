@@ -93,8 +93,9 @@ td.a{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:12.5px;overflow
 <p>The LEV in the Treasury Wallet is either promised to contributors or kept for the pool. Section 6 explains how it gets there. There's no limit on how much LEV anyone can hold.</p>
 
 <h2>4. The liquidity pool</h2>
-<p>LEV trades in one main pool on Meteora: LEV/USDC. Pairing with USDC means SOL going up or down doesn't move LEV's price.</p>
-<p><b>Every buy and sell pays a 10% pool fee.</b> Meteora keeps a fifth, and the rest stays in the pool. On a $100 trade that's $10: $2 to Meteora and $8 back into the pool. This is built into the pool, so it happens even if Levitate's bot is off.</p>
+<p>LEV trades in one main pool on Meteora: LEV/USDT. Pairing with a dollar coin means SOL going up or down doesn't move LEV's price.</p>
+<p><b>Every buy and sell pays a 10% pool fee.</b> Meteora keeps a fifth. Half of the rest goes to the Treasury and half stays in the pool. On a $100 trade that's $10: $2 to Meteora, $4 to the Treasury and $4 back into the pool. The pool part is built in, so it happens even if Levitate's bot is off.</p>
+<p><b>90% of the liquidity is locked forever</b>, since December 28, 2026. Nobody can ever pull it out, including the team. <a href="https://solscan.io/tx/5LgCnSPR7Nrvhag3CQmGBkCuh96RPviRggHrRK4UfZspGY2KUGcjVt6TKJf8kijLFmMthHhkxRNG4SnuCqkzxxbC">See the lock on the blockchain</a>. The other 10% stays free so the bot can adjust the pool.</p>
 <p>The goal is a pool worth 15% to 20% of the market cap. On December 27, 2026 it held about $2,038, or 30% of a market cap of about $6,788.</p>
 <div class="box"><p><b>LEV costs a lot more to trade than most tokens.</b> You pay the 10% pool fee plus the token tax when you buy, and again when you sell. LEV has to rise a good amount before a buyer breaks even. It's built for holding, not quick flips.</p></div>
 
@@ -120,7 +121,7 @@ td.a{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:12.5px;overflow
 <h2>7. The Treasury</h2>
 <p>The Treasury sits in the USDC/USDT pool on Raydium. Both sides are dollar coins, so it doesn't ride SOL or LEV up and down. It earns a share of that pool's trading fees. The main money stays in, and only the earnings are used:</p>
 <ul>
-  <li><b>5% to the owner</b>, in USDC. This is the owner's only income from the project.</li>
+  <li><b>5% paid out to the team</b>, in USDC, forever.</li>
   <li><b>0% to 10% to holders</b>, in USDC, depending on the ninja level.</li>
   <li><b>The rest buys LEV</b>, in small buys, including buybacks after sales.</li>
 </ul>
@@ -138,7 +139,7 @@ td.a{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:12.5px;overflow
 <tr><td><b>SOKE</b></td><td class="n">$11,000</td><td class="n">0%</td><td class="n">10%</td><td>The project runs by itself</td></tr>
 </table></div>
 <p>The holders' share is a share of what the Treasury earns, not of the Treasury itself. Once a level is unlocked, the bot doesn't take it back.</p>
-<p>There's also a special unlock, the <b>Burn Guards</b>. The burn unlocked them. They don't change the tax or the rewards.</p>
+<p>There's also a special unlock, the <b>Lock Guards</b>. They guard the locked liquidity. They don't change the tax or the rewards.</p>
 <div class="box"><p><b>These are goals, not promises.</b></p></div>
 
 <h2>9. Holder rewards</h2>
@@ -163,21 +164,21 @@ td.a{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:12.5px;overflow
 
 <h2>11. What's locked, and what depends on people</h2>
 <div class="t"><table>
-<tr><th>Locked in the token</th><th>Depends on the owner and the bot</th></tr>
+<tr><th>Locked in the token</th><th>Depends on the team and the bot</th></tr>
 <tr><td>No new LEV can ever be made</td><td>The tax rate, including the 9% limit</td></tr>
 <tr><td>Nobody can freeze your LEV</td><td>The Treasury, and the LEV in the Treasury Wallet</td></tr>
-<tr><td>Burned LEV is gone for good</td><td>The project's share of the liquidity pool</td></tr>
-<tr><td></td><td>Buys, buybacks, rewards and level unlocks</td></tr>
+<tr><td>Burned LEV is gone for good</td><td>The 10% of the liquidity that isn't locked</td></tr>
+<tr><td>90% of the liquidity is locked forever</td><td>Buys, buybacks, rewards and level unlocks</td></tr>
 <tr><td></td><td>The token's name, picture and links</td></tr>
 </table></div>
-<p>Everything on the right happens on the blockchain in public, but it depends on the owner running the bot and keeping to the rules.</p>
+<p>Everything on the right happens on the blockchain in public, but it depends on the team running the bot and keeping to the rules.</p>
 
 <h2>12. Risks</h2>
 <ul>
   <li><b>You could lose everything you put in.</b> LEV is a very small token, and small tokens often go to zero.</li>
   <li><b>The price moves fast.</b> The pool is small, so even a $50 trade can move it about 10%.</li>
   <li><b>Trading is expensive.</b> The pool fee and the tax both apply when you buy and when you sell.</li>
-  <li><b>One owner runs it.</b> The owner controls the Treasury Wallet, which holds about 43% of all LEV, the Treasury and the tax setting. If that wallet were ever compromised, holders could be hurt.</li>
+  <li><b>One team runs it.</b> The team controls the Treasury Wallet, which holds about 43% of all LEV, the Treasury and the tax setting. If that wallet were ever compromised, holders could be hurt.</li>
   <li><b>The Treasury may not reach its goals.</b> The levels may take a long time or never unlock.</li>
   <li><b>It hasn't been audited.</b> No outside company has reviewed the bot or the project.</li>
   <li><b>It depends on others.</b> Solana, Meteora, Raydium, USDC and USDT can all have problems. Laws about tokens can change too.</li>
@@ -185,7 +186,7 @@ td.a{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:12.5px;overflow
 
 <h2>13. Where it's going</h2>
 <ol>
-  <li><b>Done:</b> new name, the burn, the LEV/USDC pool, the ninja levels and the question-and-answer bot.</li>
+  <li><b>Done:</b> new name, the burn, the LEV/USDT pool, the ninja levels and the question-and-answer bot.</li>
   <li><b>Now:</b> grow the Treasury to $500 for GENIN. That's when holder rewards start and the tax drops to 7%.</li>
   <li><b>Next:</b> $1,600 for CHUNIN, when the Treasury is meant to cover all of the bot's bills.</li>
   <li><b>The goal:</b> $11,000 for SOKE, with 0% tax and a project that runs by itself.</li>
@@ -197,7 +198,7 @@ td.a{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:12.5px;overflow
 <tr><th>What</th><th>Address on Solana</th></tr>
 <tr><td>LEV token contract</td><td class="a"><a href="https://solscan.io/token/AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc">AeJxgGrECxamPj6tU1DmS3DTKqTBHQbUMV6e9Nc35RCc</a></td></tr>
 <tr><td>Treasury Wallet</td><td class="a"><a href="https://solscan.io/account/AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU">AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU</a></td></tr>
-<tr><td>LEV/USDC pool</td><td class="a"><a href="https://dexscreener.com/solana/CpbQeNEEhviJgE5nmQeq2qdkT4349da3A6s8jFsctmEe">CpbQeNEEhviJgE5nmQeq2qdkT4349da3A6s8jFsctmEe</a></td></tr>
+<tr><td>LEV/USDT pool</td><td class="a"><a href="https://dexscreener.com/solana/4LuRA9FybtcbNK3PXfcw57UZCgHLNaLR17ZtyMxM3kyL">4LuRA9FybtcbNK3PXfcw57UZCgHLNaLR17ZtyMxM3kyL</a></td></tr>
 <tr><td>Treasury's Raydium position</td><td class="a"><a href="https://solscan.io/account/4o3no6TB9wKcT4aiPDzotbaFmJ68MbTuXRVDHqVyYnzw">4o3no6TB9wKcT4aiPDzotbaFmJ68MbTuXRVDHqVyYnzw</a></td></tr>
 </table></div>
 <p>Website with live numbers: <a href="https://gohardallday88.github.io/flywheel/">gohardallday88.github.io/flywheel</a><br>
