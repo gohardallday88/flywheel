@@ -284,6 +284,13 @@ section.pg-hide{display:none}
       <p><b>What they're for:</b> they stand guard here day and night, and they show up when somebody <b>sells LEV</b>, here on the website and in the Telegram chat. The other unlocked ninjas show up for the buys.</p>
       <p class="m">They're a special unlock. The Treasury unlocks the other 7, and these two never change the tax or the rewards. The ninjas glowing red are guards, not SHIHAN.</p></div>
   </div>
+  <div class="gdc kdc" id="kunoichi"><!-- owner Dec 28, 3:35 - 3:59 PM: the women ninjas -->
+    <div class="kst"><img src="nj/sakura-still.webp" alt="SAKURA, the pink ninja"><img src="nj/tsubaki-still.webp" alt="TSUBAKI, the ninja with braids and gold beads"></div>
+    <div class="gtx"><b style="color:#ff6bb4">SAKURA</b> <b>&amp;</b> <b style="color:#2ce6d3">TSUBAKI</b>
+      <p><b style="color:#ff6bb4">SAKURA</b> runs the Treasury. She gets inside, brings back what it earns, and tells you how close the next tax drop is.</p>
+      <p><b style="color:#2ce6d3">TSUBAKI</b> brings the milestones. When Levitate reaches a new market cap or more holders, she's the one who shows up.</p>
+      <p class="m">Both are here from the start. They don't change the tax or the rewards.</p></div>
+  </div>
   <div class="nlg" id="nlGrid"></div>
   <p class="m" style="font-size:14px;margin-top:14px"><b>How the levels work:</b> each level is a size the Treasury grows to. The bigger it gets, the more of the project it carries, until at SOKE the project runs by itself. These are goals, not promises.</p>
 </section>
@@ -1355,6 +1362,7 @@ function LEVQA() {
   const BIGW = [['61…5LFD', 'CHD9MRrwxQ44LQZQVCFRoxCj1weDBRdo151LywGVWRx4'], ['5U…2aEy', 'F6WxuavoPMMYjaCx5vUSM9DHmVbHUKrqjMvcsnCjhDgr'], ['3i…Z8cX', '6BYPt2M32PPgpWtuSVHNesUzqEkagp9oUhPe2fDR9k3M']];
   // the news list: newest first · add a line here whenever something changes in the project
   const NEWS = [
+    ['Dec 28', 'Two new ninjas: SAKURA runs the Treasury and TSUBAKI brings the milestones. They share updates in Telegram through the day.'],
     ['Dec 28', '90% of the LEV liquidity is now LOCKED FOREVER, in a new LEV/USDT pool. Nobody can ever pull it out. Proof: https://solscan.io/tx/5LgCnSPR7Nrvhag3CQmGBkCuh96RPviRggHrRK4UfZspGY2KUGcjVt6TKJf8kijLFmMthHhkxRNG4SnuCqkzxxbC'],
     ['Dec 28', 'DexScreener now shows our new name: Levitate (LEV). The contract is the same.'],
     ['Dec 28', 'Every ninja has his own part of the project in the Telegram chat. Ask a question and the right one answers. A ninja who is about to unlock shows a shaking lock here, and it springs open when he unlocks.'],
@@ -1419,6 +1427,7 @@ function LEVQA() {
     ['market cap mcap', 'Market cap right now: {MCAP}, at a price of {PRICE}.', '#live'],
     ['liquidity pool size how big deep pool health target 15 20', 'The liquidity pool has {POOL} right now, which is {RATIO} of the market cap. The target is 15–20%. {PH} 75/25 buys through the Treasury Wallet and every trade\'s pool fee make it deeper.', '#poolhealth'],
     ['price swing volatile move moves moving drop pump why chart jump crash', 'Right now LEV is {PRICE}: {CHG}. The price comes from the LEV/USDT pool. LEV is still a small token, so a $50 trade is a real piece of the pool and moves the price more than it would on a big coin. As the pool grows, each trade moves the price less. Every trade\'s pool fee makes it deeper.', '#whymoves'],
+    ['kunoichi sakura tsubaki pink female women woman girl girls lady', 'There are two women ninjas. SAKURA, in pink, runs the Treasury: she brings back what it earns and tells you how close the next tax drop is. TSUBAKI, with the braids and gold beads, brings the milestones: a new market cap or more holders. Both are here from the start.', '#levels'],
     ['treasury what is how much worth earn', 'The treasury sits in dollars, in Raydium\'s USDC/USDT pool, and earns fees around the clock, whether LEV trades or not. 5% of its earnings is paid out to the team in USDC, forever, holders get their share as the ninja levels unlock, and the rest buys LEV on the chart. Right now it\'s worth {TREAS}.', '#treasury'],
     ['owner income cut paid how make money', '5% of the Treasury\'s earnings is paid out to the team in USDC, forever. Nothing is sold on the chart to pay it, and the Treasury Wallet never sells LEV.', '#treasury'],
     ['buyback buy back after sale sells', 'After sales, the bot buys LEV back with the buyback fund (half of the treasury\'s earnings in USDC). How much of each sale is bought back depends on the fund versus the day\'s sales. Buybacks only ever buy LEV. The bot also learns the best moment to buy back after a sale.', '#loop'],
@@ -1517,6 +1526,7 @@ function LEVQA() {
     [/\bhow many\b.*\b(lev|tokens?|coins?)\b.*\b(are|exist|left|there|total)\b|\btotal supply\b/i, 'supply total how'],
     [/\b(add|contribute)\b.*\b(pool|liquidity)\b/i, 'add pool contribute'],
     [/\b(is|are)\b.*\b(safe|secure|risky)\b|\brisks?\b/i, 'rug scam trust'],
+    [/\b(sakura|tsubaki|kunoichi)\b|\b(pink|female|wom[ae]n|girls?|lad(y|ies)|braids?)\b.*\bninjas?\b|\bninjas?\b.*\b(pink|female|wom[ae]n|girls?|lad(y|ies)|braids?)\b/i, 'kunoichi sakura'],
     [/\bhow (much|big)\b.*\btreasury\b|\btreasury\b.*\b(have|has|worth|balance)\b/i, 'treasury what is'],
     [/\bhow long\b|\bwhen\b.*\b(get|receive|arrive)\b.*\blev\b/i, 'how long receive'],
     [/\bwhy\b.*\b(price|chart|lev)\b.*\b(drop\w*|down|up|move\w*|low|high|swing\w*|jump\w*|dump\w*|pump\w*|crash\w*)\b/i, 'price swing volatile'],
@@ -1629,6 +1639,7 @@ function LEVQA() {
 .gtx b{font-size:20px;letter-spacing:2px;color:#ff6a5c}.gtx p b{font-size:inherit;letter-spacing:0;color:inherit}
 .gtx .tg{display:inline-block;margin:6px 0 0 8px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#ff6a5c;color:#160403}
 .gtx p{margin:8px 0 0;font-size:15px}
+.kdc{background:linear-gradient(135deg,rgba(255,84,168,.12),rgba(20,224,205,.12))!important;border-color:#5a4468!important;box-shadow:0 0 26px -10px #b05cff!important}.kst{display:flex;justify-content:center;gap:26px}.kst img{height:250px;width:auto;max-width:46%;object-fit:contain}
 @media (max-width:700px){.gdc{grid-template-columns:1fr}.gtx .tg{margin-left:0;display:table}}
 @media (prefers-reduced-motion: reduce){.gfire,.gtok g,.gate img{animation:none}}
 .nlc.on{border-color:var(--c);box-shadow:0 0 22px -6px var(--c)}
