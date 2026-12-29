@@ -101,15 +101,15 @@ td.a{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:12.5px;overflow
 
 <h2>5. The token tax</h2>
 <p>LEV has a tax on transfers, including buys and sells. It's collected in LEV and kept for the pool. It isn't burned.</p>
-<p>The tax starts high because the project is small, and one buy-and-dump can hurt every holder. A 9% tax makes quick flips a poor deal. It comes down as the Treasury unlocks each ninja level.</p>
-<p>On December 27, 2026 the tax was 5.9%, with a change to 9% already set for about December 28. Solana makes every tax change wait before it starts, usually 2 to 4 days, so everybody can see it coming.</p>
-<p>The bot is set to never go over 9%. That limit is a rule in the bot, not in the token contract. The Treasury Wallet controls the tax setting.</p>
+<p>The tax starts high because the project is small, and one buy-and-dump can hurt every holder. A 4.1% tax makes quick flips a poor deal. It comes down as the Treasury unlocks each ninja level.</p>
+<p>Solana makes every tax change wait before it starts, usually 2 to 4 days, so everybody can see it coming.</p>
+<p>The bot is set to never go over 4.19%. That limit is a rule in the bot, not in the token contract. The Treasury Wallet controls the tax setting.</p>
 
 <h2>6. Two ways to buy</h2>
 <div class="t"><table>
 <tr><th></th><th>On the chart</th><th>Through the Treasury Wallet</th></tr>
 <tr><td>How</td><td>Swap for LEV using the contract address</td><td>Send SOL, USDC or USDT ($5 or more) from your own wallet</td></tr>
-<tr><td>Token tax</td><td>The full current tax, up to 9%</td><td>Never more than 2.9%. Anything over is sent back in LEV after the last buy</td></tr>
+<tr><td>Token tax</td><td>The full current tax, 4.1% at the most</td><td>Never more than 2.9%. Anything over is sent back in LEV after the last buy</td></tr>
 <tr><td>Pool fee</td><td>10%</td><td>10%</td></tr>
 <tr><td>When you get it</td><td>Right away</td><td>Over about 24 hours, in up to 24 small buys</td></tr>
 </table></div>
@@ -130,10 +130,10 @@ td.a{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:12.5px;overflow
 <h2>8. The ninja levels</h2>
 <div class="t"><table>
 <tr><th>Level</th><th class="n">Treasury</th><th class="n">Token tax</th><th class="n">Holders' share</th><th>What it's meant to cover</th></tr>
-<tr><td><b>DESHI</b> (now)</td><td class="n">Start</td><td class="n">9%</td><td class="n">0%</td><td>The start</td></tr>
-<tr><td><b>GENIN</b></td><td class="n">$500</td><td class="n">7%</td><td class="n">2%</td><td>Starts covering the running costs</td></tr>
-<tr><td><b>CHUNIN</b></td><td class="n">$1,600</td><td class="n">5%</td><td class="n">3%</td><td>Covers all running costs by itself</td></tr>
-<tr><td><b>JONIN</b></td><td class="n">$3,000</td><td class="n">3%</td><td class="n">5%</td><td>Costs covered, more left for LEV buys and rewards</td></tr>
+<tr><td><b>DESHI</b> (now)</td><td class="n">Start</td><td class="n">4.1%</td><td class="n">0%</td><td>The start</td></tr>
+<tr><td><b>GENIN</b></td><td class="n">$500</td><td class="n">4.1%</td><td class="n">2%</td><td>Starts covering the running costs</td></tr>
+<tr><td><b>CHUNIN</b></td><td class="n">$1,600</td><td class="n">4.1%</td><td class="n">3%</td><td>Covers all running costs by itself</td></tr>
+<tr><td><b>JONIN</b></td><td class="n">$3,000</td><td class="n">4.1%</td><td class="n">5%</td><td>Costs covered, more left for LEV buys and rewards</td></tr>
 <tr><td><b>SENSEI</b></td><td class="n">$5,000</td><td class="n">2%</td><td class="n">6%</td><td>More left for LEV buys and rewards</td></tr>
 <tr><td><b>SHIHAN</b></td><td class="n">$8,000</td><td class="n">1%</td><td class="n">8%</td><td>Even more left for LEV buys and rewards</td></tr>
 <tr><td><b>SOKE</b></td><td class="n">$11,000</td><td class="n">0%</td><td class="n">10%</td><td>The project runs by itself</td></tr>
@@ -165,7 +165,7 @@ td.a{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:12.5px;overflow
 <h2>11. What's locked, and what depends on people</h2>
 <div class="t"><table>
 <tr><th>Locked in the token</th><th>Depends on the team and the bot</th></tr>
-<tr><td>No new LEV can ever be made</td><td>The tax rate, including the 9% limit</td></tr>
+<tr><td>No new LEV can ever be made</td><td>The tax rate, including the limit</td></tr>
 <tr><td>Nobody can freeze your LEV</td><td>The Treasury, and the LEV in the Treasury Wallet</td></tr>
 <tr><td>Burned LEV is gone for good</td><td>The 10% of the liquidity that isn't locked</td></tr>
 <tr><td>90% of the liquidity is locked forever</td><td>Buys, buybacks, rewards and level unlocks</td></tr>
@@ -187,7 +187,7 @@ td.a{font-family:Consolas,"DejaVu Sans Mono",monospace;font-size:12.5px;overflow
 <h2>13. Where it's going</h2>
 <ol>
   <li><b>Done:</b> new name, the burn, the LEV/USDT pool, the ninja levels and the question-and-answer bot.</li>
-  <li><b>Now:</b> grow the Treasury to $500 for GENIN. That's when holder rewards start and the tax drops to 7%.</li>
+  <li><b>Now:</b> grow the Treasury to $500 for GENIN. That's when holder rewards start.</li>
   <li><b>Next:</b> $1,600 for CHUNIN, when the Treasury is meant to cover all of the bot's bills.</li>
   <li><b>The goal:</b> $11,000 for SOKE, with 0% tax and a project that runs by itself.</li>
 </ol>
