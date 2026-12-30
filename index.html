@@ -1688,7 +1688,7 @@ header .fig.nj.away~.shadow{opacity:0!important;animation:none}
   const ME = ['kick', 'flip', 'fight', 'crouch', 'stand', 'power', 'sit'];
   const team = [{ me: 1 }, {}, ...(innerWidth >= 900 ? [{}, {}] : [])]; // owner Dec 27, 9:25 AM: a group again (4 on a computer, 2 on a phone), all the unlocked kinds, never more than one guard walking
   const top = () => window.NJOPEN ?? 0, seenEl = id => { const e = document.getElementById(id), b = e?.getBoundingClientRect(); return !!b && b.height > 0 && b.bottom > 0 && b.top < innerHeight; };
-  const kindFor = o => { if (o.want === 'G') { o.want = null; if (!seenEl('guardCard') && !seenEl('burnStage')) return 'G'; } const used = live.filter(q => q !== o && q.kind !== undefined).map(q => q.kind), P = [...Array(top() + 1).keys()]; if (!used.includes('G') && !seenEl('guardCard') && !seenEl('burnStage')) P.push('G'); const n = k => used.filter(u => u === k).length, low = Math.min(...P.map(n)), L = P.filter(k => n(k) === low); return L[Math.floor(Math.random() * L.length)]; }; // the kinds that are showing the least go first
+  const kindFor = o => { if (o.want === 'G') { o.want = null; if (!seenEl('guardCard') && !seenEl('burnStage')) return 'G'; } const used = live.filter(q => q !== o && q.kind !== undefined).map(q => q.kind), P = [...Array(top() + 1).keys()]; /* owner Dec 30, 4:04 PM: the red guard is never in the normal rotation, only a sale or a burn calls him in */ const n = k => used.filter(u => u === k).length, low = Math.min(...P.map(n)), L = P.filter(k => n(k) === low); return L[Math.floor(Math.random() * L.length)]; }; // the kinds that are showing the least go first
   const C = 10, R = 8, seen = new Float32Array(C * R), live = window.ROAM = [];
   // where the words, buttons and boxes with numbers are on the screen right now
   const words = () => {
@@ -1724,7 +1724,7 @@ header .fig.nj.away~.shadow{opacity:0!important;animation:none}
         if (!home.classList.contains('away')) { home.classList.add('away'); if (vis) window.LEVFX?.('ring', 'rgba(234,241,255,.9)'); await wait(1700); } hops++; }
       const kd = kindFor(o); if (kd === null) { o.kind = undefined; await wait(4000); continue; } o.kind = kd; const G = kd === 'G'; el.classList.toggle('grdn', G);
       let m; do m = ME[Math.floor(Math.random() * ME.length)]; while (m === last || live.some(q => q !== o && q.kind !== undefined && q.pose === m)); last = o.pose = m; /* everybody does something different */ const src = G ? 'fight-red-still.webp' : m + ext; await load(src); im.src = 'nj/' + src; im.style.filter = G ? '' : `url(#njL${kd})`; await im.decode?.().catch(() => {});
-      const p = spot(o); if (!p) { o.kind = undefined; if (o.me && home) { o.kind = top(); home.classList.remove('away'); } await wait(6000); continue; }
+      const p = spot(o); if (!p) { o.kind = undefined; if (o.me && home) { o.kind = top(); home.classList.remove('away'); } if (G) { o.want = 'G'; await wait(1000); continue; } await wait(6000); continue; }
       o.box = [p.x, p.y, p.w, p.h]; el.style.width = p.w + 'px'; el.style.height = p.h + 'px'; el.style.setProperty('--rc', G ? 'rgba(255,60,40,.75)' : `#${window.NJLV[kd][2]}bb`); el.style.transform = `translate(${p.x}px,${p.y}px) scaleX(${p.x + p.w / 2 > innerWidth / 2 ? -1 : 1})`; el.style.opacity = 1; void el.offsetWidth; el.classList.remove('off'); el.classList.add('puff');
       cells(p.x, p.y, p.w, p.h, c => { seen[c] += 1; });
       const t1 = performance.now() + rnd(26000, 42000); while (performance.now() < t1 && o.box) await wait(150);
@@ -1738,6 +1738,7 @@ header .fig.nj.away~.shadow{opacity:0!important;animation:none}
 <style>
 /* owner Dec 28, 5:27 AM: THE ABILITIES REACT TO THE CHART · a buy lights up the unlocked ninjas in their own colors · a sale or a burn lights up the Burn Guards */
 #njBack{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 100%,var(--bc),transparent 68%)}
+#sellfade{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,rgba(200,20,12,.16),rgba(190,16,10,.5) 100%);box-shadow:inset 0 0 110px -8px #ff3a26}
 #njBack.go{animation:njback var(--bt,7s) ease-in-out}
 @keyframes njback{0%,100%{opacity:0}18%{opacity:var(--bo,.3)}38%{opacity:calc(var(--bo,.3)*.45)}58%{opacity:var(--bo,.3)}}
 .abl{position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;opacity:0;color:var(--ac);animation:ablin var(--at,7s) ease-in-out forwards}
@@ -1771,16 +1772,19 @@ header .fig.nj.away~.shadow{opacity:0!important;animation:none}
   const glow = (col, s) => { back.classList.remove('go'); void back.offsetWidth; back.style.setProperty('--bc', col); back.style.setProperty('--bo', 0.14 + s * 0.08); back.style.setProperty('--bt', 5 + s * 2 + 's'); back.classList.add('go'); };
   const rank = k => '#' + window.NJLV[k ?? window.NJOPEN ?? 0][2], L = () => window.ROAM || [];
   let hotT = 0;
+  // owner Dec 30, 4:04 PM: when a sale happens the whole screen fades to red and back · bigger sale = redder and longer
+  const redFade = s => { document.getElementById('sellfade')?.remove(); const e = document.createElement('div'); e.id = 'sellfade'; e.setAttribute('aria-hidden', 'true'); document.body.append(e);
+    e.animate([{ opacity: 0 }, { opacity: 0.55 + 0.15 * s, offset: 0.25 }, { opacity: 0.45 + 0.15 * s, offset: 0.6 }, { opacity: 0 }], { duration: 5000 + s * 2000, easing: 'ease-in-out' }).onfinish = () => e.remove(); };
   // s: 1 = small, 2 = nice, 3 = big
   window.NJREACT = (kind, s = 1) => { if (document.hidden) return;
-    if (kind === 'buy') { glow(rank(), s); if (home && !home.classList.contains('away')) light(home, rank(), s, false); for (const o of L()) if (o.box && o.kind !== 'G') light(o.el, rank(o.kind), s, false); return; }
-    glow(RED, s); const card = document.getElementById('guardCard'), st = document.getElementById('burnStage');
+    if (kind === 'buy') { for (const o of L()) { o.want = null; if (o.kind === 'G' && o.box) o.out(); } /* owner Dec 30: a buy sends the red guard away */ glow(rank(), s); if (home && !home.classList.contains('away')) light(home, rank(), s, false); for (const o of L()) if (o.box && o.kind !== 'G') light(o.el, rank(o.kind), s, false); return; }
+    glow(RED, s); if (kind === 'sale') redFade(s); const card = document.getElementById('guardCard'), st = document.getElementById('burnStage');
     if (card) { card.classList.add('hot'); clearTimeout(hotT); hotT = setTimeout(() => card.classList.remove('hot'), 6000 + s * 3000); }
     if (kind === 'sale') st?.dispatchEvent(new CustomEvent('more', { detail: { sale: 1 } }));
     if (seen('guardCard') || seen('burnStage')) return; // he is already on the screen there
     const g = L().find(o => o.box && o.kind === 'G'); if (g) return light(g.el, RED, s, true);
     const o = L().find(o => !o.me && o.box) || L().find(o => !o.me); if (!o) return; // nobody guarding on the screen: one comes in
-    o.want = 'G'; if (o.box) o.out(); let n = 0; const w = setInterval(() => { if (o.box && o.kind === 'G') { clearInterval(w); light(o.el, RED, s, true); } else if (++n > 60) { clearInterval(w); o.want = null; } }, 250); };
+    o.want = 'G'; if (o.box) o.out(); let n = 0; const w = setInterval(() => { if (o.box && o.kind === 'G') { clearInterval(w); light(o.el, RED, s, true); } else if (++n > 80) { clearInterval(w); o.want = null; } }, 250); };
   document.getElementById('burnStage')?.addEventListener('more', e => { if (!e.detail?.sale) window.NJREACT('burn', 3); });
 })();
 </script>
