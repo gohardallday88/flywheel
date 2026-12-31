@@ -1282,9 +1282,10 @@ header .fig.nj canvas{position:absolute;left:-15%;top:0;width:130%;height:100%;p
   const bal = a => fetch(RPC, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getTokenAccountBalance', params: [a] }) }).then(r => r.json()).then(j => +j.result.value.uiAmount);
   async function trades() {
     try {
-      const [s, l] = await Promise.all([bal(VS), bal(VL)]); if (!(s > 0 && l > 0)) return;
+      const [s, l] = await fetch(RPC, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getMultipleAccounts', params: [[VS, VL], { encoding: 'jsonParsed' }] }) }).then(r => r.json()).then(j => j.result.value.map(a => +a.data.parsed.info.tokenAmount.uiAmount)); if (!(s > 0 && l > 0)) return;
       if (last && solUsd) {
         const ds = s - last.s, dl = l - last.l, v = Math.abs(ds) * solUsd;
+        if (v >= 0.003 && v < 0.5 && ds * dl < 0) window.NJTINY?.(ds > 0);
         if (v >= 0.5) {
           if (ds > 0 && dl > 0) { toast('💧 The pool just got deeper · +' + usd(v * 2), 'pool'); burst(25, true, '#4aa3df'); window.LEVPOSE('open', 45e3); window.LEVFX?.('ring', '#7cc8ff'); window.NJREACT?.('buy', 2); }
           else if (ds > 0) { const B = big(), N = nice(); window.NJREACT?.('buy', v >= B ? 3 : v >= N ? 2 : 1); window.LEVBUY?.('+' + usd(v), v >= B ? 3 : v >= N ? 2 : 1); if (v >= B) { toast('🚀 Big buy · ' + usd(v), 'up'); burst(50, true, '#4CC25A'); anim('boost'); window.LEVPOSE('up', 45e3); window.LEVFX?.('ring', '#ffffff'); } else if (v >= N) { toast('🟢 Nice buy · ' + usd(v), 'up'); burst(18, true, '#4CC25A'); window.LEVPOSE('wave', 20e3); window.LEVFX?.('ring', '#d8f5ff'); } else burst(6, true, '#4CC25A'); st.sizes.push(v); }
@@ -1871,6 +1872,59 @@ header .fig.nj.away~.shadow{opacity:0!important;animation:none}
     (function loop(t) { if (live !== f) return; const T = Math.max(0, (t - t0) / 1000); if (T > END) { f.end(); live = null; return; } f.draw(T); f.cv.style.opacity = T > END - 0.6 ? (END - T) / 0.6 : 1; requestAnimationFrame(loop); })(t0); };
   // the look only, for the owner: add #buy1, #buy2 or #buy3 to the link, or tap the ninja while it's there. It says PREVIEW, never a fake buy
   const pv = () => { const m = /^#buy([123])$/.exec(location.hash); if (m) window.LEVBUY('PREVIEW', +m[1], 'BUY WAVE'); }; addEventListener('hashchange', pv); addEventListener('load', () => setTimeout(pv, 1500)); document.querySelector('header .fig')?.addEventListener('click', pv);
+})();
+</script>
+<style>
+/* THE ABILITIES, all over the page · owner Dec 30, 6:51 PM: 'their abilities should be lighting up and flashing, the little sound waves, depending on the buys and the sells that's going on, and the volume, and what ninjas are unlocked' */
+.abw{position:absolute;pointer-events:none;z-index:4;transform:translate(-50%,-50%);color:var(--ac);mix-blend-mode:screen}
+.abw svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 4px currentColor)}
+.abw .rg{fill:none;stroke:currentColor;stroke-width:3;transform-origin:100px 100px;opacity:0;animation:abwR 1.7s cubic-bezier(.15,.6,.35,1) var(--d,0s) var(--n,1) both}
+.abw .co{transform-origin:100px 100px;opacity:0;animation:abwC 1.1s ease-out var(--n,1) both}
+.abw .sp{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;animation:abwS .85s linear var(--d,0s) calc(var(--n,1)*2) both}
+.abw .tn{transform-origin:100px 100px;animation:abwT 1.7s linear infinite}
+.abw .fm{transform-origin:100px 185px;opacity:0;animation:abwF 1.7s ease-out var(--n,1) both}
+@keyframes abwR{0%{transform:scale(.18);opacity:0}12%{opacity:1}100%{transform:scale(1.28);opacity:0}}
+@keyframes abwC{0%{transform:scale(.3);opacity:0}18%{opacity:.95}100%{transform:scale(1.1);opacity:0}}
+@keyframes abwS{0%,18%,34%,100%{opacity:0}8%,26%{opacity:1}}
+@keyframes abwT{to{transform:rotate(360deg)}}
+@keyframes abwF{0%{transform:scale(.7,.2);opacity:0}25%{opacity:.95}60%{transform:scale(1,1.08);opacity:.8}100%{transform:scale(1.05,1.25);opacity:0}}
+.bbl>div,.nlc{position:relative}.bbl>div.lk img,.bbl>div.lk i{opacity:.38}.bbl>div.lk b{opacity:.6}
+@media (prefers-reduced-motion: reduce){.abw .rg,.abw .sp,.abw .tn,.abw .fm{animation:none}}
+</style>
+<script>
+/* unlocked ninjas only · each level has its own ability in its own color: DESHI sound waves · GENIN lightning · CHUNIN wind · JONIN water · SENSEI shadow spin · SHIHAN fire · SOKE all of it
+   a buy = every unlocked ninja on the screen fires, bigger buy = bigger and longer · a sale or a burn = they fire red · in between they keep pulsing: the busier the trading, the faster, and red ones mix in when sells lead */
+(() => {
+  const RED = '#ff4a32', NAP = matchMedia('(prefers-reduced-motion: reduce)').matches, D = document, wait = ms => new Promise(r => setTimeout(r, ms)); let uid = 0, act = 0.15, sells = 0;
+  const open = () => window.NJOPEN ?? 0, colr = k => { const c = '#' + window.NJLV[k][2]; return k === 0 ? '#bfe4ff' : c; };
+  const ring = (n, f = () => 'cx="100" cy="100" r="88"', t = 'circle') => Array.from({ length: n }, (_, i) => `<${t} class="rg" ${f(i)} style="--d:${(i * 0.24).toFixed(2)}s"/>`).join('');
+  const bolt = 'M52 20L34 70L60 66L38 118', bolt2 = 'M150 26L170 72L144 74L166 124', bolt3 = 'M104 4L92 40L114 38L98 74';
+  const zap = `<path class="sp" d="${bolt}"/><path class="sp" d="${bolt2}" style="--d:.22s"/><path class="sp" d="${bolt3}" style="--d:.45s"/>`;
+  const wind = `<g class="tn"><path class="rg" d="M100 20A80 80 0 0 1 180 100M100 180A80 80 0 0 1 20 100" stroke-linecap="round"/><path class="rg" d="M100 45A55 55 0 0 1 155 100M100 155A55 55 0 0 1 45 100" stroke-linecap="round" style="--d:.3s"/></g>`;
+  const water = ring(4, i => `cx="100" cy="165" rx="${96}" ry="26"`, 'ellipse').replace(/class="rg"/g, 'class="rg" transform-origin="100 165"');
+  const fire = g => `<path class="fm" fill="url(#${g}f)" d="M38 185C42 140 58 150 62 108C78 134 80 118 90 70C102 108 110 100 118 72C124 116 136 122 142 104C148 142 158 146 164 185Z"/>`;
+  const art = (k, g, red) => `<svg viewBox="0 0 200 200"><defs><radialGradient id="${g}"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".25" stop-color="currentColor" stop-opacity=".6"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient><linearGradient id="${g}f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".45" stop-color="${red || k !== 6 ? '#ff5a24' : '#ffb52b'}"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><circle class="co" cx="100" cy="100" r="96" fill="url(#${g})"/>` +
+    [() => ring(4), () => ring(2) + zap, () => ring(1) + wind, () => ring(1) + water, () => ring(2) + wind.replace(/rg"/g, 'rg" stroke-dasharray="40 14"'), () => ring(2) + fire(g), () => ring(3) + zap + wind + fire(g)][k]() + '</svg>';
+  const onScreen = e => { const b = e.getBoundingClientRect(); return b.width > 8 && b.bottom > 0 && b.top < innerHeight && b.right > 0 && b.left < innerWidth && b; };
+  // one ninja fires: the waves come out of him and he flashes
+  function fire1(host, img, k, s, red) {
+    const b = img && onScreen(img); if (!b || host.querySelector(':scope > .abw')) return; const h = host.getBoundingClientRect(), sx = host.offsetWidth / h.width || 1, i = D.createElement('span'), n = Math.min(3, Math.max(1, s)), z = Math.max(b.width, b.height * 0.75) * (1.25 + 0.3 * s) * sx, flip = /scaleX\(-1\)/.test(host.style.transform);
+    i.className = 'abw'; i.setAttribute('aria-hidden', 'true'); i.style.cssText = `--ac:${red ? RED : colr(k)};--n:${n};width:${z}px;height:${z}px;left:${flip ? h.width / 2 : (b.left - h.left + b.width / 2) * sx}px;top:${(b.top - h.top + b.height * 0.52) * sx}px`; i.innerHTML = art(k, 'aw' + (++uid), red); host.append(i); setTimeout(() => i.remove(), 1700 * n + 1000);
+    const f = getComputedStyle(img).filter, f0 = f === 'none' ? '' : f; try { img.animate([{ filter: `${f0} brightness(1)` }, { filter: `${f0} brightness(${(1.5 + 0.35 * s).toFixed(2)})`, offset: 0.14 }, { filter: `${f0} brightness(1.05)`, offset: 0.4 }, { filter: `${f0} brightness(${(1.3 + 0.25 * s).toFixed(2)})`, offset: 0.55 }, { filter: `${f0} brightness(1)` }], { duration: 1500, iterations: n }); } catch {} }
+  // everybody who is unlocked and on the screen right now
+  const crew = () => { const top = open(), L = []; D.querySelectorAll('.bbl>div').forEach((d, k) => { d.classList.toggle('lk', k > top); if (k <= top) L.push([d, d.querySelector('img'), k]); }); D.querySelectorAll('#nlGrid .nlc').forEach((d, k) => { if (k <= top) L.push([d, d.querySelector('img'), k]); });
+    for (const o of window.ROAM || []) if (o.box && o.el && o.kind !== undefined) L.push([o.el, o.el.firstChild, o.kind === 'G' ? 0 : o.kind, o.kind === 'G']);
+    const h = D.querySelector('header .fig.nj'); if (h && !h.classList.contains('away')) L.push([h.parentElement, h, top]); return L.filter(x => x[1] && onScreen(x[1])); };
+  const all = async (s, red) => { for (const [h, i, k, g] of crew()) { fire1(h, i, k, s, red || g); await wait(NAP ? 0 : 130); } };
+  const was = window.NJREACT; window.NJREACT = (kind, s = 1) => { if (D.hidden) return; was?.(kind, s); all(s, kind !== 'buy'); };
+  window.NJTINY = buy => { if (!D.hidden) all(1, !buy); }; // a trade under 50 cents: only the waves, no big screen effect
+  // how busy it is: LEV's own trades and volume (DexScreener), once a minute
+  async function busy() { try { const p = ((await (await fetch('https://api.dexscreener.com/latest/dex/pairs/solana/4LuRA9FybtcbNK3PXfcw57UZCgHLNaLR17ZtyMxM3kyL')).json()).pairs || [])[0]; if (!p) return; const t = p.txns || {}, v = p.volume || {}, m = (t.m5?.buys || 0) + (t.m5?.sells || 0), H = m ? t.m5 : t.h1 || {}, n = (H.buys || 0) + (H.sells || 0), avg = (v.h24 || 0) / 24; act = Math.min(1, 0.08 + 0.42 * Math.min(1, m / 6) + 0.25 * Math.min(1, ((t.h1?.buys || 0) + (t.h1?.sells || 0)) / 30) + 0.25 * (avg > 0 ? Math.min(1, (v.h1 || 0) / avg / 3) : 0)); sells = n ? (H.sells || 0) / n : 0; } catch {} }
+  busy(); setInterval(busy, 60e3); let turn = 0;
+  (async () => { await wait(3500); for (;;) { if (!D.hidden) { const L = crew(); if (L.length) { const red = Math.random() < sells * 0.9, n = act > 0.6 ? L.length : act > 0.3 ? Math.ceil(L.length / 2) : 1, s = act > 0.6 ? 2 : 1; for (let i = 0; i < n; i++) { const [h, im, k, g] = L[turn++ % L.length]; fire1(h, im, k, s, red || g); await wait(160); } } } await wait((9000 - 7000 * act) * (0.8 + Math.random() * 0.4)); } })();
+  window.ABIL = { all, crew, get act() { return act; }, get sells() { return sells; } };
+  // the look only: #ability1-3 = a buy, #red1-3 = a sale (nothing is made up on the page, only the lights)
+  const pv = () => { const m = /^#(ability|red)([123])$/.exec(location.hash); if (m) all(+m[2], m[1] === 'red'); }; addEventListener('hashchange', pv); addEventListener('load', () => setTimeout(pv, 2500));
 })();
 </script>
 </body>
