@@ -251,6 +251,15 @@ section.pg-hide{display:none}
   <h2>🥷 The ninja levels</h2>
   <p>There are <b>8 unlocks</b>. The first special one is the Lock Guards, who guard the locked liquidity. The other 7 are the ninja levels, and <b>the Treasury unlocks those</b>. Each time the Treasury reaches the next amount, a new ninja unlocks and joins the others all over this website. The last one, <b>SOKE</b>, unlocks when the Treasury is big enough to run the whole project by itself.</p>
   <p><b>Every level also unlocks a lower tax and bigger rewards.</b> The token tax starts at <span class="tx">4.1%</span> and goes down to <b>0%</b> at SOKE. The holders' share of what the Treasury earns starts at 0% and goes up to <b>10%</b>. Once a level is unlocked, the bot doesn't take it back.</p>
+  <div id="biggerbuys" style="margin:18px 0 0;border:2px solid var(--lg);border-radius:14px;padding:16px;background:rgba(16,48,26,.6);box-shadow:0 0 22px rgba(57,255,136,.18)"><!-- owner Dec 30, 6:37 PM: 'people need to understand that the treasury buys will get bigger on the chart. The more money that's in the treasury, the bigger the buys are' -->
+    <h3 style="margin:0 0 6px;font-size:22px;color:var(--lt)">🟢 The bigger the Treasury, the bigger the buys</h3>
+    <p style="margin:0 0 12px"><b>LEV gets bought on the chart 24/7, 365 days a year.</b> How big the buys are changes all the time. It depends on how much money is in the Treasury and how much it's getting in fees.</p>
+    <p id="bbRow" style="display:none;margin:0 0 12px;font-size:20px">In the Treasury right now: <b id="bbTreas" style="color:var(--lg);font-size:26px"></b></p>
+    <div class="bbl"><div style="--c:#eaf1ff"><img src="nj/sit-still.webp" alt="DESHI" loading="lazy" style="filter:url(#njL0) drop-shadow(0 0 6px var(--c))"><i style="height:12px"></i><b>DESHI</b></div><div style="--c:#ffd21f"><img src="nj/stand-still.webp" alt="GENIN" loading="lazy" style="filter:url(#njL1) drop-shadow(0 0 6px var(--c))"><i style="height:24px"></i><b>GENIN</b></div><div style="--c:#2bff7a"><img src="nj/fight-still.webp" alt="CHUNIN" loading="lazy" style="filter:url(#njL2) drop-shadow(0 0 6px var(--c))"><i style="height:40px"></i><b>CHUNIN</b></div><div style="--c:#2e9bff"><img src="nj/crouch-still.webp" alt="JONIN" loading="lazy" style="filter:url(#njL3) drop-shadow(0 0 6px var(--c))"><i style="height:60px"></i><b>JONIN</b></div><div style="--c:#a855ff"><img src="nj/kick-still.webp" alt="SENSEI" loading="lazy" style="filter:url(#njL4) drop-shadow(0 0 6px var(--c))"><i style="height:84px"></i><b>SENSEI</b></div><div style="--c:#ff3528"><img src="nj/flip-still.webp" alt="SHIHAN" loading="lazy" style="filter:url(#njL5) drop-shadow(0 0 6px var(--c))"><i style="height:112px"></i><b>SHIHAN</b></div><div style="--c:#ffb52b"><img src="nj/power-still.webp" alt="SOKE" loading="lazy" style="filter:url(#njL6) drop-shadow(0 0 6px var(--c))"><i style="height:146px"></i><b>SOKE</b></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:14px;margin-top:4px" class="m"><span>small buys</span><span>biggest buys</span></div>
+    <p style="margin:12px 0 0"><b>More money in the Treasury = bigger buys on the chart.</b> The ninjas grow with it, level by level.</p>
+    <p style="margin:10px 0 0;padding:10px 12px;border-radius:10px;background:rgba(255,181,43,.12);border:1px solid #ffb52b"><b style="color:#ffb52b">🥷 SOKE is the forever stage.</b> At the last level, the Treasury runs the project by itself and the buys keep going forever.</p>
+  </div>
   <div style="margin:16px 0 0;border:1px solid var(--g);border-radius:14px;padding:14px 16px;background:rgba(16,48,26,.45)">
     <h3 style="margin:0 0 8px">The plan, level by level</h3>
     <p class="m" style="margin:0 0 10px;font-size:14px">The ninja levels follow the Treasury. Each one is a step in the same long-term plan.</p>
@@ -496,7 +505,7 @@ section.pg-hide{display:none}
 
 <section id="loop">
   <h2>How it works</h2>
-  <p>Every day, Levitate collects its trading fees, sets holder rewards aside in USDC from the treasury's earnings, and grows its treasury. <b>Everything runs through the treasury</b>: 5% of its earnings is paid out to the team in USDC, forever, holders get their share as the ninja levels unlock, and the rest goes to small LEV buys on the chart, every hour. The Treasury's LEV is never sold.</p>
+  <p>Every day, Levitate collects its trading fees, sets holder rewards aside in USDC from the treasury's earnings, and grows its treasury. <b>Everything runs through the treasury</b>: 5% of its earnings is paid out to the team in USDC, forever, holders get their share as the ninja levels unlock, part of what it earns buys LEV on the chart, and the rest stays in and compounds. The Treasury's LEV is never sold.</p>
 </section>
 
 <section id="smart">
@@ -600,12 +609,15 @@ section.pg-hide{display:none}
 
 <section id="treasury">
   <h2>The treasury: the engine that never stops</h2>
+  <div class="note" style="border-left-color:var(--lg);background:#10301a"><b>🟢 The more money in the Treasury, the bigger the buys on the chart.</b> <a href="#biggerbuys">See how</a></div>
   <p>The treasury sits in <b>Raydium's USDC/USDT pool</b>: two dollar coins, no SOL. It earns a share of that pool's trading fees around the clock, whether anyone is trading LEV or not.</p>
   <ul>
     <li><b>The main money stays in.</b> Only what the treasury earns is used. The treasury itself is not spent.</li>
     <li><b>5% paid out to the team</b> from the treasury's earnings, in USDC, forever. Nothing is sold on the chart to pay it.</li>
     <li><b>Holders get their share</b> in USDC, starting at the second ninja level (see <a href="#rewards">rewards</a>).</li>
-    <li><b>The rest buys LEV on the chart</b>, a small buy every hour. The buys get bigger when volume picks up and go back down when it slows. The LEV pool's own fees pay for most of them.</li>
+    <li><b>Part of what it earns buys LEV on the chart.</b> The bot does it by itself. The bigger the Treasury, the more it earns, so the bigger these buys get.</li>
+    <li><b>The rest stays in and compounds</b>, so the Treasury keeps growing.</li>
+    <li><b>The buys run 24/7, 365 days a year.</b> Their size changes with how much money is in the Treasury and how much it's getting in fees.</li>
   </ul>
   <p><b>Why:</b> trading fees only come when people trade. The treasury earns even on quiet days, so there is always something pushing LEV up, a little at a time, forever. The bigger it gets, the bigger that push.</p>
   <h3 style="margin-top:18px">Built to run forever</h3>
@@ -668,7 +680,7 @@ section.pg-hide{display:none}
     <div class="stat"><small>LEV price</small><b id="lvPrice">…</b><small id="lvMcap">Market cap …</small></div>
     <div class="stat"><small>LEV/USDT pool</small><b id="lvPool">…</b><small id="lvPoolAmt">…</small></div>
     <div class="stat"><small>Pool vs. market cap</small><b id="lvRatio">…</b><small>Target 15–20%</small></div>
-    <div class="stat"><small>Treasury (in Raydium's USDC/USDT pool)</small><b id="lvTreas">…</b><small>5% team · holders by ninja level · the rest buys LEV</small></div>
+    <div class="stat"><small>Treasury (in Raydium's USDC/USDT pool)</small><b id="lvTreas">…</b><small>5% team · holders by ninja level · part buys LEV · the rest compounds</small></div>
   </div>
   <h3>Live volume: LEV + SOL</h3>
   <div id="moodTag"></div>
@@ -732,7 +744,7 @@ fetch("status.json?" + Date.now()).then(r => r.ok ? r.json() : null).then(j => {
 }).catch(() => {});
 // ----- live chain data -----
 const LIVE = { POOL: "4LuRA9FybtcbNK3PXfcw57UZCgHLNaLR17ZtyMxM3kyL", TREASURY: "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU", OPS: "AmhZt88zwhMvruYdSrB2dhvdpcuhwXAEuxTcnLsMq3EU", TREASURY_LP: "4o3no6TB9wKcT4aiPDzotbaFmJ68MbTuXRVDHqVyYnzw", RPC: "https://solana-rpc.publicnode.com" };
-const rpc = (method, params) => fetch(LIVE.RPC, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }).then(r => r.json()).then(j => j.result);
+const rpc = (method, params, n = 0) => fetch(LIVE.RPC, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }).then(r => r.json()).then(j => j.result || (n < 3 ? new Promise(z => setTimeout(z, 1500 + n * 2000 + Math.random() * 1500)).then(() => rpc(method, params, n + 1)) : undefined));
 const fmt = (n, d = 2) => n.toLocaleString(undefined, { maximumFractionDigits: d });
 async function live() {
   try {
@@ -774,9 +786,9 @@ async function live() {
         ` Buys take LEV out of the pool and lower the percentage; pool fees raise it.`;
     } catch (e) {}
     // the treasury = one USDC/USDT position on Raydium (Dec 26): its liquidity and range + the pool's price, read from the chain
-    const tq = (await rpc("getMultipleAccounts", [[LIVE.TREASURY_LP, LIVE.TREASURY], { encoding: "base64" }])).value.map(a => new DataView(Uint8Array.from(atob(a.data[0]), c => c.charCodeAt(0)).buffer)), u9 = (v, o) => Number(v.getBigUint64(o, true)) + Number(v.getBigUint64(o + 8, true)) * 2 ** 64, sq9 = k => 1.0001 ** (k / 2);
-    const lo9 = sq9(tq[0].getInt32(73, true)), hi9 = sq9(tq[0].getInt32(77, true)), L9 = u9(tq[0], 81), px9 = u9(tq[1], 253) / 2 ** 64, at9 = Math.min(hi9, Math.max(lo9, px9)), treas9 = L9 * (1 / at9 - 1 / hi9) / 1e6 + L9 * (at9 - lo9) / 1e6 / px9 ** 2;
-    $("lvTreas").textContent = "$" + fmt(treas9, 2); window.TREAS9 = treas9; window.BURN9 = 1e9 - (window.SUP9 || 1e9); window.NJ?.cap(treas9); window.NJLEVELS?.(treas9);
+    const tq = (await rpc("getMultipleAccounts", [[LIVE.TREASURY_LP, LIVE.TREASURY, "8FJH9PyKhbmvM3SJXXgdEgjx6PbkBVJgxvva7SXV4qoo"], { encoding: "base64" }])).value.map(a => a && new DataView(Uint8Array.from(atob(a.data[0]), c => c.charCodeAt(0)).buffer)), u9 = (v, o) => Number(v.getBigUint64(o, true)) + Number(v.getBigUint64(o + 8, true)) * 2 ** 64, sq9 = k => 1.0001 ** (k / 2);
+    const lo9 = sq9(tq[0].getInt32(73, true)), hi9 = sq9(tq[0].getInt32(77, true)), L9 = u9(tq[0], 81), px9 = u9(tq[1], 253) / 2 ** 64, at9 = Math.min(hi9, Math.max(lo9, px9)), lent9 = tq[2] ? Number(tq[2].getBigUint64(64, true)) / 1e6 * (window.JLPX ??= await fetch("https://lite-api.jup.ag/lend/v1/earn/tokens").then(r => r.json()).then(t => +t.find(x => x.address === "9BEcn9aPEmhSPbPQeFGjidRiEKki46fVQDyPpSQXPA2D").convertToAssets / 1e6 || 1.07).catch(() => 1.07)) : 0, treas9 = L9 * (1 / at9 - 1 / hi9) / 1e6 + L9 * (at9 - lo9) / 1e6 / px9 ** 2 + lent9; /* + what is lent out (Jupiter Lend) */
+    $("lvTreas").textContent = $("bbTreas").textContent = "$" + fmt(treas9, 2); $("bbRow").style.display = ""; window.TREAS9 = treas9; window.BURN9 = 1e9 - (window.SUP9 || 1e9); window.NJ?.cap(treas9); window.NJLEVELS?.(treas9);
     try { const tv = treas9, LV9 = window.NJLV || [[0], [500, "GENIN"]], nx9 = LV9.find(x => x[0] > tv) || LV9[LV9.length - 1], G = nx9[0], gp = Math.min(100, 100 * tv / G); $("goalTop").textContent = "$" + fmt(G, 0) + " · " + nx9[1]; $("goalPct").textContent = "$" + fmt(tv, 2) + " of $" + fmt(G, 0); $("goalFill").style.width = gp + "%"; $("goalState").textContent = tv >= G ? "SOKE is unlocked: the last ninja level." : `${gp.toFixed(1)}% of the way to unlocking ${nx9[1]} · $${fmt(G - tv, 0)} to go`; $("goalBox").classList.toggle("ok", tv >= G); } catch (e) {} // owner Dec 23, 1:48 PM: treasury goal, live
   } catch (e) { console.log("live data error", e); }
 }
@@ -1428,7 +1440,7 @@ function LEVQA() {
     ['liquidity pool size how big deep pool health target 15 20', 'The liquidity pool has {POOL} right now, which is {RATIO} of the market cap. The target is 15–20%. {PH} 75/25 buys through the Treasury Wallet and every trade\'s pool fee make it deeper.', '#poolhealth'],
     ['price swing volatile move moves moving drop pump why chart jump crash', 'Right now LEV is {PRICE}: {CHG}. The price comes from the LEV/USDT pool. LEV is still a small token, so a $50 trade is a real piece of the pool and moves the price more than it would on a big coin. As the pool grows, each trade moves the price less. Every trade\'s pool fee makes it deeper.', '#whymoves'],
     ['kunoichi sakura tsubaki pink female women woman girl girls lady', 'There are two women ninjas. SAKURA, in pink, runs the Treasury: she brings back what it earns and tells you how close the next tax drop is. TSUBAKI, with the braids and gold beads, brings the milestones: a new market cap or more holders. Both are here from the start.', '#levels'],
-    ['treasury what is how much worth earn', 'The treasury sits in dollars, in Raydium\'s USDC/USDT pool, and earns fees around the clock, whether LEV trades or not. 5% of its earnings is paid out to the team in USDC, forever, holders get their share as the ninja levels unlock, and the rest buys LEV on the chart. Right now it\'s worth {TREAS}.', '#treasury'],
+    ['treasury what is how much worth earn', 'The treasury sits in dollars, in Raydium\'s USDC/USDT pool, and earns fees around the clock, whether LEV trades or not. 5% of its earnings is paid out to the team in USDC, forever, holders get their share as the ninja levels unlock, part of its earnings buys LEV on the chart, and the rest stays in and compounds. The more money in the Treasury, the bigger those buys get. Right now it\'s worth {TREAS}.', '#treasury'],
     ['owner income cut paid how make money', '5% of the Treasury\'s earnings is paid out to the team in USDC, forever. Nothing is sold on the chart to pay it, and the Treasury Wallet never sells LEV.', '#treasury'],
     ['buyback buy back after sale sells', 'After sales, the bot buys LEV back with the buyback fund (half of the treasury\'s earnings in USDC). How much of each sale is bought back depends on the fund versus the day\'s sales. Buybacks only ever buy LEV. The bot also learns the best moment to buy back after a sale.', '#loop'],
     ['bot what does bot do daily run automatic', 'The Levitate bot runs every day: it collects the tax, sets holder rewards aside in USDC as the ninja levels unlock, grows the treasury, adds to the LEV/USDT pool, buys back after sales, makes the buys for people who send to the Treasury Wallet. It learns from results and adjusts to slow, fast and sideways markets.', '#smart'],
@@ -1618,6 +1630,7 @@ function LEVQA() {
 <style>
 /* owner Dec 27, 8:45 AM: THE NINJA LEVELS */
 .nlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:10px}
+.bbl{display:flex;gap:4px;align-items:flex-end;height:250px}.bbl>div{flex:1;min-width:0;text-align:center}.bbl img{display:block;width:100%;height:78px;object-fit:contain;object-position:bottom}.bbl i{display:block;margin:2px auto 0;width:78%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--c),rgba(0,0,0,.55));box-shadow:0 0 12px -2px var(--c)}.bbl b{display:block;margin-top:5px;font-size:clamp(8.5px,2.3vw,14px);color:var(--c);letter-spacing:.2px}
 .nlc{--c:#eaf1ff;position:relative;border:1px solid var(--line);border-radius:14px;padding:12px 10px 14px;text-align:center;background:rgba(0,0,0,.35)}
 .nlc img{display:block;width:100%;height:150px;object-fit:contain;margin:0 auto 6px}
 .nlc b{display:block;color:var(--c);font-size:18px;letter-spacing:2px}
